@@ -168,13 +168,16 @@ def subcontractor_detail(request, consultant_id):
     """This is the subcontractor home page"""
     try:
         consultant = Consultant.objects.get(id=consultant_id)
-        missions = consultant.active_missions().filter(nature="PROD").filter(probability=100)
-        companies = Company.objects.filter(clientorganisation__client__lead__mission__timesheet__consultant=consultant).distinct()
-        leads_as_staffee = consultant.lead_set.active()
     except Consultant.DoesNotExist:
         raise Http404
     if not consultant.subcontractor:
         raise Http404
+    if not subcontractor_is_user(consultant, request.user):
+        # A subcontractor can only access its own page
+        return HttpResponseRedirect(reverse("core:forbidden"))
+    missions = consultant.active_missions().filter(nature="PROD").filter(probability=100)
+    companies = Company.objects.filter(clientorganisation__client__lead__mission__timesheet__consultant=consultant).distinct()
+    leads_as_staffee = consultant.lead_set.active()
     return render(request, "people/subcontractor_detail.html",
                   {"consultant": consultant,
                    "missions": missions,
