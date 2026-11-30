@@ -25,7 +25,6 @@ div.po-page {
     text-align: center;
     font-size: 8px;
     width: 100%;
-    bottom: -15mm;
 }
 
 .po-footer {
@@ -33,8 +32,8 @@ div.po-page {
     text-align: center;
     font-size: 8px;
     width: 100%;
-    bottom: -15mm;
 }
+
 
 @page { @bottom-center { content: element(running-footer) } }
 @page po-page { @bottom-center { content: element(running-po-footer) } }
