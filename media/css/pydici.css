@@ -550,9 +550,20 @@ body {
     color: #fff;
 }
 
+.page-link {
+    border-radius: var(--radius-md) !important;
+    padding: 0.5rem 0.75rem;
+    font-weight: 500;
+    color: #333 !important;
+}
+.page-link:hover {
+    color: var(--accent-primary) !important;
+}
+
 .page-item.active .page-link {
-    background-color: #8F6749;
-    border-color: rgba(244,141,51, 0.9);
+    background-color: var(--accent-light);
+    border-color: var(--accent-primary);
+    color: var(--text-primary);
 }
 
 .nav-pagination-timesheet {
