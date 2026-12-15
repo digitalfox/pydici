@@ -694,30 +694,60 @@ body {
 @keyframes l3 {to{transform: rotate(1turn)}}
 
 .tag_wish {
-    color: #F527DA;
+    color: #7c3aed;
+    background: rgba(124, 58, 237, 0.1);
+    padding: 0.15em 0.6em;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    display: inline-block;
 }
 
 .tag_level_None {
-    background-color: #999999 !important;
-    font-size: 1em;
+    background-color: #d1d5db;
+    color: #4b5563;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.25em 0.8em;
+    border-radius: 9999px;
+    display: inline-block;
+    letter-spacing: 0.02em;
 }
 
 .tag_level_1_BEGINNER {
-    background-image: linear-gradient(to right, rgba(0,47,255,.3), rgba(0,47,255,0));
-    font-size: 1em;
-    color: #444444 ;
+    background-color: #eff6ff;
+    color: #3b82f6;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.25em 0.8em;
+    border-radius: 9999px;
+    display: inline-block;
+    border: 1px solid #3b82f6;
+    letter-spacing: 0.02em;
 }
 
 .tag_level_2_INTERMEDIATE {
-    background-image: linear-gradient(to right, rgba(0,47,255,.6), rgba(0,47,255,.1));
-    font-size: 1em;
-    color: #444444 ;
+    background-color: #93c5fd;
+    color: #172554;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.25em 0.8em;
+    border-radius: 9999px;
+    display: inline-block;
+    border: 1px solid #172554;
+    letter-spacing: 0.02em;
 }
 
 .tag_level_3_ADVANCED {
-    background-color: rgba(0,47,255,.7);
-    font-size: 1em;
-    color: #FFFF ;
+    background-color: #1e3a8a;
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.25em 0.8em;
+    border-radius: 9999px;
+    display: inline-block;
+    border: 1px solid #f59e0b;
+    letter-spacing: 0.02em;
 }
 
 .filter-submit-btn {
