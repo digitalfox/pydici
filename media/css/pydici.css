@@ -104,14 +104,14 @@ td a:hover {
 }
 
 /* Titles */
-h1 { font-size:1.8rem; }
-h2 { font-size:1.5rem; }
-h3 { font-size:1.25rem; }
-h4 { font-size:1.1rem; }
-h5 { font-size:1rem; }
+h1 { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.025em; }
+h2 { font-size: 1.25rem; font-weight: 600; }
+h3 { font-size: 1.1rem; font-weight: 600; }
+h4 { font-size: 1rem; font-weight: 600; }
+h5 { font-size: 0.875rem; font-weight: 600; }
 
-.h1, .h2, .h3, .h4, .h5, .h6, h1, h2, h3, h4, h5, h6 {
-    font-weight: 350;
+.h1, .h2, .h3, .h4, .h5, .h6 {
+    font-weight: 600;
 }
 
 
@@ -472,6 +472,24 @@ div.ui-tooltip {
 .pdc_warn {
     background-color: #f5f598 !important;
     --bs-table-bg-type: rgba(0, 0, 0, 0) !important;
+}
+
+/* shared colors and styles */
+:root {
+  --accent-primary: rgba(244,141,51, 0.9);
+  --accent-light: #f3f4f6;
+  --accent-dark: #1f2937;
+  --surface-bg: #f8fafc;
+  --surface-card: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --border-light: #e2e8f0;
+  --border-subtle: #f1f5f9;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
 }
 
 /* override boostratp default */
