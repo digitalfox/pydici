@@ -100,7 +100,9 @@ td a:hover {
 
 /* search highlight */
 .search-highlight {
-  background-color: yellow;
+  background: linear-gradient(180deg, transparent 50%, #fef08a 50%);
+  padding: 0 0.25em;
+  border-radius: 2px;
 }
 
 /* Titles */
