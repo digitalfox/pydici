@@ -604,6 +604,12 @@ body {
 
 .select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option.select2-results__option--selected, .select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option[aria-selected="true"],
 .select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option.select2-results__option--highlighted,
+.nav-pills .nav-link.active {
+    color: #fff;
+    background-color: var(--accent-primary);
+    border-radius: var(--radius-sm);
+}
+
 .nav-pills .nav-link.active,
 .select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option[aria-selected="true"]:not(.select2-results__option--highlighted),
 .select2-container--default .select2-results__option--highlighted[aria-selected] {
@@ -617,22 +623,23 @@ body {
 
 .navbar-brand {
     font-size: 1rem;
+    font-weight: 600;
     padding-top: 0;
     padding-bottom: 0;
-}
-
-.navbar-nav>.active>a:hover,
-.navbar-nav>li>a:hover,
-.navbar-nav>li>a:focus {
-  background-color: #efeff0;
+    color: var(--accent-dark) !important;
 }
 
 .nav-link {
-    color: #75818c;
+    color: var(--text-secondary);
+    font-weight: 500;
+    border-radius: var(--radius-sm);
+    padding: 0.5rem 0.75rem;
+    transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.nav-link:focus, .nav-link:hover {
-    color: #495057;
+.nav-link:hover, .nav-link:focus {
+    color: var(--accent-primary);
+    background-color: var(--accent-light);
 }
 
 .page-link,.page-link:hover {
