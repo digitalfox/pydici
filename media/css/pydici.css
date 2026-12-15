@@ -603,23 +603,21 @@ body {
     box-shadow: 0 0 0 .25rem rgba(244,141,51,.5);
 }
 
-.select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option.select2-results__option--selected, .select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option[aria-selected="true"],
-.select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option.select2-results__option--highlighted,
-.nav-pills .nav-link.active {
-    color: #fff;
-    background-color: var(--accent-primary);
+.select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option.select2-results__option--selected, .select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option[aria-selected="true"], .select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option.select2-results__option--highlighted, .nav-pills .nav-link.active {
+    color: #1e293b;
+    background-color: #93c5fd;
     border-radius: var(--radius-sm);
 }
 
 .nav-pills .nav-link.active,
 .select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option[aria-selected="true"]:not(.select2-results__option--highlighted),
 .select2-container--default .select2-results__option--highlighted[aria-selected] {
-    background-color: rgba(244,141,51);
-    color: #fff;
+    background-color: #93c5fd;
+    color: #1e293b;
 }
 
 .dropdown-item.active, .dropdown-item:active {
-    background-color: rgba(244,141,51);
+    background-color: #93c5fd;
 }
 
 .navbar-brand {
@@ -696,21 +694,31 @@ body {
 /* simple spinner for heavy XHR page */
 /* HTML: <div class="loader"></div> */
 .loader {
-  width: 50px;
-  padding: 10px;
+  width: 40px;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: #8F6749;
+  background: var(--accent-primary);
   --_m:
     conic-gradient(#0000 10%,#000),
     linear-gradient(#000 0 0) content-box;
   -webkit-mask: var(--_m);
           mask: var(--_m);
-  -webkit-mask-composite: source-out;
-          mask-composite: subtract;
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
   animation: l3 1s infinite linear;
 }
 @keyframes l3 {to{transform: rotate(1turn)}}
+
+/* Fallback for browsers without conic-gradient support */
+@supports not (mask: conic-gradient()) {
+  .loader {
+    background: transparent;
+    border: 3px solid var(--accent-light);
+    border-top-color: var(--accent-primary);
+    border-radius: 50%;
+    animation: l3 1s infinite linear;
+  }
+}
 
 .tag_wish {
     color: #7c3aed;
