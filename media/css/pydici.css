@@ -145,12 +145,23 @@ h5 { font-size: 0.875rem; font-weight: 600; }
 }
 
 .pydici-block {
-    background-image:linear-gradient(#F8F8F8, white);
+    background: var(--surface-card);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-light);
+    box-shadow: var(--shadow-sm);
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+    transition: box-shadow 0.2s ease;
+}
+.pydici-block:hover {
+    box-shadow: var(--shadow-md);
 }
 
 .pydici-block-title {
-    padding-top: 5px;
-    padding-left: 5px;
+    padding: 0;
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+    font-size: 1rem;
 }
 
 /* Reduce font size for bill form */
