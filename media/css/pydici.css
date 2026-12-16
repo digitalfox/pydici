@@ -681,6 +681,23 @@ body {
     background-image: unset;
 }
 
+.dateinput-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.375rem 0.5rem;
+    border: 1px solid transparent;
+    border-radius: 0;
+    cursor: default;
+    font-size: 1.1rem;
+    color: #6c757d;
+    background: transparent;
+}
+
+.dateinput-arrow:hover {
+    color: #495057;
+}
+
 /* ensure menu is always on top of sticky */
 .pydici-on-top {
     z-index: 1025;
