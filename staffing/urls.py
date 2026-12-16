@@ -48,7 +48,7 @@ staffing_urls = [ re_path(r'^pdcreview/?$', v.pdc_review, name='pdcreview-index'
                   re_path(r'^upload_holiday_balance/$', v.upload_holiday_balance, name="upload_holiday_balance"),
                   re_path(r'^holidays_balance_report/$', v.holiday_balances_report, name="holiday_balances_report"),
                   re_path(r'^non-prod_report/(?P<start_year>\d+)/(?P<end_year>\d+)$', v.missions_report, {"nature": "NONPROD"}, name="nonprod-pivotable-range"),
-                  re_path(r'^non-prod_report/?$', v.missions_report, {"nature": "NONPROD"}, name="nonprod-pivotable"),
+                  re_path(r'^non-prod_report/$', v.missions_report, {"nature": "NONPROD"}, name="nonprod-pivotable"),
                   re_path(r'^working-days-pivotable/$', v.missions_report, {"nature": "WORKING"}, name="working-days-pivotable"),
                   re_path(r'^working-days-pivotable/(?P<start_year>\d+)/(?P<end_year>\d+)$', v.missions_report, {"nature": "WORKING"}, name="working-days-pivotable-range"),
                   re_path(r'^contacts/mission/(?P<mission_id>\d+)/$', v.mission_contacts, name="mission_contacts"),
