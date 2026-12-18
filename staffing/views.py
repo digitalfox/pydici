@@ -1008,6 +1008,7 @@ def consultant_timesheet(request, consultant_id, year=None, month=None, timeshee
                 validation_error = check_timesheet_validity(missions, consultant, month)
                 if validation_error:
                     transaction.savepoint_rollback(sid)
+                    staffings_updated = [] # cleanup to avoid useless user warning
                 else:  # No violations, we can commit
                     transaction.savepoint_commit(sid)
                     compute_consultant_tasks.delay(consultant.id)  # update self tasks after timesheet update
