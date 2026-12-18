@@ -166,6 +166,12 @@ h5 { font-size: 0.875rem; font-weight: 600; }
     font-size: 1rem;
 }
 
+/* search results page: row spacing comes from the grid gutter (gy-4),
+   so keep the card's own bottom margin at 0 to avoid double spacing */
+#search-results .pydici-block {
+    margin-bottom: 0;
+}
+
 /* Reduce font size for bill form */
 .pydici-bill-input > input, .pydici-bill-input > span > span > span { font-size: 0.8rem !important;}
 
@@ -224,7 +230,7 @@ h5 { font-size: 0.875rem; font-weight: 600; }
 
 /* Small grid like timesheet */
 .tablesmall-form-row td { padding:0px; margin:0px; vertical-align: middle;}
-.tablesmall-form-row input {  background: var(--surface-bg); margin: 0; border-radius: 3px; border: 1px solid transparent; transition: border-color 0.1s ease, background-color 0.1s ease;}
+.tablesmall-form-row input {  background: var(--surface-bg); margin: 0; border: 1px solid transparent; transition: border-color 0.1s ease, background-color 0.1s ease;}
 .tablesmall-form-row input:focus { border-color: var(--accent-primary); background-color: #fff; box-shadow: 0 0 0 2px var(--accent-glow-soft); }
 
 .tablesmall-form-row input.timesheet-keyboard {

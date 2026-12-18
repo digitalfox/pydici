@@ -5,154 +5,168 @@
 {% block content %}
 
 <div id="search-results">
-<div class="row">
-    <div class="col-12">
-        {% if query %}
-            {% if consultants or companies or leads or active_missions or archived_missions or contacts or bills %}
-                <h1>{% blocktrans with query|escape as value %}Search results for <em>{{ value }}</em>:{% endblocktrans %}</h1>
+
+    <div class="row mb-4">
+        <div class="col-12">
+            {% if query %}
+                {% if consultants or companies or leads or active_missions or archived_missions or contacts or bills %}
+                    <h1>{% blocktrans with query|escape as value %}Search results for <em>{{ value }}</em>:{% endblocktrans %}</h1>
+                {% else %}
+                    <h1>{% blocktrans with query|escape as value %}No results for <em>{{ value }}</em>{% endblocktrans %}</h1>
+                {% endif %}
                 {% if more_record %}<em>{% trans "Only first results are shown." %}</em>{% endif %}
             {% else %}
-                <h1>{% blocktrans with query|escape as value %}No results for <em>{{ value }}</em>{% endblocktrans %}</h1>
+                <h1>{% trans "Type at least one word to search for something !" %}</h1>
             {% endif %}
-        {% else %}
-            <h1>{% trans "Type at least one word to search for something !" %}</h1>
+        </div>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 gy-4">
+
+        {% if consultants %}
+            <div class="col">
+                <div class="pydici-block h-100">
+                    <h2 class="pydici-block-title"><i class="bi bi-person-fill me-2" aria-hidden="true"></i>{% trans "Consultants" %}</h2>
+                    <ul class="icon-list mb-0">
+                        {% for consultant in consultants %}
+                            <li class="bi bi-person-fill">{% include "people/__consultant_name.html" %}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
         {% endif %}
-    </div>
-</div>
 
-<div class="row">
-    {% if consultants %}
-        <div class="col-lg-4 col-md-6 col-sm-6 col-12">
-            <h2>{% trans "Consultants"%}</h2>
-            <ul class="row icon-list">
-            {% for consultant in consultants %}
-                <li class="bi bi-person-fill">{% include "people/__consultant_name.html" %}</li>
-            {% endfor %}
-            </ul>
-        </div>
-    {% endif %}
+        {% if contacts %}
+            <div class="col">
+                <div class="pydici-block h-100">
+                    <h2 class="pydici-block-title"><i class="bi bi-person-fill me-2" aria-hidden="true"></i>{% trans "Contacts" %}</h2>
+                    <ul class="icon-list mb-0">
+                        {% for contact in contacts %}
+                            <li class="bi bi-person-fill"><a href="{% url 'crm:contact_detail' contact.id %}">{{ contact }} ({{ contact.company }})</a></li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        {% endif %}
 
-    {% if contacts %}
-        <div class="col-lg-4 col-md-6 col-sm-6 col-12">
-            <h2>{% trans "Contacts"%}</h2>
-            <ul class="row icon-list">
-            {% for contact in contacts %}
-                <li class="bi bi-person-fill"><a href="{% url 'crm:contact_detail' contact.id %}">{{ contact }} ({{ contact.company }})</a></li>
-            {% endfor %}
-            </ul>
-        </div>
-    {% endif %}
+        {% if companies %}
+            <div class="col">
+                <div class="pydici-block h-100">
+                    <h2 class="pydici-block-title"><i class="bi bi-people me-2" aria-hidden="true"></i>{% trans "Companies" %}</h2>
+                    <ul class="icon-list mb-0">
+                        {% for company in companies %}
+                            <li class="bi bi-people"><a href="{% url 'crm:company_detail' company.id %}">{{ company }}</a></li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        {% endif %}
 
-    {% if companies %}
-        <div class="col-lg-4 col-md-6 col-sm-6 col-12">
-            <h2>{% trans "Companies"%}</h2>
-            <ul class="row icon-list">
-            {% for company in companies %}
-                <li class="bi bi-people"><a href="{% url 'crm:company_detail' company.id %}">{{ company }}</a></li>
-            {% endfor %}
-            </ul>
-        </div>
-    {% endif %}
+        {% if tags %}
+            <div class="col">
+                <div class="pydici-block h-100">
+                    <h2 class="pydici-block-title"><i class="bi bi-tag me-2" aria-hidden="true"></i>{% trans "Tags" %}</h2>
+                    <ul class="icon-list mb-0">
+                        {% for tag in tags %}
+                            <li class="bi bi-tag"><a href="{% url 'core:tag' tag.id %}">{{ tag }}</a></li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        {% endif %}
 
-    {% if tags %}
-        <div class="col-lg-4 col-md-6 col-sm-6 col-12">
-            <h2>{% trans "Tags"%}</h2>
-            <ul class="row icon-list">
-            {% for tag in tags %}
-                <li class="col-12 col-sm-12 col-md-6 col-lg-4 bi bi-tag"><a href="{% url 'core:tag' tag.id %}">{{ tag }}</a></li>
-            {% endfor %}
-            </ul>
-        </div>
-    {% endif %}
-</div>
+        {% if marketing_products %}
+            <div class="col">
+                <div class="pydici-block h-100">
+                    <h2 class="pydici-block-title"><i class="bi bi-cart me-2" aria-hidden="true"></i>{% trans "Marketing products" %}</h2>
+                    <ul class="icon-list mb-0">
+                        {% for marketing_product in marketing_products %}
+                            <li class="bi bi-cart"><a href="{% url 'staffing:missions' %}?marketing_product={{ marketing_product.id }}">{{ marketing_product }}</a></li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        {% endif %}
 
-{% if marketing_products %}
-<div class="row">
-    <div class="col-12">
-        <h2>{% trans "Marketing products" %}</h2>
-        <ul class="row icon-list">
-        {% for marketing_product in marketing_products %}
-            <li class="col-12 col-sm-12 col-md-6 col-lg-4 bi bi-chevron-right"><a href="{% url 'staffing:missions' %}?marketing_product={{ marketing_product.id }}">{{ marketing_product }}</a></li>
-        {% endfor %}
-        </ul>
-    </div>
-</div>
+        {% if leads %}
+            <div class="col">
+                <div class="pydici-block h-100">
+                    <h2 class="pydici-block-title"><i class="bi bi-diagram-3 me-2" aria-hidden="true"></i>{% trans "Leads" %}</h2>
+                    <ul class="icon-list mb-0">
+                        {% for lead in leads %}
+                            <li class="bi bi-diagram-3"><a href="{% url 'leads:detail' lead.id %}">{{ lead }} ({{ lead.deal_id|default:_("no deal id") }})</a></li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        {% endif %}
 
-{% endif %}
-{% if leads %}
-<div class="row">
-    <div class="col-12">
-        <h2>{% trans "Leads" %}</h2>
-        <ul class="row icon-list">
-        {% for lead in leads %}
-            <li class="col-12 col-sm-12 col-md-6 col-lg-4 bi bi-chevron-right"><a href="{% url 'leads:detail' lead.id %}">{{ lead }} ({{ lead.deal_id|default:_("no deal id") }})</a></li>
-        {% endfor %}
-        </ul>
-    </div>
-</div>
-{% endif %}
+        {% if activities %}
+            <div class="col">
+                <div class="pydici-block h-100">
+                    <h2 class="pydici-block-title"><i class="bi bi-bullseye me-2" aria-hidden="true"></i>{% trans "Commmercial activities" %}</h2>
+                    <ul class="icon-list mb-0">
+                        {% for activity in activities %}
+                            <li class="bi bi-bullseye"><a href="{% url 'leads:activity_detail' activity.id %}">{{ activity.name }} ({{ activity.client_organisation|default:"" }} {{ activity.contact|default:"" }})</a></li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        {% endif %}
 
-{% if activities %}
-<div class="row">
-    <div class="col-12">
-        <h2>{% trans "Commmercial activities" %}</h2>
-        <ul class="row icon-list">
-        {% for activity in activities %}
-            <li class="col-12 col-sm-12 col-md-6 col-lg-4 bi bi-chevron-right"><a href="{% url 'leads:activity_detail' activity.id %}">{{ activity.name }} ({{ activity.client_organisation|default:"" }} {{ activity.contact|default:"" }})</a></li>
-        {% endfor %}
-        </ul>
-    </div>
-</div>
-{% endif %}
+        {% if active_missions %}
+            <div class="col">
+                <div class="pydici-block h-100">
+                    <h2 class="pydici-block-title"><i class="bi bi-calendar2-check me-2" aria-hidden="true"></i>{% trans "Actives missions" %}</h2>
+                    <ul class="icon-list mb-0">
+                        {% for mission in active_missions %}
+                            <li class="bi bi-calendar2-check"><a href="{% url 'staffing:mission_home' mission.id %}">{{ mission.full_name }}</a></li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        {% endif %}
 
-{% if active_missions %}
-<div class="row">
-    <div class="col-12">
-        <h2 class="col-lg-12">{% trans "Actives missions" %}</h2>
-        <ul class="row icon-list">
-        {% for mission in active_missions %}
-            <li class="col-12 col-sm-12 col-md-6 col-lg-4 bi bi-chevron-right"><a href="{% url 'staffing:mission_home' mission.id %}">{{ mission.full_name }}</a></li>
-        {% endfor %}
-        </ul>
-    </div>
-</div>
-{% endif %}
+        {% if archived_missions %}
+            <div class="col">
+                <div class="pydici-block h-100">
+                    <h2 class="pydici-block-title"><i class="bi bi-archive me-2" aria-hidden="true"></i>{% trans "Archived missions" %}</h2>
+                    <ul class="icon-list mb-0">
+                        {% for mission in archived_missions %}
+                            <li class="bi bi-archive"><a href="{% url 'staffing:mission_home' mission.id %}">{{ mission.full_name }}</a></li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        {% endif %}
 
-{% if archived_missions %}
-<div class="row">
-    <div class="col-12">
-        <h2 class="col-lg-12">{% trans "Archived missions" %}</h2>
-        <ul class="row icon-list">
-        {% for mission in archived_missions %}
-            <li class="col-12 col-sm-12 col-md-6 col-lg-4 bi bi-chevron-right"><a href="{% url 'staffing:mission_home' mission.id %}">{{ mission.full_name }}</a></li>
-        {% endfor %}
-        </ul>
-    </div>
-</div>
-{% endif %}
+        {% if bills %}
+            <div class="col">
+                <div class="pydici-block h-100">
+                    <h2 class="pydici-block-title"><i class="bi bi-file-earmark-text me-2" aria-hidden="true"></i>{% trans "Client Bills" %}</h2>
+                    <ul class="icon-list mb-0">
+                        {% for bill in bills %}
+                            <li class="bi bi-file-earmark-text"><a href="{% url 'billing:client_bill_detail' bill.id %}?return_to={{ request.get_full_path }}">{{ bill }} - {{ bill.lead }} ({{ bill.get_state_display }})</a></li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        {% endif %}
 
-
-{% if bills %}
-    <div class="row">
-        <div class="col-12">
-            <h2>{% trans "Client Bills" %}</h2>
-            <ul class="row icon-list">
-            {% for bill in bills %}
-                <li class="col-12 col-sm-12 col-md-6 col-lg-4 bi bi-file-earmark-text"><a href="{% url 'billing:client_bill_detail' bill.id %}?return_to={{ request.get_full_path }}">{{ bill }} - {{ bill.lead }} ({{ bill.get_state_display }})</a></li>
-            {% endfor %}
-            </ul>
-        </div>
-    </div>
-{% endif %}
+    </div> {# end of categories grid #}
 
 </div> {# end of search results #}
 
-<script type="text/JavaScript">
+<script type="text/javascript">
     function highlight(text) {
       if (text.length > 0) {
-          var re = new RegExp(text,"gi");
+          // Escape regex special characters so the query is matched literally
+          var re = new RegExp(text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
           $("#search-results").find("a").each(function() {
-                this.innerHTML = this.innerHTML.replace(re,"<span class='search-highlight'>" +  text + "</span>");
+                var node = this;
+                node.innerHTML = node.innerHTML.replace(re, function(match) {
+                    return "<span class='search-highlight'>" + match + "</span>";
+                });
           });
       }
     }
