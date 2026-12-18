@@ -1,7 +1,7 @@
 {% load i18n %}
 {% load cache %}
 {% load pydici_filters %}
-<nav class="navbar navbar-expand-lg navbar-light bg-light">
+<nav class="navbar navbar-expand-lg navbar-light pydici-navbar">
   <div class="container-fluid">
     <a class="navbar-brand" href="{% url 'core:index' %}">
           <img alt="" src="{{ foo | get_logo_url }}" height=20/>
@@ -14,12 +14,12 @@
             <ul class="navbar-nav me-auto mb-2 mb-lg-0"> {# left main menu #}
                 {% cache 3600 menu request.user.id request.session.subsidiary_id %}
                     {% if pydici_feature.reports %}
-                        <li><a class="nav-link" href="{% url 'core:dashboard' %}">{% trans "Dashboard" %}</a></li>
+                        <li><a class="nav-link" href="{% url 'core:dashboard' %}"><i class="bi bi-speedometer2"></i>{% trans "Dashboard" %}</a></li>
                     {% endif %}
                     {% if pydici_feature.leads %}
                       <li class="nav-item dropdown">
                           <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            {% trans "Business" %}
+                            <i class="bi bi-diagram-3"></i>{% trans "Business" %}
                           </a>
                           <ul class="dropdown-menu pydici-on-top" aria-labelledby="navbarDropdown">
                               <li class="dropdown-header">{% trans "Leads" %}</li>
@@ -58,12 +58,12 @@
                           </ul>
                       </li>
                     {% else %}
-                        <li class="nav-item"><a class="nav-link disabled" href="#" tabindex="-1" aria-disabled="true">{% trans "Leads" %}</a></li>
+                        <li class="nav-item"><a class="nav-link disabled" href="#" tabindex="-1" aria-disabled="true"><i class="bi bi-diagram-3"></i>{% trans "Leads" %}</a></li>
                     {% endif %}
 
                     <li class="nav-item dropdown">
                       <a class="nav-link dropdown-toggle" href="#"  role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                        {% trans "Planning" %}
+                        <i class="bi bi-calendar2-check"></i>{% trans "Planning" %}
                       </a>
                       <ul class="dropdown-menu pydici-on-top" aria-labelledby="navbarDropdown">
                           {% if pydici_feature.staffing_mass %}
@@ -94,7 +94,7 @@
                     {% if pydici_feature.management %}
                         <li class="nav-item dropdown">
                               <a class="nav-link dropdown-toggle" href="#"  role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                {% trans "Operations control" %}
+                                <i class="bi bi-clipboard-data"></i>{% trans "Operations control" %}
                               </a>
                               <ul class="dropdown-menu pydici-on-top" aria-labelledby="navbarDropdown">
                                   <li><a class="dropdown-item" href="{% url 'staffing:prod_report' %}">{% trans "Staff production" %}</a></li>
@@ -124,7 +124,7 @@
                     {% if pydici_feature.3rdparties %}
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle" href="#"  role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                {% trans "Third parties" %}
+                                <i class="bi bi-boxes"></i>{% trans "Third parties" %}
                             </a>
                             <ul class="dropdown-menu pydici-on-top" aria-labelledby="navbarDropdown">
                                 <li class="dropdown-header">{% trans "Create" %}</li>
@@ -144,13 +144,13 @@
                             </ul>
                         </li>
                     {% else %}
-                        <li class="nav-item"><a class="nav-link disabled" href="#" tabindex="-1" aria-disabled="true">{% trans "Third parties" %}</a></li>
+                        <li class="nav-item"><a class="nav-link disabled" href="#" tabindex="-1" aria-disabled="true"><i class="bi bi-boxes"></i>{% trans "Third parties" %}</a></li>
                     {% endif %}
 
                     {% if pydici_feature.management %}
                             <li class="nav-item dropdown">
                                 <a class="nav-link dropdown-toggle" href="#"  role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                    {% trans "Expenses" %}
+                                    <i class="bi bi-cash-stack"></i>{% trans "Expenses" %}
                                 </a>
                                 <ul class="dropdown-menu pydici-on-top" aria-labelledby="navbarDropdown">
                                     <li><a class="dropdown-item" href="{% url 'expense:expenses' %}">{% trans "Expenses" %}</a></li>
@@ -166,7 +166,7 @@
                     {% if pydici_feature.management %}
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle" href="#"  role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                {% trans "Billing" %}
+                                <i class="bi bi-receipt"></i>{% trans "Billing" %}
                             </a>
                             <ul class="dropdown-menu pydici-on-top" aria-labelledby="navbarDropdown">
                                 {% if pydici_feature.billing_request %}
@@ -205,7 +205,7 @@
 
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            {% trans "Help" %}
+                            <i class="bi bi-question-circle"></i>{% trans "Help" %}
                         </a>
                         <ul class="dropdown-menu pydici-on-top" aria-labelledby="navbarDropdown">
                             {% if user.is_staff %}
@@ -226,26 +226,30 @@
             </ul> {# end of left main menu #}
 
             {% if pydici_feature.search %}
-                <form class="d-flex" action="{% url 'core:search' %}" method="GET">
-                    <input class="form-control me-2" type="search" placeholder="{% trans 'search' %}" aria-label="Search" name="q" value="{{ query|escape }}">
+                <form class="pydici-search me-2" action="{% url 'core:search' %}" method="GET" role="search">
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-search"></i></span>
+                        <input class="form-control" type="search" placeholder="{% trans 'search' %}" aria-label="Search" name="q" value="{{ query|escape }}">
+                    </div>
                 </form>
             {% endif %}
 
             {# subsidiary context switcher #}
             <div class="btn-group me-2" role="group">
-              <button type="button" class="btn btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+              <button type="button" class="btn dropdown-toggle pydici-subsidiary-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                  <i class="bi bi-building"></i>
                   {% if current_subsidiary %}{{ current_subsidiary }}{% else %}{% trans 'all subsidiaries' %}{% endif %}
               </button>
               <ul class="dropdown-menu dropdown-menu-end pydici-on-top">
                   {% for subsidiary in subsidiaries %}
-                        <li ><a class="dropdown-item {% if subsidiary.id == request.session.subsidiary_id %}bi-check{% endif %}"
-                                href="{{ request.path }}?subsidiary_id={{ subsidiary.id }}">
-                                {{ subsidiary }}
+                        <li><a class="dropdown-item" href="{{ request.path }}?subsidiary_id={{ subsidiary.id }}">
+                            {% if subsidiary.id == request.session.subsidiary_id %}<i class="bi bi-check"></i>{% endif %}
+                            {{ subsidiary }}
                         </a></li>
                   {% endfor %}
                 <li><hr class="dropdown-divider"></li>
                 <li><a class="dropdown-item" href="{{ request.path }}?subsidiary_id=0">
-                    {% if not current_subsidiary %}<i class="bi bi-check"></i> {% endif %}{% trans 'all subsidiaries' %}
+                    {% if not current_subsidiary %}<i class="bi bi-check"></i>{% endif %}{% trans 'all subsidiaries' %}
                 </a></li>
               </ul>
             </div>
@@ -259,7 +263,7 @@
                 {% with user.username|link_to_timesheet as link %}
                         {% if link %}<li class="nav-link">{{ link }}</li>{% endif %}
                 {% endwith %}
-                <li class="nav-link"><a class="dropdown-item" href="{% url 'expense:expenses' %}">{% trans "Expenses" %}</a></li>
+                <li class="nav-link"><a class="dropdown-item" href="{% url 'expense:expenses' %}"><i class="bi bi-cash-stack"></i>{% trans "Expenses" %}</a></li>
                 <li class="nav-link">{{ foo|get_admin_mail }}</li>
             </ul>
         {% endif %}

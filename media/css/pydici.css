@@ -653,6 +653,175 @@ body {
     padding: .25rem 1rem;
 }
 
+/* ===================== application menu (navbar) ===================== */
+.pydici-navbar {
+    background-color: var(--surface-card);
+    border-bottom: 1px solid var(--border-light);
+    box-shadow: var(--shadow-sm);
+}
+
+.pydici-navbar .navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+.pydici-navbar .navbar-toggler {
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+}
+
+/* top-level nav items */
+.pydici-navbar .navbar-nav .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+}
+.pydici-navbar .navbar-nav .nav-link .bi {
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    transition: color 0.15s ease;
+}
+.pydici-navbar .navbar-nav .nav-link:hover .bi,
+.pydici-navbar .navbar-nav .nav-link:focus .bi {
+    color: var(--accent-solid);
+}
+.pydici-navbar .navbar-nav .nav-link:focus-visible {
+    outline: 0;
+    box-shadow: 0 0 0 .25rem var(--accent-glow);
+}
+.pydici-navbar .navbar-nav .nav-link.active {
+    color: var(--text-primary);
+    background-color: var(--accent-glow-soft);
+}
+.pydici-navbar .navbar-nav .nav-link.active .bi {
+    color: var(--accent-solid);
+}
+
+/* dropdown panels */
+.pydici-navbar .dropdown-menu {
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    padding: .5rem;
+    min-width: 16rem;
+    max-height: 70vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-light) transparent;
+}
+.pydici-navbar .dropdown-menu::-webkit-scrollbar {
+    width: 8px;
+}
+.pydici-navbar .dropdown-menu::-webkit-scrollbar-track {
+    background: transparent;
+}
+.pydici-navbar .dropdown-menu::-webkit-scrollbar-thumb {
+    background-color: var(--border-light);
+    border-radius: 9999px;
+}
+
+.pydici-navbar .dropdown-menu.show {
+    animation: pydici-menu-open 0.15s ease-out;
+}
+@keyframes pydici-menu-open {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .pydici-navbar .dropdown-menu.show {
+        animation: none;
+    }
+}
+
+/* dropdown items */
+.pydici-navbar .dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    border-radius: var(--radius-sm);
+    padding: .4rem .6rem;
+    color: var(--text-primary);
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+.pydici-navbar .dropdown-item .bi {
+    flex-shrink: 0;
+    color: var(--text-secondary);
+}
+.pydici-navbar .dropdown-item:hover,
+.pydici-navbar .dropdown-item:focus {
+    background-color: var(--accent-glow-soft);
+    color: var(--text-primary);
+}
+
+/* dropdown headers & dividers */
+.pydici-navbar .dropdown-header {
+    font-size: .72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: var(--text-secondary);
+    padding: .5rem .6rem .25rem;
+}
+.pydici-navbar .dropdown-divider {
+    border-color: var(--border-light);
+}
+
+/* search box */
+.pydici-search {
+    width: 200px;
+    transition: width 0.2s ease;
+}
+.pydici-search:focus-within {
+    width: 260px;
+}
+@media (max-width: 991.98px) {
+    .pydici-search,
+    .pydici-search:focus-within {
+        width: 100%;
+    }
+}
+.pydici-search .input-group-text {
+    border-color: var(--border-light);
+    background-color: var(--surface-bg);
+    color: var(--text-secondary);
+}
+.pydici-search .form-control {
+    border-color: var(--border-light);
+    background-color: var(--surface-bg);
+    padding-left: .5rem;
+}
+
+/* subsidiary switcher */
+.pydici-subsidiary-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    background-color: var(--surface-card);
+    border: 1.5px solid var(--border-light);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    font-weight: 500;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+.pydici-subsidiary-toggle .bi {
+    color: var(--text-secondary);
+}
+.pydici-subsidiary-toggle:hover,
+.pydici-subsidiary-toggle:focus,
+.pydici-subsidiary-toggle[aria-expanded="true"] {
+    border-color: var(--accent-primary);
+    background-color: var(--accent-glow-soft);
+    color: var(--text-primary);
+}
+
 /* override bootstrap datepicker default */
 .datepicker {
     padding: .375rem .75rem; /* bootstrap default */
