@@ -15,6 +15,7 @@ from datetime import datetime, timedelta
 
 from leads.models import Lead, Activity
 from core.decorator import PydiciFeatureMixin, PydiciNonPublicdMixin
+from core.persistent_filters import PersistentFilters
 from crm.utils import get_subsidiary_from_session
 from leads.filters import ActivityFilter
 
@@ -176,7 +177,8 @@ class ActivityTableDT(PydiciNonPublicdMixin, PydiciFeatureMixin, BaseDatatableVi
         return qs
 
     def get_initial_queryset(self):
-        filter = ActivityFilter(self.request.GET, queryset=Activity.objects.all(), request=self.request)
+        pf = PersistentFilters(self.request)
+        filter = ActivityFilter(pf.filter_data(ActivityFilter), queryset=Activity.objects.all(), request=self.request)
         qs = filter.qs
         qs = self._filter_on_subsidiary(qs)
         qs= qs.order_by(F("due_date").desc(nulls_last=True))

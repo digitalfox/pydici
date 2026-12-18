@@ -31,6 +31,7 @@ from staffing.models import Timesheet, Mission
 from leads.utils import leads_state_stat
 from core.decorator import pydici_non_public, pydici_feature, PydiciNonPublicdMixin, PydiciFeatureMixin
 from core.utils import COLORS, get_parameter
+from core.persistent_filters import PersistentFilters
 from billing.models import ClientBill
 from billing.utils import get_client_billing_control_pivotable_data
 from staffing.views import mission_contacts
@@ -490,7 +491,8 @@ def company_detail(request, company_id):
     company = Company.objects.get(id=company_id)
     subsidiary = get_subsidiary_from_session(request)
     data_for_other_subsidiaries = False
-    mission_filter = MissionFilter(request.GET, queryset=Mission.objects.all())
+    pf = PersistentFilters(request)
+    mission_filter = MissionFilter(pf.filter_data(MissionFilter), queryset=Mission.objects.all())
 
     # Find leads of this company
     leads = Lead.objects.filter(client__organisation__company=company)

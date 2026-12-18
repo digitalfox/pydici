@@ -32,6 +32,7 @@ from leads.learn import compute_leads_state, compute_lead_similarity
 from leads.learn import predict_similar
 from core.utils import getLeadDirs, createProjectTree, to_int_or_round
 from core.decorator import pydici_non_public, pydici_feature
+from core.persistent_filters import PersistentFilters
 from people.models import Consultant
 from people.tasks import compute_consultant_tasks
 from leads.filters import ActivityFilter, ActivityFilterFormHelper
@@ -393,7 +394,8 @@ def activities(request):
     subsidiary = get_subsidiary_from_session(request)
     if subsidiary:
         qs = qs.filter(subsidiary=subsidiary)
-    filter = ActivityFilter(request.GET, queryset=qs, request=request)
+    pf = PersistentFilters(request)
+    filter = ActivityFilter(pf.filter_data(ActivityFilter), queryset=qs, request=request)
     kanban_columns = [(_("Sleeping"), filter.qs.filter(state="SLEEPING")), (_("Recently canceled"), filter.qs.recently_canceled()),
         (_("Late"), filter.qs.late()), (_("Recently done"), filter.qs.recently_done()), (_("Soon"), filter.qs.soon()),
         (_("Later"), filter.qs.later())]

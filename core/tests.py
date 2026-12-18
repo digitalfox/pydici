@@ -5,7 +5,7 @@ Test cases
 """
 
 # Python/Django test modules
-from django.test import TestCase, override_settings
+from django.test import TestCase, SimpleTestCase, RequestFactory, override_settings
 from django.contrib.auth.models import Group, User
 from django.contrib.staticfiles.testing import StaticLiveServerTestCase
 from django.conf import settings
@@ -257,6 +257,132 @@ class SimpleTest(TestCase):
             response = self.client.get(url, arg)
             self.assertEqual(response.status_code, 200,
                 "Failed to test pdc_review with arg %s (got %s instead of 200" % (arg, response.status_code))
+
+
+class PersistentFiltersTest(SimpleTestCase):
+    """django-filter FilterSet state is persisted in the user session, per page"""
+
+    def _request(self, session, path, match):
+        request = RequestFactory().get(path)
+        request.session = session
+        request.resolver_match = match
+        return request
+
+    def test_persistent_filters(self):
+        from django.urls import reverse, resolve
+        from core.persistent_filters import PersistentFilters, SESSION_KEY
+        from people.filters import ConsultantFilter
+
+        session = {}
+        page = reverse("staffing:holidays_planning")
+        match = resolve(page)
+        self.assertEqual(match.view_name, "staffing:holidays_planning")
+
+        # A submitted filter is stored in the session, the other URL parameters are ignored
+        request = self._request(session, page + "?subcontractor=True&year=2025&month=06", match)
+        data = PersistentFilters(request).filter_data(ConsultantFilter)
+        self.assertEqual(data.get("subcontractor"), "True")
+        self.assertNotIn("year", data)
+        self.assertNotIn("month", data)
+        self.assertEqual(session[SESSION_KEY]["staffing:holidays_planning"]["ConsultantFilter"], {"subcontractor": "True"})
+
+        # On the next visit, the persisted value is applied
+        request = self._request(session, page, match)
+        data = PersistentFilters(request).filter_data(ConsultantFilter)
+        self.assertEqual(data.get("subcontractor"), "True")
+
+        # request.GET overrides the persisted value
+        request = self._request(session, page + "?subcontractor=False", match)
+        data = PersistentFilters(request).filter_data(ConsultantFilter)
+        self.assertEqual(data.get("subcontractor"), "False")
+        self.assertEqual(session[SESSION_KEY]["staffing:holidays_planning"]["ConsultantFilter"], {"subcontractor": "False"})
+
+        # An empty value clears the persisted value (no value = no filter)
+        request = self._request(session, page + "?subcontractor=", match)
+        data = PersistentFilters(request).filter_data(ConsultantFilter)
+        self.assertEqual(data.get("subcontractor"), "")
+        self.assertNotIn(SESSION_KEY, session)
+
+    def test_persistent_filters_multiple_values(self):
+        from django.urls import reverse, resolve
+        from core.persistent_filters import PersistentFilters, SESSION_KEY
+        from people.filters import ConsultantFilter
+
+        session = {}
+        page = reverse("staffing:holidays_planning")
+        match = resolve(page)
+
+        # Multi-value filters are stored as a list and applied on the next visit
+        request = self._request(session, page + "?profil=1&profil=2", match)
+        data = PersistentFilters(request).filter_data(ConsultantFilter)
+        self.assertEqual(data.getlist("profil"), ["1", "2"])
+        self.assertEqual(session[SESSION_KEY]["staffing:holidays_planning"]["ConsultantFilter"], {"profil": ["1", "2"]})
+        request = self._request(session, page, match)
+        data = PersistentFilters(request).filter_data(ConsultantFilter)
+        self.assertEqual(data.getlist("profil"), ["1", "2"])
+
+    def test_persistent_filters_per_page(self):
+        from django.urls import reverse, resolve
+        from core.persistent_filters import PersistentFilters, SESSION_KEY
+        from people.filters import ConsultantFilter
+
+        session = {}
+        # A filter on one page is not applied on another page
+        match1 = resolve(reverse("staffing:holidays_planning"))
+        match2 = resolve(reverse("staffing:prod_report"))
+        request = self._request(session, reverse("staffing:holidays_planning") + "?subcontractor=True", match1)
+        PersistentFilters(request).filter_data(ConsultantFilter)
+        self.assertIn(SESSION_KEY, session)
+        request = self._request(session, reverse("staffing:prod_report"), match2)
+        data = PersistentFilters(request).filter_data(ConsultantFilter)
+        self.assertEqual(data.get("subcontractor"), None)
+
+    def test_persistent_filters_page_override(self):
+        from django.urls import reverse, resolve
+        from core.persistent_filters import PersistentFilters, SESSION_KEY
+        from people.filters import ConsultantFilter
+
+        session = {}
+        # The index and year/month URLs of pdc_review are the same page
+        match_index = resolve(reverse("staffing:pdcreview-index"))
+        match_month = resolve(reverse("staffing:pdcreview", args=(2025, 6)))
+        request = self._request(session, reverse("staffing:pdcreview", args=(2025, 6)) + "?subcontractor=True", match_month)
+        PersistentFilters(request, page="pdcreview").filter_data(ConsultantFilter)
+        self.assertEqual(session[SESSION_KEY]["pdcreview"]["ConsultantFilter"], {"subcontractor": "True"})
+        request = self._request(session, reverse("staffing:pdcreview-index"), match_index)
+        data = PersistentFilters(request, page="pdcreview").filter_data(ConsultantFilter)
+        self.assertEqual(data.get("subcontractor"), "True")
+
+    def test_persistent_filters_param(self):
+        from django.urls import reverse, resolve
+        from core.persistent_filters import PersistentFilters, SESSION_KEY, PARAMS_KEY
+
+        session = {}
+        # Plain URL parameters (not FilterSet fields) are persisted per page
+        match = resolve(reverse("staffing:pdcreview", args=(2025, 6)))
+        page = reverse("staffing:pdcreview", args=(2025, 6))
+        request = self._request(session, page + "?groupby=level", match)
+        self.assertEqual(PersistentFilters(request, page="pdcreview").param("groupby", "manager", ("manager", "level")), "level")
+        self.assertEqual(session[SESSION_KEY]["pdcreview"][PARAMS_KEY], {"groupby": "level"})
+
+        # On the next visit (another month of the same page), the persisted value is applied
+        request = self._request(session, reverse("staffing:pdcreview", args=(2025, 7)), match)
+        self.assertEqual(PersistentFilters(request, page="pdcreview").param("groupby", "manager", ("manager", "level")), "level")
+
+        # An invalid value does not override the persisted value
+        request = self._request(session, page + "?groupby=position", match)
+        self.assertEqual(PersistentFilters(request, page="pdcreview").param("groupby", "manager", ("manager", "level")), "level")
+        self.assertEqual(session[SESSION_KEY]["pdcreview"][PARAMS_KEY], {"groupby": "level"})
+
+        # request.GET overrides the persisted value, the default value is not stored
+        request = self._request(session, page + "?groupby=manager", match)
+        self.assertEqual(PersistentFilters(request, page="pdcreview").param("groupby", "manager", ("manager", "level")), "manager")
+        self.assertNotIn(SESSION_KEY, session)
+
+        # Without a stored value, the default is used and the session stays clean
+        request = self._request(session, page, match)
+        self.assertEqual(PersistentFilters(request, page="pdcreview").param("groupby", "manager", ("manager", "level")), "manager")
+        self.assertNotIn(SESSION_KEY, session)
 
 
 class UtilsTest(TestCase):

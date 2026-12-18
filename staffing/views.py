@@ -50,6 +50,7 @@ from core.utils import working_days, nextMonth, previousMonth, daysOfMonth, prev
     to_int_or_round, COLORS, cumulateList, user_has_feature, get_parameter, \
     get_fiscal_years_from_qs, get_fiscal_year
 from core.decorator import pydici_non_public, pydici_feature, PydiciNonPublicdMixin
+from core.persistent_filters import PersistentFilters
 from staffing.utils import gatherTimesheetData, saveTimesheetData, saveFormsetAndLog, \
     sortMissions, holidayDays, staffingDates, time_string_for_day_percent, \
     timesheet_report_data, timesheet_report_data_grouped, check_timesheet_validity, compute_mission_consultant_rates, \
@@ -129,7 +130,8 @@ def check_user_timesheet_access(user, consultant, timesheet_month):
 @pydici_non_public
 def missions(request, only_active=True):
     """List of missions"""
-    filter = MissionFilter(request.GET, queryset=Mission.objects.all())
+    pf = PersistentFilters(request)
+    filter = MissionFilter(pf.filter_data(MissionFilter), queryset=Mission.objects.all())
     if only_active:
         data_url = reverse('staffing:active_mission_table_DT')
     else:
@@ -449,15 +451,10 @@ def pdc_review(request, year=None, month=None):
         except ValueError:
             pass
 
-    projection = "balanced"
-    if "projection" in request.GET:
-        if request.GET["projection"] in ("none", "balanced", "full"):
-            projection = request.GET["projection"]
+    pf = PersistentFilters(request, page="pdcreview")
 
-    groupby = "manager"
-    if "groupby" in request.GET:
-        if request.GET["groupby"] in ("manager", "level"):
-            groupby = request.GET["groupby"]
+    projection = pf.param("projection", "balanced", ("none", "balanced", "full"))
+    groupby = pf.param("groupby", "manager", tuple(groups))
 
     tags = None
     if "tag" in request.GET:
@@ -495,7 +492,7 @@ def pdc_review(request, year=None, month=None):
         available_month[month] = working_days(month, holidays_days)
 
     # Filter consultants
-    filter = ConsultantFilter(request.GET, queryset=Consultant.objects.filter(active=True, productive=True), request=request)
+    filter = ConsultantFilter(pf.filter_data(ConsultantFilter), queryset=Consultant.objects.filter(active=True, productive=True), request=request)
 
     consultants = filter.qs
     if tags:
@@ -699,7 +696,8 @@ def prod_report(request, year=None, month=None):
     n_month = 5
     tooltip_template = get_template("staffing/_consultant_prod_tooltip.html")
 
-    filter = ConsultantFilter(request.GET, queryset=Consultant.objects.filter(active=True, productive=True), request=request)
+    pf = PersistentFilters(request)
+    filter = ConsultantFilter(pf.filter_data(ConsultantFilter), queryset=Consultant.objects.filter(active=True, productive=True), request=request)
 
     all_status = {"ok": "#43E707",
                   "ko": "#E76F6F",
@@ -1349,7 +1347,8 @@ def all_timesheet(request, year=None, month=None):
     subsidiary = get_subsidiary_from_session(request)
     timesheets = None
 
-    consultant_filter = ConsultantFilter(request.GET, request=request)
+    pf = PersistentFilters(request)
+    consultant_filter = ConsultantFilter(pf.filter_data(ConsultantFilter), request=request)
 
     if year and month:
         month = date(int(year), int(month), 1)
@@ -1661,7 +1660,8 @@ def holiday_balances_report(request):
     if subsidiary:
         balances = balances.filter(consultant__company=subsidiary)
 
-    filter = ConsultantFilter(request.GET, queryset=Consultant.objects.filter(active=True), request=request)
+    pf = PersistentFilters(request)
+    filter = ConsultantFilter(pf.filter_data(ConsultantFilter), queryset=Consultant.objects.filter(active=True), request=request)
     balances = balances.filter(consultant__in= filter.qs.filter(active=True))
 
     data = []
@@ -1717,7 +1717,8 @@ def holidays_planning(request, year=None, month=None):
     else:
         month = date.today().replace(day=1)
 
-    filter = ConsultantFilter(request.GET, queryset=Consultant.objects.filter(active=True), request=request)
+    pf = PersistentFilters(request)
+    filter = ConsultantFilter(pf.filter_data(ConsultantFilter), queryset=Consultant.objects.filter(active=True), request=request)
 
     holidays_days = PublicHoliday.objects.all().values_list("day", flat=True)
     days = daysOfMonth(month)
@@ -2371,7 +2372,8 @@ def graph_timesheet_rates_bar(request):
     timesheetEndDate = date.today()
 
     # Filter on consultant request params
-    consultants = ConsultantFilter(request.GET, request=request).qs
+    pf = PersistentFilters(request)
+    consultants = ConsultantFilter(pf.filter_data(ConsultantFilter), request=request).qs
     if tags:
         for tag in tags:
             consultants = consultants.filter(tagged_items__tag__id=tag, tagged_items__nature="1_KNOWLEDGE")
@@ -2443,7 +2445,8 @@ def graph_profile_rates(request):
         wished_tags = [int(i) for i in request.GET.getlist("wish-tag")]
 
     # Filter on consultant request params
-    consultantFilter = ConsultantFilter(request.GET, request=request)
+    pf = PersistentFilters(request)
+    consultantFilter = ConsultantFilter(pf.filter_data(ConsultantFilter), request=request)
 
     consultants = consultantFilter.qs.filter(productive=True,
                                             timesheet__working_date__gte=timesheetStartDate,
