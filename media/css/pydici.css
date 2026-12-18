@@ -57,7 +57,7 @@ div.table-pydici-all-timesheets {
 }
 
 
-.pydici-more-less { cursor:pointer; color:grey }
+.pydici-more-less { cursor:pointer; color:grey}
 
 
 /* jquery ui customisation */
@@ -69,7 +69,7 @@ div.table-pydici-all-timesheets {
 a { color: #8F6749; }
 a:link, a:visited { color: #8F6749; }
 a:hover { color: #883915; }
-a.button-link:link, a.button-link:visited { color: #333; }
+a.button-link:link, a.button-link:visited { color: var(--text-primary); }
 
 /* disabled items */
 a.disabled-items {
@@ -169,8 +169,8 @@ h5 { font-size: 0.875rem; font-weight: 600; }
 /* Reduce font size for bill form */
 .pydici-bill-input > input, .pydici-bill-input > span > span > span { font-size: 0.8rem !important;}
 
-.pydici-mission-timesheet > thead > tr > th, .pydici-mission-timesheet > tbody > tr > th, .pydici-mission-timesheet > tfoot > tr > th, .pydici-mission-timesheet > thead > tr > td, .pydici-mission-timesheet > tbody > tr > td, .pydici-mission-timesheet > tfoot > tr > td  { border-right:1px solid #DDDDDD;}
-.pydici-mission-timesheet {  border-left:1px solid #DDDDDD; border-bottom:1px solid #DDDDDD;}
+.pydici-mission-timesheet > thead > tr > th, .pydici-mission-timesheet > tbody > tr > th, .pydici-mission-timesheet > tfoot > tr > th, .pydici-mission-timesheet > thead > tr > td, .pydici-mission-timesheet > tbody > tr > td, .pydici-mission-timesheet > tfoot > tr > td  { border-right:1px solid #ddd;}
+.pydici-mission-timesheet {  border-left:1px solid #ddd; border-bottom:1px solid #ddd;}
 .pydici-mission-timesheet > tbody > tr > td { padding-right: 1px;}
 
 .timesheet-nav-btn {
@@ -207,7 +207,7 @@ h5 { font-size: 0.875rem; font-weight: 600; }
     position: sticky;
     bottom: 0;
     padding:0.5rem;
-    border-top: 1px solid #DDDDDD;
+    border-top: 1px solid #ddd;
     background-color: white;
 }
 
@@ -215,7 +215,7 @@ h5 { font-size: 0.875rem; font-weight: 600; }
 @media (max-width: 767px) {
     .submit-row.sticky {
         padding:0.2rem 0.2rem 0.4rem 0.2rem;
-        border-right: 1px solid #DDDDDD;
+        border-right: 1px solid #ddd;
     }
     .submit-row.sticky > button[type=submit] {
         width: 100%;
@@ -225,7 +225,7 @@ h5 { font-size: 0.875rem; font-weight: 600; }
 /* Small grid like timesheet */
 .tablesmall-form-row td { padding:0px; margin:0px; vertical-align: middle;}
 .tablesmall-form-row input {  background: var(--surface-bg); margin: 0; border-radius: 3px; border: 1px solid transparent; transition: border-color 0.1s ease, background-color 0.1s ease;}
-.tablesmall-form-row input:focus { border-color: var(--accent-primary); background-color: #fff; box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.15); }
+.tablesmall-form-row input:focus { border-color: var(--accent-primary); background-color: #fff; box-shadow: 0 0 0 2px var(--accent-glow-soft); }
 
 .tablesmall-form-row input.timesheet-keyboard {
     margin: 0px;
@@ -246,7 +246,7 @@ h5 { font-size: 0.875rem; font-weight: 600; }
 
 .tablesmall-form-row input.timesheet-keyboard:focus {
     border-color: var(--accent-primary);
-    box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.15);
+    box-shadow: 0 0 0 2px var(--accent-glow-soft);
 }
 
 .modified, .tablesmall-form-row input.modified {
@@ -491,6 +491,10 @@ div.ui-tooltip {
 /* shared colors and styles */
 :root {
   --accent-primary: rgba(244,141,51, 0.9);
+  --accent-solid: #f59e0b;
+  --accent-glow-soft: rgba(244,141,51,.15);
+  --accent-glow: rgba(244,141,51,.3);
+  --accent-glow-strong: rgba(244,141,51,.5);
   --accent-light: #f3f4f6;
   --accent-dark: #1f2937;
   --surface-bg: #f8fafc;
@@ -531,21 +535,21 @@ body {
     box-shadow: 0 2px 4px rgba(0,0,0,0.04);
 }
 .btn-primary:focus {
-    box-shadow: 0 0 0 .25rem rgba(217,119,6,.3);
+    box-shadow: 0 0 0 .25rem var(--accent-glow);
     border-color: var(--accent-primary);
     background-color: var(--accent-primary);
     color: #fff;
 }
 
 .btn-primary:active:focus {
-    box-shadow: 0 0 0 .25rem rgba(217,119,6,.3);
+    box-shadow: 0 0 0 .25rem var(--accent-glow);
     border-color: var(--accent-primary);
     background-color: var(--accent-primary);
     color: #fff;
 }
 
 .btn-primary.active, .btn-primary.active:focus {
-    box-shadow: 0 0 0 .25rem rgba(217,119,6,.3);
+    box-shadow: 0 0 0 .25rem var(--accent-glow);
     border-color: var(--accent-primary);
     background-color: var(--accent-primary);
     color: #fff;
@@ -555,7 +559,7 @@ body {
     border-radius: var(--radius-md) !important;
     padding: 0.5rem 0.75rem;
     font-weight: 500;
-    color: #333 !important;
+    color: var(--text-primary) !important;
 }
 .page-link:hover {
     color: var(--accent-primary) !important;
@@ -588,23 +592,23 @@ body {
 .page-link:focus, .select2-container--bootstrap-5.select2-container--focus .select2-selection,  .select2-container--bootstrap-5.select2-container--open .select2-selection,
 .select2-container--bootstrap-5 .select2-dropdown .select2-search .select2-search__field:focus,
 .form-select:focus, .form-control:focus {
-    box-shadow: 0 0 0 .25rem rgba(244,141,51,.3);
-    border-color: rgba(244,141,51, 0.9);
+    box-shadow: 0 0 0 .25rem var(--accent-glow);
+    border-color: var(--accent-primary);
 }
 
 .form-check-input:checked {
-    background-color: rgba(244,141,51, 0.9);
-    border-color: rgba(244,141,51);
+    background-color: var(--accent-primary);
+    border-color: var(--accent-solid);
 }
 
 .form-check-input:focus {
-    border-color: rgba(244,141,51);
+    border-color: var(--accent-solid);
     outline: 0;
-    box-shadow: 0 0 0 .25rem rgba(244,141,51,.5);
+    box-shadow: 0 0 0 .25rem var(--accent-glow-strong);
 }
 
 .select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option.select2-results__option--selected, .select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option[aria-selected="true"], .select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option.select2-results__option--highlighted, .nav-pills .nav-link.active {
-    color: #1e293b;
+    color: var(--text-primary);
     background-color: #93c5fd;
     border-radius: var(--radius-sm);
 }
@@ -613,7 +617,7 @@ body {
 .select2-container--bootstrap-5 .select2-dropdown .select2-results__options .select2-results__option[aria-selected="true"]:not(.select2-results__option--highlighted),
 .select2-container--default .select2-results__option--highlighted[aria-selected] {
     background-color: #93c5fd;
-    color: #1e293b;
+    color: var(--text-primary);
 }
 
 .dropdown-item.active, .dropdown-item:active {
@@ -642,7 +646,7 @@ body {
 }
 
 .page-link,.page-link:hover {
-    color: #333
+    color: var(--text-primary)
 }
 
 .dropdown-header {
@@ -651,7 +655,7 @@ body {
 
 /* override bootstrap datepicker default */
 .datepicker {
-    padding: .375rem .75rem; // bootstrap default
+    padding: .375rem .75rem; /* bootstrap default */
 }
 
 .datepicker table tr td.active.active,
@@ -674,7 +678,7 @@ body {
 .datepicker table tr td.active:hover:hover,
 .datepicker table tr td.active:hover[disabled],
 .datepicker table tr td.active[disabled] {
- background-color: rgba(244,141,51);
+ background-color: var(--accent-solid);
 }
 
 .datepicker table tr td.active, .datepicker table tr td.active.disabled, .datepicker table tr td.active.disabled:hover, .datepicker table tr td.active:hover {
@@ -790,7 +794,7 @@ body {
     padding: 0.25em 0.8em;
     border-radius: 9999px;
     display: inline-block;
-    border: 1px solid #f59e0b;
+    border: 1px solid var(--accent-solid);
     letter-spacing: 0.02em;
 }
 
