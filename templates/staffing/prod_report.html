@@ -151,29 +151,4 @@
     </div>
 </div>
 
-<SCRIPT type="text/JavaScript">
-<!--
-var cells=document.getElementsByTagName('td');
-var j=0;
-for(i in cells)
-{
-    if(/charge/.test(cells[i].className))
-    {
-        j++;
-        if (j%3==0)
-        {
-	        if(parseInt(cells[i].innerHTML)>5)
-	        {
-	            cells[i].style.backgroundColor='#ABFF91';
-	        }
-	        if(parseInt(cells[i].innerHTML)<0)
-	        {
-	            cells[i].style.backgroundColor='#FF8284';
-	        }
-        }
-    }
-}
-//-->
-</SCRIPT>
-
 {% endblock %}
