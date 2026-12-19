@@ -192,29 +192,6 @@ def lead_documents(request, lead_id):
 
 @pydici_non_public
 @pydici_feature("leads")
-def csv_export(request, target):
-    response = HttpResponse(content_type="text/csv")
-    response["Content-Disposition"] = "attachment; filename=%s" % _("leads.csv")
-    response.write(codecs.BOM_UTF8)  # Poor excel needs tiger bom to understand UTF-8 easily
-
-    writer = csv.writer(response, delimiter=';')
-    writer.writerow([_("Name"), _("Client"), _("Description"), _("Managed by"), _("Salesman"), _("Starting"),
-                                _("State"), _("Due date"), _("Staffing"), _("Sales (k€)"), _("Creation"),
-                                _("Updated")])
-    if target != "all":
-        leads = Lead.objects.active()
-    else:
-        leads = Lead.objects.all()
-    for lead in leads.order_by("creation_date"):
-        state = lead.get_state_display()
-        row = [lead.name, lead.client, lead.description, lead.responsible, lead.salesman, lead.start_date, state,
-                         lead.due_date, lead.staffing_list(), lead.sales, lead.creation_date, lead.update_date]
-        writer.writerow(row)
-    return response
-
-
-@pydici_non_public
-@pydici_feature("leads")
 def review(request):
     return render(request, "leads/review.html",
                   {"active_data_url": reverse('leads:active_lead_table_DT'),
