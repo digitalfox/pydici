@@ -25,11 +25,20 @@
                               <li class="dropdown-header">{% trans "Leads" %}</li>
                               <li><a class="dropdown-item" href="{% url 'leads:review' %}">{% trans "Current leads review" %}</a></li>
                               <li><a class="dropdown-item" href="{% url 'leads:lead' %}">{% trans 'New lead' %}</a></li>
+                              {% if pydici_feature.leads_list_all %}
+                                <li><a class="dropdown-item" href="{% url 'leads:leads' %}">{% trans "All leads" %}</a></li>
+                              {% endif %}
+                              {% if pydici_feature.reports %}
+                                <li><a class="dropdown-item" href="{% url 'leads:leads-pivotable' %}?{{scope_current_filter}}">{% trans "Leads pivot table" %}</a></li>
+                              {% endif %}
                               <li><hr class="dropdown-divider"></li>
                               <li class="dropdown-header">{% trans "Commercial activities" %}</li>
                               <li><a class="dropdown-item" href="{% url 'leads:activities' %}">{% trans 'All commercial activities' %}</a></li>
                               <li><a class="dropdown-item" href="{% url 'leads:activities' %}?responsible=TEAM">{% trans 'My team commercial activities' %}</a></li>
                               <li><a class="dropdown-item" href="{% url 'leads:activity' %}">{% trans 'New commercial activity' %}</a></li>
+                              {% if pydici_feature.reports %}
+                                <li><a class="dropdown-item" href="{% url 'leads:activities-pivotable' %}?{{scope_current_filter}}">{% trans "Activities pivot table" %}</a></li>
+                              {% endif %}
                               {% if pydici_feature.reports %}
                                 <li><hr class="dropdown-divider"></li>
                                 <li class="dropdown-header">{% trans "Rates Reporting" %}</li>
@@ -37,17 +46,6 @@
                                 <li><a class="dropdown-item" href="{% url 'staffing:rates_report' %}?{{scope_current_filter}}&step=month">{% trans "Production rates and daily rates by month" %}</a></li>
                                 <li><a class="dropdown-item" href="{% url 'staffing:rates_report' %}?{{scope_current_filter}}&step=year">{% trans "Production rates and daily rates by year" %}</a></li>
                                 <li><a class="dropdown-item" href="{% url 'crm:clients_ranking' %}{% if scope_current_filter %}?{{scope_current_filter}}{% endif %}">{% trans "Rate ranking" %}</a></li>
-                              {% endif %}
-                              <li><hr class="dropdown-divider"></li>
-                              <li class="dropdown-header">{% trans "Leads Reporting" %}</li>
-                              {% if pydici_feature.leads_list_all %}
-                                <li><a class="dropdown-item" href="{% url 'leads:leads' %}">{% trans "All leads" %}</a></li>
-                              {% endif %}
-                              {% if pydici_feature.reports %}
-                                <li><a class="dropdown-item" href="{% url 'leads:leads-pivotable' %}?{{scope_current_filter}}">{% trans "Leads pivot table" %}</a></li>
-                                <li><hr class="dropdown-divider"></li>
-                                <li class="dropdown-header">{% trans "Commercial activities reporting" %}</li>
-                                <li><a class="dropdown-item" href="{% url 'leads:activities-pivotable' %}?{{scope_current_filter}}">{% trans "Activities pivot table" %}</a></li>
                               {% endif %}
                           </ul>
                       </li>
