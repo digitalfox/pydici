@@ -794,6 +794,15 @@ body {
         width: 100%;
     }
 }
+/* narrower search box between lg and xxl, where the menu shows icons only */
+@media (min-width: 992px) and (max-width: 1500px) {
+    .pydici-search {
+        width: 140px;
+    }
+    .pydici-search:focus-within {
+        width: 200px;
+    }
+}
 .pydici-search .input-group-text {
     border-color: var(--border-light);
     background-color: var(--surface-bg);
