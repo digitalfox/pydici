@@ -40,23 +40,6 @@ from leads.filters import ActivityFilter, ActivityFilterFormHelper
 
 @pydici_non_public
 @pydici_feature("leads")
-def summary_mail(request, html=True):
-    """Ready to copy/paste in mail summary leads activity"""
-    today = datetime.today()
-    delay = timedelta(days=6)  # Six days
-    leads = []
-    for state in ("WON", "FORGIVEN", "LOST", "SLEEPING", "WRITE_OFFER", "OFFER_SENT", "NEGOTIATION", "QUALIF"):
-        rs = Lead.objects.filter(state=state).order_by("-update_date")
-        if state in ("WON", "FORGIVEN", "LOST", "SLEEPING"):
-            rs = rs.filter(update_date__gte=(today - delay))
-        leads.append(rs)
-    if html:
-        return render(request, "leads/mail.html", {"lead_group": leads})
-    else:
-        return render(request, "leads/mail.txt", {"lead_group": leads}, content_type="text/plain; charset=utf-8")
-
-@pydici_non_public
-@pydici_feature("leads")
 def detail(request, lead_id):
     """Lead detailed description"""
     try:

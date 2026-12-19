@@ -45,8 +45,6 @@
                               {% endif %}
                               {% if pydici_feature.reports %}
                                 <li><a class="dropdown-item" href="{% url 'leads:leads-pivotable' %}?{{scope_current_filter}}">{% trans "Leads pivot table" %}</a></li>
-                                <li><a class="dropdown-item" href="{% url 'leads:summary_mail_html' %}">{% trans "Week summary mail (html)" %}</a></li>
-                                <li><a class="dropdown-item" href="{% url 'leads:summary_mail_text' %}">{% trans "Week summary mail (text)" %}</a></li>
                                 <li><hr class="dropdown-divider"></li>
                                 <li class="dropdown-header">{% trans "Commercial activities reporting" %}</li>
                                 <li><a class="dropdown-item" href="{% url 'leads:activities-pivotable' %}?{{scope_current_filter}}">{% trans "Activities pivot table" %}</a></li>

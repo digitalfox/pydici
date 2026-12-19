@@ -37,7 +37,6 @@ PYDICI_PAGES = ("/",
                 "/leads/2/",
                 "/leads/3/",
                 "/admin/",
-                "/leads/mail/html",
                 "/leads/review",
                 "/staffing/pdcreview/",
                 "/staffing/pdc_optim/",
@@ -135,19 +134,14 @@ PYDICI_PAGES = ("/",
                 "/tag/manage",
                 )
 
-PYDICI_NON_HTML_PAGES = ("/leads/csv/all",
-                         "/leads/csv/active",
-                         "/leads/mail/text",
-                         "/staffing/timesheet/detailed/?",
+PYDICI_NON_HTML_PAGES = ("/staffing/timesheet/detailed/?",
                          "/staffing/timesheet/detailed/2010/11",
                          "/staffing/timesheet/detailed/2010/11?csv",
                          "/billing/bill/client/pdf/1",
                          "/billing/bill/client/html/1",
                          "/billing/bill/internal/pdf/1",
                          "/billing/bill/internal/html/1",
-                         "/billing/bill/file/client/1",
-                         "/leads/csv/leads",
-                         "/leads/csv/active-leads",
+                         "/billing/bill/file/client/1"
 )
 
 PYDICI_AJAX_PAGES = (
