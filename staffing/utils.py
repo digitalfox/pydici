@@ -477,9 +477,8 @@ def clean_mission_price(mission, price):
 def prod_report_status_color(ratio):
     """Status color for the gradient mode of prod_report."""
     anchors = ((0.5, (231, 111, 111)),    # plain red (#E76F6F)
-               (0.8, (231, 158, 111)),    # orange (#E79E6F)
-               (0.99, (162, 231, 116)),   # gentle green (#A2E774)
-               (1.05, (162, 231, 116)),   # gentle green
+               (0.9, (231, 158, 111)),    # orange (#E79E6F)
+               (1.0, (162, 231, 116)),   # gentle green (#A2E774)
                (1.2, (67, 231, 7)))       # plain green (#43E707)
     if ratio <= anchors[0][0]:
         return "#%02X%02X%02X" % anchors[0][1]
