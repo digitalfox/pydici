@@ -34,7 +34,30 @@
     <div class="col-lg-8 col-md-12">
         {% crispy filter.form filter_form_helper %}
     </div>
+    <div class="col-lg-4 col-md-12 d-flex justify-content-end prod-status-btn">
+        <div class="btn-group my-3" role="group" aria-label="{% trans 'Objective status display' %}">
+            <a class="btn btn-primary {% if status_mode == 'gradient' %}active{% endif %}"
+               title="{% trans 'Color production as a gradient of the objective' %}"
+               href="{% url 'staffing:prod_report' year=end_date|date:'Y' month=end_date|date:'m' %}/?{% if status_toggle_params %}{{ status_toggle_params.urlencode }}&{% endif %}status_mode=gradient">
+                <i class="bi bi-palette"></i> {% trans "Gradient" %}
+            </a>
+            <a class="btn btn-primary {% if status_mode != 'gradient' %}active{% endif %}"
+               title="{% trans 'Color production with the detailed objective status' %}"
+               href="{% url 'staffing:prod_report' year=end_date|date:'Y' month=end_date|date:'m' %}/?{% if status_toggle_params %}{{ status_toggle_params.urlencode }}&{% endif %}status_mode=detailed">
+                <i class="bi bi-list-ol"></i> {% trans "Detailed objective" %}
+            </a>
+        </div>
+    </div>
 </div>
+
+{% if status_mode == "gradient" %}
+<script>
+    /* keep the current status mode when the filter form is submitted */
+    $(document).ready(function() {
+        $('form:has(input.filter-submit-btn)').append('<input type="hidden" name="status_mode" value="{{ status_mode }}">');
+    });
+</script>
+{% endif %}
 
 <div class="row mb-3">
     <div class="col-md-12">

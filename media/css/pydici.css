@@ -977,6 +977,12 @@ body {
     margin-top: 28px; /* I would have prefered a vertical alignment...*/
 }
 
+.prod-status-btn {
+    margin-top: 28px;
+    margin-bottom: 20px;
+}
+
+
 .kanban svg {
   max-width: 1600px !important;
 }

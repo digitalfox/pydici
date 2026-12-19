@@ -696,6 +696,9 @@ def prod_report(request, year=None, month=None):
     n_month = 5
     tooltip_template = get_template("staffing/_consultant_prod_tooltip.html")
     status_mode = request.GET.get("status_mode", "detailed")
+    # Query string without status_mode, to keep other filters when switching status mode
+    status_toggle_params = request.GET.copy()
+    status_toggle_params.pop("status_mode", None)
 
     pf = PersistentFilters(request)
     filter = ConsultantFilter(pf.filter_data(ConsultantFilter), queryset=Consultant.objects.filter(active=True, productive=True), request=request)
@@ -866,7 +869,9 @@ def prod_report(request, year=None, month=None):
                    "previous_slice_date": previous_slice_date,
                    "next_slice_date": next_slice_date,
                    "filter": filter,
-                   "filter_form_helper": ConsultantFilterFormHelper()})
+                   "filter_form_helper": ConsultantFilterFormHelper(),
+                   "status_mode": status_mode,
+                   "status_toggle_params": status_toggle_params})
 
 
 @pydici_non_public
