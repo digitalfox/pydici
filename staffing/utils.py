@@ -473,3 +473,19 @@ def clean_mission_price(mission, price):
 
     # No error, we return data as is
     return price
+
+def prod_report_status_color(ratio):
+    """Status color for the gradient mode of prod_report."""
+    anchors = ((0.5, (231, 111, 111)),    # plain red (#E76F6F)
+               (0.8, (231, 158, 111)),    # orange (#E79E6F)
+               (0.99, (162, 231, 116)),   # gentle green (#A2E774)
+               (1.05, (162, 231, 116)),   # gentle green
+               (1.2, (67, 231, 7)))       # plain green (#43E707)
+    if ratio <= anchors[0][0]:
+        return "#%02X%02X%02X" % anchors[0][1]
+    if ratio >= anchors[-1][0]:
+        return "#%02X%02X%02X" % anchors[-1][1]
+    for (r0, c0), (r1, c1) in zip(anchors, anchors[1:]):
+        if ratio <= r1:
+            t = (ratio - r0) / (r1 - r0)
+            return "#%02X%02X%02X" % tuple(int(a + t * (b - a)) for a, b in zip(c0, c1))

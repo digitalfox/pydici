@@ -54,7 +54,7 @@ from core.persistent_filters import PersistentFilters
 from staffing.utils import gatherTimesheetData, saveTimesheetData, saveFormsetAndLog, \
     sortMissions, holidayDays, staffingDates, time_string_for_day_percent, \
     timesheet_report_data, timesheet_report_data_grouped, check_timesheet_validity, compute_mission_consultant_rates, \
-    updateHolidaysStaffing, clean_mission_price
+    updateHolidaysStaffing, clean_mission_price, prod_report_status_color
 from staffing.forms import MissionForm, OptimiserForm, MissionOptimiserForm, MissionOptimiserFormsetHelper, HolidayBalanceForm
 from staffing.optim import solve_pdc, solver_solution_format, compute_consultant_freetime, compute_consultant_rates, solver_apply_forecast
 from staffing.optim import OPTIM_NEWBIE_SENIOR_LIMIT, OPTIM_SENIOR_DIRECTOR_LIMIT
@@ -695,6 +695,7 @@ def prod_report(request, year=None, month=None):
     months = []
     n_month = 5
     tooltip_template = get_template("staffing/_consultant_prod_tooltip.html")
+    status_mode = request.GET.get("status_mode", "detailed")
 
     pf = PersistentFilters(request)
     filter = ConsultantFilter(pf.filter_data(ConsultantFilter), queryset=Consultant.objects.filter(active=True, productive=True), request=request)
@@ -767,20 +768,28 @@ def prod_report(request, year=None, month=None):
                 daily_rate = turnover / consultant_days["PROD"]
             else:
                 daily_rate = 0
-            if turnover >= forecast:
-                if prod_rate < prod_rate_obj:
-                    status = all_status["ok_but_prod_date"]
-                elif daily_rate < daily_rate_obj:
-                    status = all_status["ok_but_daily_rate"]
-                else:
+            if status_mode == "gradient":
+                if forecast > 0:
+                    status = prod_report_status_color(turnover / forecast)
+                elif turnover > 0:
                     status = all_status["ok"]
-            else:
-                if prod_rate >= prod_rate_obj:
-                    status = all_status["ko_but_prod_date"]
-                elif daily_rate >= daily_rate_obj:
-                    status = all_status["ko_but_daily_rate"]
                 else:
-                    status = all_status["ko"]
+                    status = "#A2E774"  # no objective and no done: at the objective
+            else:
+                if turnover >= forecast:
+                    if prod_rate < prod_rate_obj:
+                        status = all_status["ok_but_prod_date"]
+                    elif daily_rate < daily_rate_obj:
+                        status = all_status["ok_but_daily_rate"]
+                    else:
+                        status = all_status["ok"]
+                else:
+                    if prod_rate >= prod_rate_obj:
+                        status = all_status["ko_but_prod_date"]
+                    elif daily_rate >= daily_rate_obj:
+                        status = all_status["ko_but_daily_rate"]
+                    else:
+                        status = all_status["ko"]
 
             total_done[month] += turnover
             total_forecasted[month] += forecast
