@@ -12,12 +12,15 @@
             <input id="endDate" name="endDate" class="datepicker dateinput" placeholder="{% trans 'To' %}">
         </div>
 
-        <div id="pivotable-output" style="margin-top: 10px;"></div>
+        <div class="row my-2">
+            <div class="table-responsive">
+                <div id="pivotable-output"></div>
+            </div>
+        </div>
 
         {% with output="pivotable-output" %}
             {% include "core/_pivotable_body.html" %}
         {% endwith %}
-
 
         {% include "core/_datepicker.html" %}
 
