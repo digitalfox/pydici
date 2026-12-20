@@ -2,28 +2,28 @@
 # This file is distributed under the same license as the PACKAGE package.
 #
 # Sebastien Renard <Sebastien.Renard@digitalfox.org>, 2010, 2012, 2013, 2016.
-# SPDX-FileCopyrightText: 2010, 2011, 2012, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026 Sébastien Renard <renard@kde.org>
+# SPDX-FileCopyrightText: 2010-2012, 2014-2026 Sébastien Renard <renard@kde.org>
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-20 09:40+0200\n"
-"PO-Revision-Date: 2026-10-20 09:40+0200\n"
+"POT-Creation-Date: 2026-12-20 14:09+0100\n"
+"PO-Revision-Date: 2026-12-20 14:09+0100\n"
 "Last-Translator: Sébastien Renard <sebastien.renard@enioka.com>\n"
 "Language-Team: French <kde-francophone@kde.org>\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Lokalize 25.04.3\n"
+"X-Generator: Lokalize 26.04.1\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 #: billing/admin.py:29 billing/admin.py:43 billing/admin.py:55
 #: billing/forms.py:71 billing/forms.py:229 billing/models.py:422
 #: core/models.py:90 core/models.py:101 expense/models.py:101
-#: leads/models.py:141 leads/views.py:200 people/models.py:46
-#: staffing/models.py:26 staffing/models.py:37 staffing/models.py:72
-#: staffing/models.py:503 staffing/models.py:511 templates/billing/bill.html:84
+#: leads/models.py:141 people/models.py:46 staffing/models.py:26
+#: staffing/models.py:37 staffing/models.py:72 staffing/models.py:513
+#: staffing/models.py:521 templates/billing/bill.html:84
 #: templates/billing/internal_bill.html:60
 #: templates/billing/internal_bill.html:147 templates/expense/expense.html:22
 #: templates/expense/expense_archive.html:19
@@ -45,7 +45,7 @@ msgstr "Dates"
 #: billing/admin.py:32 billing/admin.py:46 billing/admin.py:58
 #: billing/models.py:193 billing/models.py:275 billing/models.py:325
 #: leads/models.py:78 leads/models.py:323 leads/models.py:376
-#: leads/views.py:201 templates/billing/_lead_billing.html:39
+#: templates/billing/_lead_billing.html:39
 #: templates/billing/_lead_billing.html:96
 #: templates/billing/client_bill_detail.html:61
 #: templates/billing/client_bills_archive.html:19
@@ -185,8 +185,7 @@ msgstr "N° facture"
 msgid "Creation date"
 msgstr "Date de création"
 
-#: billing/models.py:72 leads/views.py:201
-#: templates/billing/_lead_billing.html:42
+#: billing/models.py:72 templates/billing/_lead_billing.html:42
 #: templates/billing/_lead_billing.html:99
 #: templates/billing/client_bill_detail.html:53
 #: templates/billing/client_bills_archive.html:17
@@ -214,7 +213,7 @@ msgstr "Date d'échéance"
 msgid "Payment date"
 msgstr "Date de paiement"
 
-#: billing/models.py:74 expense/models.py:113 staffing/models.py:574
+#: billing/models.py:74 expense/models.py:113 staffing/models.py:590
 #: templates/billing/bill_review.html:41 templates/billing/bill_review.html:88
 #: templates/billing/bill_review.html:133
 #: templates/billing/bill_review.html:180
@@ -276,7 +275,7 @@ msgstr "Refacturer les frais avec la TVA"
 
 #: billing/models.py:149 billing/views.py:148 expense/forms.py:81
 #: expense/forms.py:86 expense/models.py:103 leads/models.py:317
-#: staffing/models.py:70 staffing/views.py:1485
+#: staffing/models.py:70 staffing/views.py:1499
 #: templates/billing/bill_review.html:207
 #: templates/billing/client_bill_detail.html:29
 #: templates/billing/client_bills_archive.html:15
@@ -419,8 +418,8 @@ msgstr "Libellé"
 #: billing/tests.py:304 billing/tests.py:313 billing/tests.py:319
 #: billing/tests.py:325 billing/utils.py:210 billing/utils.py:230
 #: billing/utils.py:249 billing/utils.py:269 billing/utils.py:277
-#: core/views.py:401 core/views.py:418 crm/views.py:620 staffing/views.py:1766
-#: staffing/views.py:1805 staffing/views.py:1820
+#: core/views.py:409 core/views.py:426 crm/views.py:622 staffing/views.py:1794
+#: staffing/views.py:1833 staffing/views.py:1848
 #: templates/billing/_lead_billing.html:25
 #: templates/billing/client_billing_control_pivotable.html:58
 #: templates/billing/client_billing_control_pivotable.html:66
@@ -439,55 +438,56 @@ msgstr "Libellé"
 msgid "amount"
 msgstr "montant"
 
-#: billing/utils.py:198 leads/views.py:770 staffing/views.py:2215
+#: billing/utils.py:198 leads/views.py:743 staffing/views.py:2253
 #: templates/billing/client_billing_control_pivotable.html:53
 #: templates/billing/client_billing_control_pivotable.html:62
 #: templates/crm/clientcompany_detail.html:295
 #: templates/crm/clientcompany_detail.html:321
 #: templates/crm/clientcompany_detail.html:347
 #: templates/expense/expense_list.html:16 templates/leads/leads.html:17
-#: templates/leads/leads_pivotable.html:81
+#: templates/leads/leads_pivotable.html:82
 #: templates/leads/leads_to_bill.html:16
 msgid "deal id"
 msgstr "N° affaire"
 
-#: billing/utils.py:199 leads/views.py:772 leads/views.py:826
-#: staffing/views.py:2217
+#: billing/utils.py:199 leads/views.py:745 leads/views.py:799
+#: staffing/models.py:491 staffing/views.py:2255
 msgid "client organisation"
 msgstr "organisation client"
 
-#: billing/utils.py:200 billing/views.py:151 leads/views.py:773
-#: leads/views.py:827 staffing/views.py:2218 staffing/views.py:2252
-#: staffing/views.py:2268 staffing/views.py:2269
+#: billing/utils.py:200 billing/views.py:151 leads/views.py:746
+#: leads/views.py:800 staffing/models.py:490 staffing/views.py:2256
+#: staffing/views.py:2290 staffing/views.py:2306 staffing/views.py:2307
 #: templates/billing/client_billing_control_pivotable.html:53
 #: templates/billing/client_billing_control_pivotable.html:62
 #: templates/billing/client_billing_control_pivotable.html:77
 #: templates/billing/payment_delay.html:50
 #: templates/billing/payment_delay.html:58
 #: templates/billing/payment_delay.html:89
-#: templates/leads/leads_pivotable.html:65
-#: templates/leads/leads_pivotable.html:74
-#: templates/leads/leads_pivotable.html:81
-#: templates/staffing/turnover_pivotable.html:82
+#: templates/leads/leads_pivotable.html:66
+#: templates/leads/leads_pivotable.html:75
+#: templates/leads/leads_pivotable.html:82
+#: templates/staffing/turnover_pivotable.html:83
 msgid "client company"
 msgstr "entreprise"
 
-#: billing/utils.py:201 leads/views.py:777 leads/views.py:830
-#: staffing/views.py:2221 templates/staffing/turnover_pivotable.html:73
+#: billing/utils.py:201 leads/views.py:750 leads/views.py:803
+#: staffing/views.py:2259 templates/staffing/turnover_pivotable.html:74
 msgid "broker"
 msgstr "apporteur"
 
-#: billing/utils.py:201 staffing/views.py:2221
+#: billing/utils.py:201 staffing/views.py:2259
 msgid "Direct"
 msgstr "Direct"
 
-#: billing/utils.py:202 core/views.py:398 core/views.py:415 crm/views.py:617
-#: leads/views.py:782 leads/views.py:835 staffing/models.py:482
-#: staffing/views.py:1670 staffing/views.py:1678 staffing/views.py:1686
-#: staffing/views.py:1763 staffing/views.py:1802 staffing/views.py:1817
-#: staffing/views.py:1872 staffing/views.py:2222 staffing/views.py:2256
-#: staffing/views.py:2309 templates/billing/bill_review.html:34
-#: templates/billing/bill_review.html:82 templates/billing/bill_review.html:127
+#: billing/utils.py:202 core/views.py:406 core/views.py:423 crm/views.py:619
+#: leads/views.py:755 leads/views.py:808 staffing/models.py:492
+#: staffing/views.py:1685 staffing/views.py:1693 staffing/views.py:1701
+#: staffing/views.py:1713 staffing/views.py:1791 staffing/views.py:1830
+#: staffing/views.py:1845 staffing/views.py:1910 staffing/views.py:2260
+#: staffing/views.py:2294 staffing/views.py:2347
+#: templates/billing/bill_review.html:34 templates/billing/bill_review.html:82
+#: templates/billing/bill_review.html:127
 #: templates/billing/bill_review.html:173
 #: templates/billing/bill_review.html:206
 #: templates/billing/client_billing_control_pivotable.html:63
@@ -503,86 +503,91 @@ msgstr "Direct"
 #: templates/crm/clientcompany_detail.html:296
 #: templates/crm/clientcompany_detail.html:322
 #: templates/crm/clientcompany_detail.html:348
-#: templates/leads/lead_pivotable.html:36 templates/leads/leads.html:18
-#: templates/leads/leads_pivotable.html:59
-#: templates/leads/leads_pivotable.html:66
-#: templates/leads/leads_pivotable.html:73
-#: templates/leads/leads_pivotable.html:82
+#: templates/leads/lead_pivotable.html:40 templates/leads/leads.html:18
+#: templates/leads/leads_pivotable.html:60
+#: templates/leads/leads_pivotable.html:67
+#: templates/leads/leads_pivotable.html:74
+#: templates/leads/leads_pivotable.html:83
 #: templates/leads/leads_to_bill.html:17
-#: templates/people/consultants_tasks.html:18
+#: templates/people/consultants_tasks.html:23
 #: templates/staffing/_mission_table.html:17
-#: templates/staffing/holiday_balances_report.html:58
-#: templates/staffing/holiday_balances_report.html:61
-#: templates/staffing/holiday_balances_report.html:66
-#: templates/staffing/holiday_balances_report.html:69
-#: templates/staffing/holiday_balances_report.html:74
-#: templates/staffing/holiday_balances_report.html:77
+#: templates/staffing/holiday_balances_report.html:59
+#: templates/staffing/holiday_balances_report.html:62
+#: templates/staffing/holiday_balances_report.html:67
+#: templates/staffing/holiday_balances_report.html:70
+#: templates/staffing/holiday_balances_report.html:75
+#: templates/staffing/holiday_balances_report.html:78
+#: templates/staffing/holiday_balances_report.html:83
+#: templates/staffing/holiday_balances_report.html:86
 #: templates/staffing/lunch_tickets_pivotable.html:45
 #: templates/staffing/lunch_tickets_pivotable.html:51
 #: templates/staffing/lunch_tickets_pivotable.html:57
 #: templates/staffing/lunch_tickets_pivotable.html:63
-#: templates/staffing/missions_report.html:67
+#: templates/staffing/missions_report.html:63
 #: templates/staffing/rate_objective_report.html:42
 #: templates/staffing/rates_report.html:48
 #: templates/staffing/rates_report.html:54
 #: templates/staffing/rates_report.html:62
-#: templates/staffing/turnover_pivotable.html:61
-#: templates/staffing/turnover_pivotable.html:67
-#: templates/staffing/turnover_pivotable.html:74
-#: templates/staffing/turnover_pivotable.html:81
-#: templates/staffing/turnover_pivotable.html:98
+#: templates/staffing/turnover_pivotable.html:62
+#: templates/staffing/turnover_pivotable.html:68
+#: templates/staffing/turnover_pivotable.html:75
+#: templates/staffing/turnover_pivotable.html:82
+#: templates/staffing/turnover_pivotable.html:99
 msgid "subsidiary"
 msgstr "filiale"
 
-#: billing/utils.py:203 billing/utils.py:239 leads/views.py:776
-#: leads/views.py:829 staffing/views.py:2219
+#: billing/utils.py:203 billing/utils.py:239 leads/views.py:749
+#: leads/views.py:802 staffing/views.py:2257
 #: templates/billing/client_billing_control_pivotable.html:53
 #: templates/crm/clientcompany_detail.html:266
 #: templates/crm/clientcompany_detail.html:297
 #: templates/crm/clientcompany_detail.html:323
 #: templates/crm/clientcompany_detail.html:349 templates/leads/leads.html:19
-#: templates/leads/leads_pivotable.html:59
-#: templates/leads/leads_pivotable.html:66
+#: templates/leads/leads_pivotable.html:60
+#: templates/leads/leads_pivotable.html:67
 #: templates/leads/leads_to_bill.html:18
 #: templates/staffing/_mission_table.html:18
 msgid "responsible"
 msgstr "responsable"
 
-#: billing/utils.py:204 templates/people/consultants_tasks.html:19
+#: billing/utils.py:204 templates/people/consultants_tasks.html:24
 msgid "manager"
 msgstr "manager"
 
 #: billing/utils.py:205 billing/utils.py:266 billing/utils.py:279
-#: crm/views.py:615 staffing/models.py:481 staffing/views.py:1669
-#: staffing/views.py:1677 staffing/views.py:1685 staffing/views.py:1762
-#: staffing/views.py:1800 staffing/views.py:1815 staffing/views.py:1871
-#: staffing/views.py:2308 templates/billing/_lead_billing.html:20
-#: templates/billing/internal_pre_billing.html:58
-#: templates/billing/pre_billing.html:89
+#: crm/views.py:617 staffing/models.py:487 staffing/views.py:1684
+#: staffing/views.py:1692 staffing/views.py:1700 staffing/views.py:1712
+#: staffing/views.py:1790 staffing/views.py:1828 staffing/views.py:1843
+#: staffing/views.py:1909 staffing/views.py:2346
+#: templates/billing/_lead_billing.html:20
+#: templates/billing/internal_pre_billing.html:59
+#: templates/billing/pre_billing.html:90
 #: templates/crm/_clientcompany_billing.html:20
 #: templates/crm/_clientcompany_rates_margin.html:102
 #: templates/crm/_clientcompany_rates_margin.html:108
-#: templates/leads/lead_pivotable.html:36
-#: templates/leads/lead_pivotable.html:42
-#: templates/staffing/holiday_balances_report.html:58
-#: templates/staffing/holiday_balances_report.html:61
-#: templates/staffing/holiday_balances_report.html:66
-#: templates/staffing/holiday_balances_report.html:69
-#: templates/staffing/holiday_balances_report.html:74
-#: templates/staffing/holiday_balances_report.html:77
+#: templates/leads/lead_pivotable.html:40
+#: templates/leads/lead_pivotable.html:46
+#: templates/staffing/holiday_balances_report.html:59
+#: templates/staffing/holiday_balances_report.html:62
+#: templates/staffing/holiday_balances_report.html:67
+#: templates/staffing/holiday_balances_report.html:70
+#: templates/staffing/holiday_balances_report.html:75
+#: templates/staffing/holiday_balances_report.html:78
+#: templates/staffing/holiday_balances_report.html:83
+#: templates/staffing/holiday_balances_report.html:86
 #: templates/staffing/lunch_tickets_pivotable.html:45
 #: templates/staffing/lunch_tickets_pivotable.html:57
 #: templates/staffing/lunch_tickets_pivotable.html:63
-#: templates/staffing/missions_report.html:67
-#: templates/staffing/missions_report.html:73
+#: templates/staffing/missions_report.html:63
+#: templates/staffing/missions_report.html:69
 #: templates/staffing/rate_objective_report.html:42
 #: templates/staffing/rates_report.html:48
 msgid "consultant"
 msgstr "consultant"
 
 #: billing/utils.py:211 billing/utils.py:226 billing/utils.py:246
-#: billing/utils.py:267 billing/utils.py:275 staffing/views.py:1869
-#: staffing/views.py:2249 staffing/views.py:2257 staffing/views.py:2307
+#: billing/utils.py:267 billing/utils.py:275 staffing/views.py:1907
+#: staffing/views.py:2287 staffing/views.py:2295 staffing/views.py:2345
 #: templates/billing/_lead_billing.html:21
 #: templates/billing/client_billing_control_pivotable.html:53
 #: templates/billing/client_billing_control_pivotable.html:56
@@ -596,18 +601,18 @@ msgstr "consultant"
 #: templates/staffing/lunch_tickets_pivotable.html:52
 #: templates/staffing/lunch_tickets_pivotable.html:58
 #: templates/staffing/lunch_tickets_pivotable.html:64
-#: templates/staffing/missions_report.html:80
-#: templates/staffing/turnover_pivotable.html:62
-#: templates/staffing/turnover_pivotable.html:68
-#: templates/staffing/turnover_pivotable.html:90
-#: templates/staffing/turnover_pivotable.html:104
-#: templates/staffing/turnover_pivotable.html:112
+#: templates/staffing/missions_report.html:76
+#: templates/staffing/turnover_pivotable.html:63
+#: templates/staffing/turnover_pivotable.html:69
+#: templates/staffing/turnover_pivotable.html:91
+#: templates/staffing/turnover_pivotable.html:105
+#: templates/staffing/turnover_pivotable.html:113
 msgid "month"
 msgstr "mois"
 
 #: billing/utils.py:212 billing/utils.py:227 billing/utils.py:247
 #: billing/utils.py:268 billing/utils.py:276 billing/views.py:158
-#: staffing/models.py:485 staffing/views.py:2250 staffing/views.py:2258
+#: staffing/models.py:495 staffing/views.py:2288 staffing/views.py:2296
 #: templates/billing/_lead_billing.html:21
 #: templates/billing/client_billing_control_pivotable.html:53
 #: templates/crm/_clientcompany_billing.html:21
@@ -615,22 +620,23 @@ msgid "fiscal year"
 msgstr "Année fiscale"
 
 #: billing/utils.py:213 billing/utils.py:228 billing/utils.py:248
-#: billing/utils.py:270 billing/utils.py:278 core/views.py:397
-#: core/views.py:414 staffing/views.py:1591 staffing/views.py:1673
-#: staffing/views.py:1681 staffing/views.py:1689 staffing/views.py:1764
-#: staffing/views.py:1803 staffing/views.py:1818 staffing/views.py:1870
-#: templates/billing/_lead_billing.html:20
+#: billing/utils.py:270 billing/utils.py:278 core/views.py:405
+#: core/views.py:422 staffing/views.py:1605 staffing/views.py:1688
+#: staffing/views.py:1696 staffing/views.py:1704 staffing/views.py:1716
+#: staffing/views.py:1792 staffing/views.py:1831 staffing/views.py:1846
+#: staffing/views.py:1908 templates/billing/_lead_billing.html:20
 #: templates/billing/client_billing_control_pivotable.html:54
 #: templates/billing/client_billing_control_pivotable.html:63
 #: templates/core/risks.html:41 templates/core/risks.html:48
 #: templates/core/risks.html:57 templates/crm/_clientcompany_billing.html:20
 #: templates/crm/_clientcompany_rates_margin.html:101
-#: templates/staffing/holiday_balances_report.html:59
-#: templates/staffing/holiday_balances_report.html:67
-#: templates/staffing/holiday_balances_report.html:75
-#: templates/staffing/missions_report.html:68
-#: templates/staffing/missions_report.html:74
-#: templates/staffing/missions_report.html:79
+#: templates/staffing/holiday_balances_report.html:60
+#: templates/staffing/holiday_balances_report.html:68
+#: templates/staffing/holiday_balances_report.html:76
+#: templates/staffing/holiday_balances_report.html:84
+#: templates/staffing/missions_report.html:64
+#: templates/staffing/missions_report.html:70
+#: templates/staffing/missions_report.html:75
 #: templates/staffing/rate_objective_report.html:41
 #: templates/staffing/rates_report.html:47
 #: templates/staffing/rates_report.html:56
@@ -647,13 +653,13 @@ msgstr "Facture prestation"
 #: billing/utils.py:214 billing/utils.py:231 billing/utils.py:238
 #: templates/billing/_lead_billing.html:20
 #: templates/billing/client_billing_control_pivotable.html:53
-#: templates/billing/pre_billing.html:137
+#: templates/billing/pre_billing.html:138
 #: templates/crm/_clientcompany_billing.html:20
 msgid "mission"
 msgstr "mission"
 
 #: billing/utils.py:217 billing/utils.py:229 billing/utils.py:240
-#: staffing/models.py:483 staffing/views.py:2220
+#: staffing/models.py:493 staffing/views.py:2258
 #: templates/billing/_lead_billing.html:20
 #: templates/billing/client_billing_control_pivotable.html:56
 #: templates/billing/client_billing_control_pivotable.html:62
@@ -661,7 +667,7 @@ msgstr "mission"
 #: templates/crm/_clientcompany_billing.html:20
 #: templates/crm/clientcompany_detail.html:270
 #: templates/staffing/_mission_table.html:22
-#: templates/staffing/turnover_pivotable.html:97
+#: templates/staffing/turnover_pivotable.html:98
 msgid "billing mode"
 msgstr "mode de facturation"
 
@@ -675,19 +681,19 @@ msgid "Chargeable expense"
 msgstr "Frais refacturables"
 
 #: billing/utils.py:232 billing/utils.py:241 expense/models.py:116
-#: leads/views.py:778 leads/views.py:831
+#: leads/views.py:751 leads/views.py:804
 #: templates/billing/_lead_billing.html:20
 #: templates/billing/client_billing_control_pivotable.html:53
 #: templates/crm/_clientcompany_billing.html:20
-#: templates/leads/activities_pivotable.html:50
-#: templates/leads/leads_pivotable.html:53
-#: templates/leads/leads_pivotable.html:68
-#: templates/leads/leads_pivotable.html:76
-#: templates/leads/leads_pivotable.html:84
+#: templates/leads/activities_pivotable.html:51
+#: templates/leads/leads_pivotable.html:54
+#: templates/leads/leads_pivotable.html:69
+#: templates/leads/leads_pivotable.html:77
+#: templates/leads/leads_pivotable.html:85
 msgid "state"
 msgstr "état"
 
-#: billing/utils.py:241 leads/views.py:783
+#: billing/utils.py:241 leads/views.py:756
 msgid "active"
 msgstr "active"
 
@@ -739,7 +745,7 @@ msgstr "Filiale"
 msgid "Paying authority"
 msgstr "Organisme payeur"
 
-#: billing/views.py:153 staffing/models.py:74 staffing/views.py:1485
+#: billing/views.py:153 staffing/models.py:74 staffing/views.py:1499
 #: templates/billing/payment_delay.html:50
 #: templates/billing/payment_delay.html:58
 #: templates/billing/payment_delay.html:66
@@ -1152,8 +1158,8 @@ msgstr "Type"
 
 #: core/models.py:100 crm/models.py:59 crm/models.py:81 crm/models.py:185
 #: crm/models.py:487 expense/models.py:66 leads/models.py:65
-#: leads/models.py:365 leads/views.py:200 people/models.py:33
-#: people/models.py:45 people/models.py:362 staffing/models.py:510
+#: leads/models.py:365 people/models.py:33 people/models.py:45
+#: people/models.py:362 staffing/models.py:520
 #: templates/core/manage_tags.html:22
 #: templates/crm/clientcompany_detail.html:418
 #: templates/leads/_activities_table.html:8 templates/leads/review.html:31
@@ -1174,7 +1180,7 @@ msgstr "Catégories d'étiquettes"
 msgid "Tag"
 msgstr "Étiquette"
 
-#: core/models.py:121 templates/core/search.html:59
+#: core/models.py:121 templates/core/search.html:68
 msgid "Tags"
 msgstr "Étiquettes"
 
@@ -1221,59 +1227,60 @@ msgstr "Mon staffing"
 msgid "Mail to support"
 msgstr "Courriel au support"
 
-#: core/views.py:394
+#: core/views.py:402
 msgid "overdue bills"
 msgstr "factures en retard"
 
-#: core/views.py:396 templates/billing/graph_billing.html:18
+#: core/views.py:404 templates/billing/graph_billing.html:18
 msgid "sent bills"
 msgstr "factures envoyées"
 
-#: core/views.py:399 core/views.py:416 templates/core/risks.html:54
+#: core/views.py:407 core/views.py:424 templates/core/risks.html:54
 msgid "deal_id"
 msgstr "n° d'affaire"
 
-#: core/views.py:400 core/views.py:417 templates/core/risks.html:54
+#: core/views.py:408 core/views.py:425 templates/core/risks.html:54
 msgid "deal"
 msgstr "affaire"
 
-#: core/views.py:402 core/views.py:419 crm/models.py:470 crm/models.py:498
-#: staffing/views.py:1591 templates/core/risks.html:42
+#: core/views.py:410 core/views.py:427 crm/models.py:470 crm/models.py:498
+#: staffing/views.py:1605 templates/core/risks.html:42
 #: templates/crm/_contact_list.html:10
 #: templates/crm/businessbroker_list.html:13 templates/crm/contact_list.html:13
 #: templates/crm/supplier_list.html:13 templates/leads/activity_detail.html:40
 msgid "company"
 msgstr "société"
 
-#: core/views.py:403 core/views.py:420 crm/views.py:618 crm/views.py:684
+#: core/views.py:411 core/views.py:428 crm/views.py:620 staffing/models.py:489
 #: templates/crm/_clientcompany_rates_margin.html:114
 #: templates/crm/clientcompany_detail.html:293
 #: templates/crm/clientcompany_detail.html:319
 #: templates/crm/clientcompany_detail.html:345
-#: templates/crm/company_pivotable.html:49 templates/leads/leads.html:15
+#: templates/crm/company_pivotable.html:40 templates/leads/leads.html:15
 #: templates/leads/leads_to_bill.html:14
+#: templates/people/consultant_pivotable.html:46
 msgid "client"
 msgstr "client"
 
-#: core/views.py:414 templates/core/risks.html:57
+#: core/views.py:422 templates/core/risks.html:57
 msgid "work without bill"
 msgstr "Travail réalisé sans facture"
 
-#: core/views.py:445 people/filters.py:33 templates/core/delete.html:15
+#: core/views.py:453 people/filters.py:33 templates/core/delete.html:15
 msgid "Yes"
 msgstr "Oui"
 
-#: core/views.py:445 people/filters.py:33 templates/core/delete.html:17
+#: core/views.py:453 people/filters.py:33 templates/core/delete.html:17
 #: templates/expense/expense.html:83
 msgid "No"
 msgstr "Non"
 
-#: core/views.py:470
+#: core/views.py:478
 msgctxt "noun"
 msgid "add"
 msgstr "ajout"
 
-#: core/views.py:471
+#: core/views.py:479
 msgctxt "noun"
 msgid "delete"
 msgstr "suppression"
@@ -1370,10 +1377,10 @@ msgstr "n° TVA"
 msgid "Code"
 msgstr "Code"
 
-#: crm/models.py:87 crm/models.py:107 crm/models.py:152 staffing/views.py:2224
+#: crm/models.py:87 crm/models.py:107 crm/models.py:152 staffing/views.py:2262
 #: templates/crm/clientcompany_ranking.html:14
-#: templates/staffing/turnover_pivotable.html:111
-#: templates/staffing/turnover_pivotable.html:119
+#: templates/staffing/turnover_pivotable.html:112
+#: templates/staffing/turnover_pivotable.html:120
 msgid "Business sector"
 msgstr "Secteur d'activité"
 
@@ -1405,7 +1412,7 @@ msgstr "Filiales"
 msgid "Business owner"
 msgstr "Responsable business"
 
-#: crm/models.py:144 crm/models.py:217 templates/core/search.html:48
+#: crm/models.py:144 crm/models.py:217 templates/core/search.html:55
 msgid "Companies"
 msgstr "Sociétés"
 
@@ -1521,9 +1528,8 @@ msgstr "Alignement stratégique"
 msgid "Active"
 msgstr "Active"
 
-#: crm/models.py:464 leads/models.py:80 leads/views.py:200
-#: templates/billing/bill_review.html:35 templates/billing/bill_review.html:83
-#: templates/billing/bill_review.html:128
+#: crm/models.py:464 leads/models.py:80 templates/billing/bill_review.html:35
+#: templates/billing/bill_review.html:83 templates/billing/bill_review.html:128
 #: templates/billing/bill_review.html:174
 #: templates/billing/client_bill_detail.html:25
 #: templates/crm/_clientcompany_rates_margin.html:14
@@ -1549,27 +1555,27 @@ msgstr "Courriel générique"
 msgid "Administrative contact"
 msgstr "Contact administratif"
 
-#: crm/views.py:83
+#: crm/views.py:84
 msgid "Contact removed successfully"
 msgstr "Contact supprimé avec succès "
 
-#: crm/views.py:530
+#: crm/views.py:532
 msgid "overdue"
 msgstr "en retard"
 
-#: crm/views.py:531
+#: crm/views.py:533
 msgid "soon due"
 msgstr "bientôt en retard"
 
-#: crm/views.py:532
+#: crm/views.py:534
 msgid "last 12 months"
 msgstr "12 derniers mois"
 
-#: crm/views.py:616 staffing/views.py:1801 staffing/views.py:1816
+#: crm/views.py:618 staffing/views.py:1829 staffing/views.py:1844
 msgid "profile"
 msgstr "profile"
 
-#: crm/views.py:619 staffing/views.py:1804 staffing/views.py:1819
+#: crm/views.py:621 staffing/views.py:1832 staffing/views.py:1847
 #: templates/crm/_clientcompany_rates_margin.html:101
 #: templates/crm/_clientcompany_rates_margin.html:107
 #: templates/crm/_clientcompany_rates_margin.html:113
@@ -1579,7 +1585,7 @@ msgstr "profile"
 msgid "period"
 msgstr "période"
 
-#: crm/views.py:755
+#: crm/views.py:754
 msgid "Others"
 msgstr "Autres"
 
@@ -1597,8 +1603,8 @@ msgid "You must define a lead if expense is chargeable"
 msgstr "Vous devez définir une affaire si les frais sont refacturables"
 
 #: expense/forms.py:113 expense/models.py:161
-#: templates/core/_pydici_menu.html:153 templates/core/_pydici_menu.html:156
-#: templates/core/_pydici_menu.html:262 templates/staffing/mission.html:45
+#: templates/core/_pydici_menu.html:145 templates/core/_pydici_menu.html:148
+#: templates/core/_pydici_menu.html:258 templates/staffing/mission.html:45
 msgid "Expenses"
 msgstr "Notes de frais"
 
@@ -1656,7 +1662,7 @@ msgstr "Catégorie de dépenses"
 msgid "Expense categories"
 msgstr "Catégories de dépenses"
 
-#: expense/models.py:95 templates/core/_pydici_menu.html:157
+#: expense/models.py:95 templates/core/_pydici_menu.html:149
 msgid "Expenses payment"
 msgstr "Remboursement de frais"
 
@@ -1671,14 +1677,14 @@ msgstr "Remboursements de frais"
 msgid "Chargeable"
 msgstr "Refacturable"
 
-#: expense/models.py:105 staffing/models.py:502 staffing/models.py:571
-#: staffing/models.py:600 staffing/models.py:617
+#: expense/models.py:105 staffing/models.py:512 staffing/models.py:587
+#: staffing/models.py:616 staffing/models.py:633
 #: templates/billing/bill.html:167
 msgid "Date"
 msgstr "Date"
 
 #: expense/models.py:107 leads/models.py:85 leads/models.py:133
-#: leads/models.py:375 leads/views.py:202 staffing/models.py:80
+#: leads/models.py:375 staffing/models.py:80
 msgid "Updated"
 msgstr "Mise à jour"
 
@@ -1711,7 +1717,7 @@ msgid "Paid with corporate card"
 msgstr "Payé avec la carte société"
 
 #: expense/tables.py:129 expense/tables.py:193 people/models.py:309
-#: staffing/views.py:1486 templates/billing/bill.html:168
+#: staffing/views.py:1500 templates/billing/bill.html:168
 #: templates/expense/expense.html:26 templates/expense/expense_archive.html:17
 #: templates/expense/expense_payments.html:44
 #: templates/staffing/mission_consultants.html:10
@@ -1759,17 +1765,17 @@ msgstr "État et suivi"
 msgid "Commercial"
 msgstr "Commercial"
 
-#: leads/admin.py:23 leads/forms.py:151 leads/views.py:201
-#: staffing/models.py:593 templates/billing/bill_review.html:209
-#: templates/leads/review.html:35 templates/leads/review.html:68
+#: leads/admin.py:23 leads/forms.py:151 staffing/models.py:609
+#: templates/billing/bill_review.html:209 templates/leads/review.html:35
+#: templates/leads/review.html:68
 msgid "Staffing"
 msgstr "Staffing"
 
-#: leads/filters.py:23 leads/views.py:398
+#: leads/filters.py:23 leads/views.py:371
 msgid "Late"
 msgstr "En retard"
 
-#: leads/filters.py:23 leads/views.py:398
+#: leads/filters.py:23 leads/views.py:371
 msgid "Soon"
 msgstr "Prochainement"
 
@@ -1793,7 +1799,7 @@ msgstr "Filtrer"
 msgid "New tags"
 msgstr "Nouvelles étiquettes"
 
-#: leads/forms.py:98 leads/models.py:70 leads/views.py:200 people/models.py:379
+#: leads/forms.py:98 leads/models.py:70 people/models.py:379
 #: templates/leads/lead_detail.html:127
 msgid "Salesman"
 msgstr "Commercial"
@@ -1806,7 +1812,7 @@ msgstr "Si l'affaire a été apportée par un tiers"
 msgid "If payment is done by a third party"
 msgstr "Si la facturation est faite via un tiers"
 
-#: leads/forms.py:103 leads/models.py:90 staffing/views.py:2225
+#: leads/forms.py:103 leads/models.py:90 staffing/views.py:2263
 #: templates/leads/lead_detail.html:153
 msgid "Renewal"
 msgstr "Renouvellement"
@@ -1900,10 +1906,10 @@ msgstr "Propal. envoyée"
 msgid "Negotiation"
 msgstr "En négo."
 
-#: leads/models.py:49 staffing/views.py:435
-#: templates/leads/leads_pivotable.html:68
-#: templates/leads/leads_pivotable.html:76
-#: templates/leads/leads_pivotable.html:84
+#: leads/models.py:49 staffing/views.py:437
+#: templates/leads/leads_pivotable.html:69
+#: templates/leads/leads_pivotable.html:77
+#: templates/leads/leads_pivotable.html:85
 msgid "Won"
 msgstr "Gagnée"
 
@@ -1915,7 +1921,7 @@ msgstr "Perdue"
 msgid "Forgiven"
 msgstr "Abandonnée"
 
-#: leads/models.py:52 leads/models.py:351 leads/views.py:397
+#: leads/models.py:52 leads/models.py:351 leads/views.py:370
 msgid "Sleeping"
 msgstr "En sommeil"
 
@@ -1936,7 +1942,7 @@ msgstr "Montant (k€)"
 msgid "External staffing"
 msgstr "Staffing externe"
 
-#: leads/models.py:76 leads/views.py:200 people/models.py:355
+#: leads/models.py:76 people/models.py:355
 msgid "Starting"
 msgstr "Démarrage"
 
@@ -1945,11 +1951,10 @@ msgid "Due"
 msgstr "Échéance"
 
 #: leads/models.py:81 leads/models.py:372 leads/models.py:399
-#: leads/views.py:201
 msgid "Creation"
 msgstr "Création"
 
-#: leads/models.py:82 staffing/views.py:1106 staffing/views.py:1485
+#: leads/models.py:82 staffing/views.py:1119 staffing/views.py:1499
 #: templates/billing/client_bills_archive.html:14
 #: templates/crm/_clientcompany_billing.html:43
 #: templates/crm/_clientcompany_billing.html:71
@@ -2011,7 +2016,7 @@ msgstr "Réponse à une demande ciblée"
 msgid "Objective"
 msgstr "Objectif"
 
-#: leads/models.py:370
+#: leads/models.py:370 templates/core/search.html:81
 msgid "Marketing products"
 msgstr "Produits marketing"
 
@@ -2062,132 +2067,121 @@ msgstr "La probabilité de la mission a été mise à 100 %"
 msgid "According mission has been archived"
 msgstr "La mission correspondante a été archivée"
 
-#: leads/views.py:196
-msgid "leads.csv"
-msgstr "affaires.csv"
-
-#: leads/views.py:200
-msgid "Managed by"
-msgstr "Géré par"
-
-#: leads/views.py:201 templates/billing/bill_review.html:210
-#: templates/crm/clientcompany_ranking.html:19
-#: templates/leads/lead_detail.html:150
-msgid "Sales (k€)"
-msgstr "C.A. (k€)"
-
-#: leads/views.py:269 people/views.py:369
+#: leads/views.py:228 people/views.py:419
 msgid "Invalid tag"
 msgstr "Étiquette invalide"
 
-#: leads/views.py:271 people/views.py:379
+#: leads/views.py:230 people/views.py:429
 msgid "No tag provided"
 msgstr "Aucune étiquette fournie"
 
-#: leads/views.py:397
+#: leads/views.py:370
 msgid "Recently canceled"
 msgstr "Annulées récemment"
 
-#: leads/views.py:398
+#: leads/views.py:371
 msgid "Recently done"
 msgstr "Réalisées récemment"
 
-#: leads/views.py:399
+#: leads/views.py:372
 msgid "Later"
 msgstr "Plus tard"
 
-#: leads/views.py:441 templates/core/_pydici_menu.html:44
+#: leads/views.py:414 templates/core/_pydici_menu.html:29
 #: templates/leads/leads.html:11
 msgid "All leads"
 msgstr "Toutes les affaires"
 
-#: leads/views.py:441 templates/crm/graph_company_business_activity.html:30
+#: leads/views.py:414 templates/crm/graph_company_business_activity.html:30
 msgid "Won leads"
 msgstr "Affaires gagnées"
 
-#: leads/views.py:615 leads/views.py:675
+#: leads/views.py:588 leads/views.py:648
 #, python-format
 msgid "Last %s days"
 msgstr "%s derniers jours"
 
-#: leads/views.py:630 leads/views.py:685 leads/views.py:834
-#: templates/leads/activities_pivotable.html:58
+#: leads/views.py:603 leads/views.py:658 leads/views.py:807
+#: templates/leads/activities_pivotable.html:59
 #: templates/leads/graph_activities_activity.html:47
 #: templates/leads/graph_leads_activity.html:49
 msgid "duration"
 msgstr "durée"
 
-#: leads/views.py:631 leads/views.py:686
+#: leads/views.py:604 leads/views.py:659
 #: templates/leads/graph_activities_activity.html:48
 #: templates/leads/graph_leads_activity.html:50
 msgid "average duration 6 months"
 msgstr "durée moyenne sur 6 mois"
 
-#: leads/views.py:640
+#: leads/views.py:613
 #, python-format
 msgid "%s leads in progress"
 msgstr "%s affaires en cours"
 
-#: leads/views.py:694
+#: leads/views.py:667
 #, python-format
 msgid "%s activities last 30 days"
 msgstr "%s activités sur 30 jours"
 
-#: leads/views.py:747 templates/leads/leads_pivotable.html:60
+#: leads/views.py:720 templates/leads/leads_pivotable.html:61
 msgid "sales (interval)"
 msgstr "prix (interval)"
 
-#: leads/views.py:747 leads/views.py:774
+#: leads/views.py:720 leads/views.py:747
 msgid "sales (k€)"
 msgstr "C.A. (k€)"
 
-#: leads/views.py:771 leads/views.py:825 staffing/views.py:1591
-#: staffing/views.py:2216 templates/crm/_contact_list.html:9
+#: leads/views.py:744 leads/views.py:798 staffing/views.py:1605
+#: staffing/views.py:2254 templates/crm/_contact_list.html:9
 #: templates/crm/clientcompany_detail.html:264
 #: templates/crm/clientcompany_detail.html:294
 #: templates/crm/clientcompany_detail.html:320
 #: templates/crm/clientcompany_detail.html:346
 #: templates/crm/contact_detail.html:19 templates/crm/contact_list.html:12
 #: templates/leads/leads.html:16 templates/leads/leads_to_bill.html:15
-#: templates/people/consultants_tasks.html:17
+#: templates/people/consultants_tasks.html:22
 #: templates/staffing/_mission_table.html:16
 msgid "name"
 msgstr "nom"
 
-#: leads/views.py:775 leads/views.py:828 staffing/models.py:484
-#: templates/crm/company_pivotable.html:50
-#: templates/crm/company_pivotable.html:56
-#: templates/crm/company_pivotable.html:62
-#: templates/leads/activities_pivotable.html:51
-#: templates/leads/activities_pivotable.html:57
-#: templates/leads/lead_pivotable.html:37
-#: templates/leads/leads_pivotable.html:54
+#: leads/views.py:748 leads/views.py:801 staffing/models.py:494
+#: templates/crm/company_pivotable.html:41
+#: templates/crm/company_pivotable.html:47
+#: templates/crm/company_pivotable.html:53
+#: templates/leads/activities_pivotable.html:52
+#: templates/leads/activities_pivotable.html:58
+#: templates/leads/lead_pivotable.html:41
+#: templates/leads/leads_pivotable.html:55
+#: templates/people/consultant_pivotable.html:41
+#: templates/people/consultant_pivotable.html:47
+#: templates/people/consultant_pivotable.html:53
 msgid "date"
 msgstr "date"
 
-#: leads/views.py:779
+#: leads/views.py:752
 msgid "renewal"
 msgstr "renouvellement"
 
-#: leads/views.py:780 templates/leads/leads_pivotable.html:69
+#: leads/views.py:753 templates/leads/leads_pivotable.html:70
 msgid "billed (€)"
 msgstr "facturé (€)"
 
-#: leads/views.py:781 templates/leads/leads_pivotable.html:77
-#: templates/leads/leads_pivotable.html:85
+#: leads/views.py:754 templates/leads/leads_pivotable.html:78
+#: templates/leads/leads_pivotable.html:86
 msgid "Over budget margin (€)"
 msgstr "Marge au delà du budget (€)"
 
-#: leads/views.py:832 templates/crm/clientcompany_detail.html:267
-#: templates/leads/activities_pivotable.html:56
+#: leads/views.py:805 templates/crm/clientcompany_detail.html:267
+#: templates/leads/activities_pivotable.html:57
 #: templates/staffing/_mission_table.html:19
 msgid "nature"
 msgstr "nature"
 
-#: leads/views.py:833 templates/leads/activities_pivotable.html:56
+#: leads/views.py:806 templates/leads/activities_pivotable.html:57
 #: templates/staffing/_consultant_prod_tooltip.html:1
 #: templates/staffing/_consultant_prod_tooltip.html:2
-#: templates/staffing/prod_report.html:55
+#: templates/staffing/prod_report.html:78
 msgid "objective"
 msgstr "objectif"
 
@@ -2224,7 +2218,7 @@ msgstr "Localisation du consultant"
 msgid "Productive"
 msgstr "Productif"
 
-#: people/models.py:66 staffing/views.py:441
+#: people/models.py:66 staffing/views.py:443
 msgid "Profil"
 msgstr "Profil"
 
@@ -2236,7 +2230,7 @@ msgstr "Sous-traitant"
 msgid "Location"
 msgstr "Localisation"
 
-#: people/models.py:352 staffing/views.py:1818
+#: people/models.py:352 staffing/views.py:1846
 #: templates/people/consultant_detail.html:250
 #: templates/people/consultant_detail.html:256
 #: templates/staffing/_consultant_prod_tooltip.html:2
@@ -2244,7 +2238,7 @@ msgstr "Localisation"
 msgid "daily rate"
 msgstr "taux journalier"
 
-#: people/models.py:353 staffing/views.py:1803 staffing/views.py:2389
+#: people/models.py:353 staffing/views.py:1831 staffing/views.py:2428
 #: templates/staffing/_consultant_prod_tooltip.html:1
 #: templates/staffing/graph_timesheet_rates_bar.html:15
 #: templates/staffing/graph_timesheet_rates_bar.html:25
@@ -2339,57 +2333,57 @@ msgstr "Feuille de temps"
 msgid "Too few holidays planned"
 msgstr "Trop peu de congés prévus"
 
-#: people/views.py:242
+#: people/views.py:292
 msgid "Missions done"
 msgstr "Missions réalisées"
 
-#: people/views.py:248
+#: people/views.py:298
 msgid "Active missions count"
 msgstr "Nombre de missions actives"
 
-#: people/views.py:254
+#: people/views.py:304
 msgid "Turnover"
 msgstr "Chiffre d'affaires"
 
-#: people/views.py:261
+#: people/views.py:311
 msgid "Turnover last 12 months"
 msgstr "Chiffres d'affaires des 12 derniers mois"
 
-#: people/views.py:270
+#: people/views.py:320
 #, python-format
 msgid "Longest mission: %s"
 msgstr "Mission la plus longue : %s"
 
-#: people/views.py:273 people/views.py:284
+#: people/views.py:323 people/views.py:334
 #, python-format
 msgid "%i days"
 msgstr "%i jours"
 
-#: people/views.py:281
+#: people/views.py:331
 #, python-format
 msgid "Longest won lead: %s"
 msgstr "Avant vente gagnée la plus longue : %s"
 
-#: people/views.py:296
+#: people/views.py:346
 #, python-format
 msgid "Max mission in one month (%s)"
 msgstr "Max missions sur un mois (%s)"
 
-#: people/views.py:306
+#: people/views.py:356
 #, python-format
 msgid "Max monthly daily rate (%s)"
 msgstr "Meilleur TJM mensuel (%s)"
 
-#: people/views.py:371
+#: people/views.py:421
 msgid "Invalid level"
 msgstr "Niveau invalide"
 
-#: people/views.py:461
+#: people/views.py:511
 #, python-format
 msgid "consultants %s"
 msgstr "consultants %s"
 
-#: people/views.py:462
+#: people/views.py:512
 #, python-format
 msgid "subcontractors %s"
 msgstr "sous-traitant %s"
@@ -2569,7 +2563,7 @@ msgstr "Profiles"
 msgid "mission id: %s"
 msgstr "n° de mission : %s"
 
-#: staffing/forms.py:329 staffing/views.py:1422
+#: staffing/forms.py:329 staffing/views.py:1436
 msgid "Days without lunch ticket"
 msgstr "Jours sans ticket restaurant"
 
@@ -2732,7 +2726,7 @@ msgstr "La somme des quotas ne peut excéder 100 %"
 msgid "Holiday balance type"
 msgstr "Type de solde de  congés"
 
-#: staffing/forms.py:664 templates/core/_pydici_menu.html:218
+#: staffing/forms.py:664 templates/core/_pydici_menu.html:210
 #: templates/staffing/upload_holiday_balance.html:5
 msgid "Upload holiday balance"
 msgstr "Charger les soldes de congés"
@@ -2807,7 +2801,7 @@ msgctxt "masculine"
 msgid "None"
 msgstr "Aucun"
 
-#: staffing/models.py:71 staffing/views.py:1485
+#: staffing/models.py:71 staffing/views.py:1499
 #: templates/crm/clientcompany_detail.html:268
 #: templates/staffing/_mission_table.html:20
 #: templates/staffing/fixed_price_report.html:16
@@ -2836,9 +2830,10 @@ msgstr "Date d'archivage"
 msgid "analytic code"
 msgstr "code analytique"
 
-#: staffing/models.py:86 staffing/models.py:480
+#: staffing/models.py:86 staffing/models.py:486
 #: templates/crm/clientcompany_detail.html:271
-#: templates/crm/company_pivotable.html:61
+#: templates/crm/company_pivotable.html:52
+#: templates/people/consultant_pivotable.html:52
 msgid "marketing product"
 msgstr "produit marketing"
 
@@ -2860,42 +2855,51 @@ msgstr "Multiple mini de charge par jour"
 msgid "Always displayed"
 msgstr "Afficher en permanence"
 
-#: staffing/models.py:458 templates/crm/clientcompany_detail.html:250
+#: staffing/models.py:461 templates/crm/clientcompany_detail.html:250
 #: templates/staffing/mission.html:107
 msgid "undefined"
 msgstr "À définir"
 
-#: staffing/models.py:478 templates/crm/company_pivotable.html:55
-#: templates/leads/lead_pivotable.html:36
+#: staffing/models.py:484 templates/crm/company_pivotable.html:46
+#: templates/leads/lead_pivotable.html:40
+#: templates/people/consultant_pivotable.html:40
 msgid "mission id"
 msgstr "N° de mission"
 
-#: staffing/models.py:479 templates/leads/lead_pivotable.html:36
-#: templates/leads/lead_pivotable.html:43
+#: staffing/models.py:485 templates/leads/lead_pivotable.html:40
+#: templates/leads/lead_pivotable.html:47
+#: templates/people/consultant_pivotable.html:40
 msgid "mission name"
 msgstr "Nom mission"
 
-#: staffing/models.py:486 templates/leads/lead_pivotable.html:38
-#: templates/leads/lead_pivotable.html:44
+#: staffing/models.py:488
+msgid "lead"
+msgstr "affaire"
+
+#: staffing/models.py:496 templates/leads/lead_pivotable.html:42
+#: templates/leads/lead_pivotable.html:48
 msgid "done (days)"
 msgstr "réalisé (jours)"
 
-#: staffing/models.py:487 templates/crm/company_pivotable.html:51
-#: templates/crm/company_pivotable.html:57
-#: templates/crm/company_pivotable.html:63
+#: staffing/models.py:497 templates/crm/company_pivotable.html:42
+#: templates/crm/company_pivotable.html:48
+#: templates/crm/company_pivotable.html:54
+#: templates/people/consultant_pivotable.html:42
+#: templates/people/consultant_pivotable.html:48
+#: templates/people/consultant_pivotable.html:54
 msgid "done (€)"
 msgstr "réalisé (€)"
 
-#: staffing/models.py:488
+#: staffing/models.py:498
 msgid "forecast (days)"
 msgstr "prévu (jours)"
 
-#: staffing/models.py:489
+#: staffing/models.py:499
 msgid "forecast (€)"
 msgstr "prévu (€)"
 
-#: staffing/models.py:497 staffing/views.py:1106 staffing/views.py:1384
-#: staffing/views.py:1485 templates/staffing/_lead_missions.html:20
+#: staffing/models.py:507 staffing/views.py:1119 staffing/views.py:1398
+#: staffing/views.py:1499 templates/staffing/_lead_missions.html:20
 #: templates/staffing/consultant_staffing.html:12
 #: templates/staffing/optimise_pdc.html:84
 #: templates/staffing/optimise_pdc.html:109
@@ -2903,61 +2907,61 @@ msgstr "prévu (€)"
 msgid "Mission"
 msgstr "Mission"
 
-#: staffing/models.py:506
+#: staffing/models.py:516
 msgid "Public Holiday"
 msgstr "Jour férié"
 
-#: staffing/models.py:515
+#: staffing/models.py:525
 msgid "Monthly Increment"
 msgstr "Incrément mensuel"
 
-#: staffing/models.py:521
+#: staffing/models.py:531
 msgid "Holiday Balance Type"
 msgstr "Type de solde de congés"
 
-#: staffing/models.py:522
+#: staffing/models.py:532
 msgid "Holiday Balance Types"
 msgstr "Types de solde de congés"
 
-#: staffing/models.py:529 templates/staffing/consultant_timesheet.html:190
+#: staffing/models.py:539 templates/staffing/consultant_timesheet.html:190
 msgid "Balance"
 msgstr "Solde"
 
-#: staffing/models.py:530
+#: staffing/models.py:540
 msgid "Balance Date"
 msgstr "Date du solde"
 
-#: staffing/models.py:573 staffing/models.py:602
+#: staffing/models.py:589 staffing/models.py:618
 #: templates/staffing/consultant_staffing.html:14
 #: templates/staffing/mission_staffing.html:25
 msgid "Load"
 msgstr "Charge"
 
-#: staffing/models.py:610 templates/people/consultant.html:33
-#: templates/people/consultant.html:35 templates/staffing/mission.html:40
+#: staffing/models.py:626 templates/people/consultant.html:34
+#: templates/people/consultant.html:36 templates/staffing/mission.html:40
 msgid "Timesheet"
 msgstr "Feuille de temps"
 
-#: staffing/models.py:618
+#: staffing/models.py:634
 msgid "No lunch ticket"
 msgstr "Pas de ticket restaurant"
 
-#: staffing/models.py:622
+#: staffing/models.py:638
 msgid "Lunch ticket"
 msgstr "Ticket restaurant"
 
-#: staffing/models.py:629 staffing/views.py:1486
+#: staffing/models.py:645 staffing/views.py:1500
 #: templates/crm/_clientcompany_rates_margin.html:17
 #: templates/crm/clientcompany_ranking.html:18
 #: templates/staffing/rates_report.html:23
 msgid "Daily rate"
 msgstr "Taux journalier"
 
-#: staffing/models.py:630 staffing/views.py:1486
+#: staffing/models.py:646 staffing/views.py:1500
 msgid "Bought daily rate"
 msgstr "Taux journalier d'achat"
 
-#: staffing/models.py:634
+#: staffing/models.py:650
 msgid "Financial condition"
 msgstr "Condition financière"
 
@@ -2993,7 +2997,7 @@ msgstr "Tous"
 msgid "All missions"
 msgstr "Toutes les missions"
 
-#: staffing/tables.py:98 templates/billing/bill_review.html:220
+#: staffing/tables.py:100 templates/billing/bill_review.html:220
 #: templates/crm/clientcompany_detail.html:378
 #: templates/leads/lead_detail.html:123 templates/leads/lead_detail.html:172
 #: templates/leads/lead_mail.html:8 templates/leads/lead_mail.html:12
@@ -3024,16 +3028,16 @@ msgstr ""
 "L'utilisateur %s a un pointage incomplet mais il n'est pas possible de "
 "l'avertir car il n'a pas d'adresse de courriel."
 
-#: staffing/utils.py:300 templates/core/search.html:26
+#: staffing/utils.py:300 templates/core/search.html:29
 #: templates/crm/clientcompany_detail.html:36
 #: templates/staffing/mission.html:35
 msgid "Consultants"
 msgstr "Consultants"
 
-#: staffing/utils.py:303 staffing/views.py:1107 staffing/views.py:1591
-#: templates/billing/internal_pre_billing.html:58
-#: templates/billing/internal_pre_billing.html:66
-#: templates/billing/pre_billing.html:89 templates/billing/pre_billing.html:97
+#: staffing/utils.py:303 staffing/views.py:1120 staffing/views.py:1605
+#: templates/billing/internal_pre_billing.html:59
+#: templates/billing/internal_pre_billing.html:67
+#: templates/billing/pre_billing.html:90 templates/billing/pre_billing.html:98
 #: templates/staffing/pdc_detail.html:23
 msgid "total"
 msgstr "total"
@@ -3076,15 +3080,15 @@ msgid "Only %s k€ are remaining on this lead. Define a lower price"
 msgstr ""
 "Il ne reste que %s k€ sur cette affaire. Choisissez un montant plus faible"
 
-#: staffing/views.py:202 staffing/views.py:247
+#: staffing/views.py:204 staffing/views.py:249
 msgid "Duplicate data error"
 msgstr "Erreur de donn es en doublon"
 
-#: staffing/views.py:305
+#: staffing/views.py:307
 msgid "You don't have the right to update mission price"
 msgstr "Vous n'avez pas les droits pour mettre à jour le prix de cette mission"
 
-#: staffing/views.py:340
+#: staffing/views.py:342
 #, python-format
 msgid ""
 "Staffing has been ignored for mission %(mission_name)s because "
@@ -3094,7 +3098,7 @@ msgstr ""
 "date prévue %(staffing_date)s est antérieure à la fin de la mission "
 "(%(start_date)s)"
 
-#: staffing/views.py:347 staffing/views.py:409
+#: staffing/views.py:349 staffing/views.py:411
 #, python-format
 msgid ""
 "Staffing has been ignored for mission %(mission_name)s because "
@@ -3104,25 +3108,25 @@ msgstr ""
 "date prévue %(staffing_date)s est postérieure à la fin de la mission "
 "(%(end_date)s)"
 
-#: staffing/views.py:365
+#: staffing/views.py:367
 msgid "Staffing has been updated"
 msgstr "Les prévisions de charge ont été mises à jour"
 
-#: staffing/views.py:419
+#: staffing/views.py:421
 #, python-format
 msgid "Staffing has been shifted by %s month"
 msgstr "Les prévisions de charge ont été décalées de %s mois"
 
-#: staffing/views.py:435
+#: staffing/views.py:437
 msgid "Only consider won leads for staffing forecasting"
 msgstr ""
 "Ne prend en compte que les missions gagnées pour les prévisions de charge"
 
-#: staffing/views.py:436
+#: staffing/views.py:438
 msgid "Balanced"
 msgstr "Pondérées"
 
-#: staffing/views.py:436
+#: staffing/views.py:438
 msgid ""
 "Add missions forcecast staffing even if still not won with a ponderation "
 "based on the mission won probability"
@@ -3130,11 +3134,11 @@ msgstr ""
 "Ajoute les prévisions de charge des missions même si elles ne sont pas "
 "gagnées en pondérant avec la probabilité de gagner."
 
-#: staffing/views.py:437
+#: staffing/views.py:439
 msgid "Full"
 msgstr "Complètes"
 
-#: staffing/views.py:437
+#: staffing/views.py:439
 msgid ""
 "Add missions forcecast staffing even if still not won without any "
 "ponderation. All forecast is considered."
@@ -3142,161 +3146,170 @@ msgstr ""
 "Ajoute les prévisions de charge des missions même si elles ne sont pas "
 "gagnées sans aucun pondération. Toutes les prévisions sont prises en compte."
 
-#: staffing/views.py:440
+#: staffing/views.py:442
 msgid "Manager"
 msgstr "Manager"
 
-#: staffing/views.py:824 templates/staffing/prod_report.html:105
+#: staffing/views.py:834 templates/staffing/prod_report.html:128
 msgid "Prod rate delta"
 msgstr "Écart de taux de prod."
 
-#: staffing/views.py:825 templates/staffing/prod_report.html:106
+#: staffing/views.py:835 templates/staffing/prod_report.html:129
 msgid "Daily rate delta"
 msgstr "Écart de taux journalier"
 
-#: staffing/views.py:843
+#: staffing/views.py:853
 msgid "Missing timesheet"
 msgstr "Pointages manquants"
 
-#: staffing/views.py:897
+#: staffing/views.py:909
 msgid "mission archived"
 msgstr "mission archivée"
 
-#: staffing/views.py:899
+#: staffing/views.py:911
 msgid "mission not found"
 msgstr "mission inexistante"
 
-#: staffing/views.py:1096 staffing/views.py:1449 staffing/views.py:1472
+#: staffing/views.py:1109 staffing/views.py:1463 staffing/views.py:1486
 msgid "timesheet.csv"
 msgstr "feuille-de-temps.csv"
 
-#: staffing/views.py:1409 templates/billing/_lead_billing.html:67
+#: staffing/views.py:1423 templates/billing/_lead_billing.html:67
 #: templates/billing/bill.html:183 templates/staffing/_lead_missions.html:74
 #: templates/staffing/mission_timesheet.html:38
 #: templates/staffing/mission_timesheet.html:117
-#: templates/staffing/prod_report.html:64
+#: templates/staffing/prod_report.html:87
 msgid "Total"
 msgstr "Total"
 
-#: staffing/views.py:1485
+#: staffing/views.py:1499
 msgid "Lead Price (k€)"
 msgstr "Montant affaire (k€)"
 
-#: staffing/views.py:1485
+#: staffing/views.py:1499
 msgid "Mission Price (k€)"
 msgstr "Montant mission (k€)"
 
-#: staffing/views.py:1486
+#: staffing/views.py:1500
 msgid "Past done days"
 msgstr "Jours réalisés dans le passé"
 
-#: staffing/views.py:1486 templates/billing/bill_review.html:211
+#: staffing/views.py:1500 templates/billing/bill_review.html:211
 #: templates/staffing/_lead_missions.html:24
 #: templates/staffing/mission_timesheet.html:12
 msgid "Done days"
 msgstr "Jours réalisés"
 
-#: staffing/views.py:1486 templates/staffing/mission_timesheet.html:14
+#: staffing/views.py:1500 templates/staffing/mission_timesheet.html:14
 msgid "Days to be done"
 msgstr "Jours à faire"
 
-#: staffing/views.py:1537
+#: staffing/views.py:1551
 msgid "holidays_timesheet.csv"
 msgstr "feuille-de-temps-congés.csv"
 
-#: staffing/views.py:1591
+#: staffing/views.py:1605
 msgid "trigramme"
 msgstr "trigramme"
 
-#: staffing/views.py:1591 staffing/views.py:1873
+#: staffing/views.py:1605 staffing/views.py:1911
 msgid "profil"
 msgstr "profil"
 
-#: staffing/views.py:1591
+#: staffing/views.py:1605
 msgid "start"
 msgstr "début"
 
-#: staffing/views.py:1591
+#: staffing/views.py:1605
 msgid "end"
 msgstr "fin"
 
-#: staffing/views.py:1671 staffing/views.py:1679 staffing/views.py:1687
-#: templates/staffing/holiday_balances_report.html:63
-#: templates/staffing/holiday_balances_report.html:71
-#: templates/staffing/holiday_balances_report.html:79
+#: staffing/views.py:1686 staffing/views.py:1694 staffing/views.py:1702
+#: staffing/views.py:1714 templates/staffing/holiday_balances_report.html:64
+#: templates/staffing/holiday_balances_report.html:72
+#: templates/staffing/holiday_balances_report.html:80
+#: templates/staffing/holiday_balances_report.html:88
 msgid "balance"
 msgstr "solde"
 
-#: staffing/views.py:1672 staffing/views.py:1680 staffing/views.py:1688
-#: templates/staffing/holiday_balances_report.html:58
-#: templates/staffing/holiday_balances_report.html:61
-#: templates/staffing/holiday_balances_report.html:66
-#: templates/staffing/holiday_balances_report.html:69
-#: templates/staffing/holiday_balances_report.html:74
-#: templates/staffing/holiday_balances_report.html:77
+#: staffing/views.py:1687 staffing/views.py:1695 staffing/views.py:1703
+#: staffing/views.py:1715 templates/staffing/holiday_balances_report.html:59
+#: templates/staffing/holiday_balances_report.html:62
+#: templates/staffing/holiday_balances_report.html:67
+#: templates/staffing/holiday_balances_report.html:70
+#: templates/staffing/holiday_balances_report.html:75
+#: templates/staffing/holiday_balances_report.html:78
+#: templates/staffing/holiday_balances_report.html:83
+#: templates/staffing/holiday_balances_report.html:86
 msgid "balance date"
 msgstr "date du solde"
 
-#: staffing/views.py:1674 staffing/views.py:1682 staffing/views.py:1690
-#: templates/staffing/holiday_balances_report.html:62
-#: templates/staffing/holiday_balances_report.html:70
-#: templates/staffing/holiday_balances_report.html:78
+#: staffing/views.py:1689 staffing/views.py:1697 staffing/views.py:1705
+#: staffing/views.py:1717 templates/staffing/holiday_balances_report.html:63
+#: templates/staffing/holiday_balances_report.html:71
+#: templates/staffing/holiday_balances_report.html:79
+#: templates/staffing/holiday_balances_report.html:87
 msgid "origin"
 msgstr "origine"
 
-#: staffing/views.py:1674 templates/staffing/holiday_balances_report.html:62
-#: templates/staffing/holiday_balances_report.html:70
+#: staffing/views.py:1689 templates/staffing/holiday_balances_report.html:79
 msgid "external system"
 msgstr "Système externe"
 
-#: staffing/views.py:1682 templates/staffing/holiday_balances_report.html:70
-#: templates/staffing/holiday_balances_report.html:78
+#: staffing/views.py:1697 templates/staffing/holiday_balances_report.html:63
 msgid "computed"
 msgstr "calculé"
 
-#: staffing/views.py:1690 templates/staffing/holiday_balances_report.html:62
-#: templates/staffing/holiday_balances_report.html:78
+#: staffing/views.py:1705 templates/staffing/holiday_balances_report.html:71
 msgid "computed without taken days"
 msgstr "calculé sans les jours pris"
 
-#: staffing/views.py:1758
+#: staffing/views.py:1715
+msgid "Starting next month"
+msgstr "À partir du mois prochain"
+
+#: staffing/views.py:1717 templates/staffing/holiday_balances_report.html:87
+msgid "computed from planned holidays"
+msgstr "calculé depuis les congés prévus"
+
+#: staffing/views.py:1786
 msgid "current"
 msgstr "actuel"
 
-#: staffing/views.py:1758
+#: staffing/views.py:1786
 msgid "next"
 msgstr "prochain"
 
-#: staffing/views.py:1765 templates/staffing/rate_objective_report.html:41
+#: staffing/views.py:1793 templates/staffing/rate_objective_report.html:41
 msgid "horizon"
 msgstr "horizon"
 
-#: staffing/views.py:1874 staffing/views.py:2242
-#: templates/billing/internal_pre_billing.html:58
-#: templates/billing/pre_billing.html:89
-#: templates/staffing/missions_report.html:69
-#: templates/staffing/missions_report.html:75
-#: templates/staffing/missions_report.html:81
+#: staffing/views.py:1912 staffing/views.py:2280
+#: templates/billing/internal_pre_billing.html:59
+#: templates/billing/pre_billing.html:90
+#: templates/staffing/missions_report.html:65
+#: templates/staffing/missions_report.html:71
+#: templates/staffing/missions_report.html:77
 msgid "days"
 msgstr "jours"
 
-#: staffing/views.py:1900
+#: staffing/views.py:1938
 msgid "This lead has no mission defined"
 msgstr "Cette affaire n'a aucune mission définie"
 
-#: staffing/views.py:1934
+#: staffing/views.py:1972
 msgid "Mission or consultant does not exist"
 msgstr "La mission ou le consultant n'existe pas"
 
-#: staffing/views.py:2097
+#: staffing/views.py:2135
 msgid "Predefined assignment must be in consultant list"
 msgstr "Les affectations prédéfinis doivent être dans la liste des consultants"
 
-#: staffing/views.py:2101
+#: staffing/views.py:2139
 msgid "Excluded consultant must be in consultant list"
 msgstr "Les affectations exclus être dans la liste des consultants"
 
-#: staffing/views.py:2122
+#: staffing/views.py:2160
 msgid ""
 "There's no solution. Add consultants, remove mission, exclusions or relax "
 "experience ratio constraint"
@@ -3304,94 +3317,94 @@ msgstr ""
 "Aucune solution. Ajoutez des consultants, retirez des missions, des "
 "exclusions ou relâchez les contraintes de ratio d'expérience."
 
-#: staffing/views.py:2223 templates/staffing/mission.html:107
-#: templates/staffing/turnover_pivotable.html:103
-#: templates/staffing/turnover_pivotable.html:120
-#: templates/staffing/turnover_pivotable.html:127
+#: staffing/views.py:2261 templates/staffing/mission.html:107
+#: templates/staffing/turnover_pivotable.html:104
+#: templates/staffing/turnover_pivotable.html:121
+#: templates/staffing/turnover_pivotable.html:128
 msgid "Marketing product"
 msgstr "Produit marketing"
 
-#: staffing/views.py:2223 staffing/views.py:2224 staffing/views.py:2225
+#: staffing/views.py:2261 staffing/views.py:2262 staffing/views.py:2263
 msgid "Undefined"
 msgstr "À définir"
 
-#: staffing/views.py:2241 staffing/views.py:2252
+#: staffing/views.py:2279 staffing/views.py:2290
 #: templates/billing/graph_yearly_billing.html:37
-#: templates/staffing/turnover_pivotable.html:93
-#: templates/staffing/turnover_pivotable.html:99
-#: templates/staffing/turnover_pivotable.html:107
-#: templates/staffing/turnover_pivotable.html:115
-#: templates/staffing/turnover_pivotable.html:123
-#: templates/staffing/turnover_pivotable.html:131
+#: templates/staffing/turnover_pivotable.html:94
+#: templates/staffing/turnover_pivotable.html:100
+#: templates/staffing/turnover_pivotable.html:108
+#: templates/staffing/turnover_pivotable.html:116
+#: templates/staffing/turnover_pivotable.html:124
+#: templates/staffing/turnover_pivotable.html:132
 msgid "turnover (€)"
 msgstr "Chiffre d'affaire (€)"
 
-#: staffing/views.py:2243
+#: staffing/views.py:2281
 msgid "external subcontractor turnover (€)"
 msgstr "CA sous-traitants externes (€)"
 
-#: staffing/views.py:2244
+#: staffing/views.py:2282
 msgid "external subcontractor days"
 msgstr "jours sous-traitants externes"
 
-#: staffing/views.py:2245
+#: staffing/views.py:2283
 msgid "internal subcontractor turnover (€)"
 msgstr "CA sous-traitants internes (€)"
 
-#: staffing/views.py:2246
+#: staffing/views.py:2284
 msgid "internal subcontractor days"
 msgstr "jours sous-traitants internes"
 
-#: staffing/views.py:2247 staffing/views.py:2262
-#: templates/staffing/turnover_pivotable.html:63
-#: templates/staffing/turnover_pivotable.html:69
-#: templates/staffing/turnover_pivotable.html:77
-#: templates/staffing/turnover_pivotable.html:85
-#: templates/staffing/turnover_pivotable.html:131
+#: staffing/views.py:2285 staffing/views.py:2300
+#: templates/staffing/turnover_pivotable.html:64
+#: templates/staffing/turnover_pivotable.html:70
+#: templates/staffing/turnover_pivotable.html:78
+#: templates/staffing/turnover_pivotable.html:86
+#: templates/staffing/turnover_pivotable.html:132
 msgid "own turnover (€)"
 msgstr "Chiffre d'affaire propre (€)"
 
-#: staffing/views.py:2248
+#: staffing/views.py:2286
 msgid "own days"
 msgstr "Jours effectif propre"
 
-#: staffing/views.py:2269 staffing/views.py:2271
-#: templates/staffing/turnover_pivotable.html:89
+#: staffing/views.py:2307 staffing/views.py:2309
+#: templates/staffing/turnover_pivotable.html:90
 msgid "top client company"
 msgstr "top entreprise"
 
-#: staffing/views.py:2271
+#: staffing/views.py:2309
 msgid "others"
 msgstr "autres"
 
-#: staffing/views.py:2310 staffing/views.py:2312
+#: staffing/views.py:2348 staffing/views.py:2350
 #: templates/staffing/lunch_tickets_pivotable.html:59
 msgid "days off previous month"
 msgstr "jours de congés du mois précédent"
 
-#: staffing/views.py:2311 staffing/views.py:2312
+#: staffing/views.py:2349 staffing/views.py:2350
 #: templates/staffing/lunch_tickets_pivotable.html:65
 msgid "days without tickets previous month"
 msgstr "jours sans ticket restaurant le mois précédent"
 
-#: staffing/views.py:2312 templates/staffing/lunch_tickets_pivotable.html:47
+#: staffing/views.py:2350 templates/staffing/lunch_tickets_pivotable.html:47
 #: templates/staffing/lunch_tickets_pivotable.html:53
 msgid "deserved tickets"
 msgstr "tickets mérités"
 
-#: staffing/views.py:2485
+#: staffing/views.py:2525
 msgid "Global"
 msgstr "Global"
 
-#: staffing/views.py:2589
+#: staffing/views.py:2633
 msgid "commercial backlog"
 msgstr "commercial"
 
-#: staffing/views.py:2590
+#: staffing/views.py:2634
 msgid "planned backlog"
 msgstr "prévu"
 
-#: staffing/views.py:2591
+#: staffing/views.py:2635
 msgid "won backlog"
 msgstr "signé"
 
@@ -3482,7 +3495,7 @@ msgstr ""
 "\n"
 "Cordialement\n"
 
-#: templates/billing/_lead_billing.html:9 templates/core/_pydici_menu.html:200
+#: templates/billing/_lead_billing.html:9 templates/core/_pydici_menu.html:192
 #: templates/crm/_clientcompany_billing.html:9
 msgid "Client billing control"
 msgstr "Contrôle facturation client"
@@ -3501,13 +3514,13 @@ msgid "Still to be billedf for this lead:"
 msgstr "Reste à facturer pour cette affaire : "
 
 #: templates/billing/_lead_billing.html:76
-#: templates/billing/pre_billing.html:114
-#: templates/billing/pre_billing.html:155
+#: templates/billing/pre_billing.html:115
+#: templates/billing/pre_billing.html:156
 msgid "Everything has been billed"
 msgstr "Tout est facturé"
 
 #: templates/billing/_lead_billing.html:78
-#: templates/billing/pre_billing.html:116
+#: templates/billing/pre_billing.html:117
 msgid "Billing in advance:"
 msgstr "Facturation en avance : "
 
@@ -3615,7 +3628,7 @@ msgstr "Frais"
 msgid "Amount (with VAT)"
 msgstr "Montant (TTC)"
 
-#: templates/billing/bill_review.html:9 templates/core/_pydici_menu.html:178
+#: templates/billing/bill_review.html:9 templates/core/_pydici_menu.html:170
 msgid "Bills review"
 msgstr "Revue des factures"
 
@@ -3676,6 +3689,12 @@ msgstr "Montant total (€ HT) : "
 #: templates/billing/bill_review.html:178
 msgid "Payment delay"
 msgstr "Délai de règlement"
+
+#: templates/billing/bill_review.html:210
+#: templates/crm/clientcompany_ranking.html:19
+#: templates/leads/lead_detail.html:150
+msgid "Sales (k€)"
+msgstr "C.A. (k€)"
 
 #: templates/billing/bill_review.html:212
 msgid "Done work (€)"
@@ -3784,50 +3803,54 @@ msgstr "Balance par mode de facturation"
 #: templates/billing/client_billing_control_pivotable.html:58
 #: templates/billing/client_billing_control_pivotable.html:66
 #: templates/billing/client_billing_control_pivotable.html:72
-#: templates/crm/company_pivotable.html:51
-#: templates/crm/company_pivotable.html:57
-#: templates/crm/company_pivotable.html:63
-#: templates/leads/lead_pivotable.html:38
-#: templates/leads/lead_pivotable.html:44
-#: templates/leads/leads_pivotable.html:77
-#: templates/leads/leads_pivotable.html:85
-#: templates/staffing/holiday_balances_report.html:63
-#: templates/staffing/holiday_balances_report.html:71
-#: templates/staffing/holiday_balances_report.html:79
-#: templates/staffing/missions_report.html:69
-#: templates/staffing/missions_report.html:75
-#: templates/staffing/missions_report.html:81
+#: templates/crm/company_pivotable.html:42
+#: templates/crm/company_pivotable.html:48
+#: templates/crm/company_pivotable.html:54
+#: templates/leads/lead_pivotable.html:42
+#: templates/leads/lead_pivotable.html:48
+#: templates/leads/leads_pivotable.html:78
+#: templates/leads/leads_pivotable.html:86
+#: templates/people/consultant_pivotable.html:42
+#: templates/people/consultant_pivotable.html:48
+#: templates/people/consultant_pivotable.html:54
+#: templates/staffing/holiday_balances_report.html:64
+#: templates/staffing/holiday_balances_report.html:72
+#: templates/staffing/holiday_balances_report.html:80
+#: templates/staffing/holiday_balances_report.html:88
+#: templates/staffing/missions_report.html:65
+#: templates/staffing/missions_report.html:71
+#: templates/staffing/missions_report.html:77
 msgid "Sum"
 msgstr "Somme"
 
 #: templates/billing/client_billing_control_pivotable.html:80
 #: templates/billing/client_billing_control_pivotable.html:86
 #: templates/core/risks.html:43 templates/core/risks.html:49
-#: templates/core/risks.html:58 templates/leads/leads_pivotable.html:69
+#: templates/core/risks.html:58 templates/leads/leads_pivotable.html:70
 #: templates/staffing/lunch_tickets_pivotable.html:47
 #: templates/staffing/lunch_tickets_pivotable.html:53
 #: templates/staffing/lunch_tickets_pivotable.html:59
 #: templates/staffing/lunch_tickets_pivotable.html:65
 #: templates/staffing/rate_objective_report.html:43
-#: templates/staffing/turnover_pivotable.html:63
-#: templates/staffing/turnover_pivotable.html:69
-#: templates/staffing/turnover_pivotable.html:77
-#: templates/staffing/turnover_pivotable.html:85
-#: templates/staffing/turnover_pivotable.html:93
-#: templates/staffing/turnover_pivotable.html:99
-#: templates/staffing/turnover_pivotable.html:107
-#: templates/staffing/turnover_pivotable.html:115
-#: templates/staffing/turnover_pivotable.html:123
+#: templates/staffing/turnover_pivotable.html:64
+#: templates/staffing/turnover_pivotable.html:70
+#: templates/staffing/turnover_pivotable.html:78
+#: templates/staffing/turnover_pivotable.html:86
+#: templates/staffing/turnover_pivotable.html:94
+#: templates/staffing/turnover_pivotable.html:100
+#: templates/staffing/turnover_pivotable.html:108
+#: templates/staffing/turnover_pivotable.html:116
+#: templates/staffing/turnover_pivotable.html:124
 msgid "Integer Sum"
 msgstr "Somme en entiers"
 
 #: templates/billing/client_bills_archive.html:5
-#: templates/core/_pydici_menu.html:175
+#: templates/core/_pydici_menu.html:167
 msgid "All client bills"
 msgstr "Toutes les factures clients"
 
 #: templates/billing/client_bills_in_creation.html:5
-#: templates/core/_pydici_menu.html:177
+#: templates/core/_pydici_menu.html:169
 msgid "Client bills in creation"
 msgstr "Factures clients en cours de création"
 
@@ -3873,12 +3896,12 @@ msgid "Internal bill detail"
 msgstr "Détail facture interne"
 
 #: templates/billing/internal_bills_archive.html:5
-#: templates/core/_pydici_menu.html:190
+#: templates/core/_pydici_menu.html:182
 msgid "All internal bills"
 msgstr "Toutes les factures internes"
 
 #: templates/billing/internal_bills_in_creation.html:5
-#: templates/core/_pydici_menu.html:192
+#: templates/core/_pydici_menu.html:184
 msgid "Internal bills in creation"
 msgstr "Factures  internes en cours de création"
 
@@ -3893,54 +3916,58 @@ msgstr "Préparation de la facturation"
 #: templates/leads/activities_pivotable.html:15
 #: templates/leads/lead_pivotable.html:10
 #: templates/leads/leads_pivotable.html:15
+#: templates/people/consultant_pivotable.html:11
+#: templates/staffing/missions_report.html:29
 #: templates/staffing/turnover_pivotable.html:18
 msgid "From"
 msgstr "Depuis"
 
-#: templates/billing/internal_pre_billing.html:19
-#: templates/billing/pre_billing.html:43
-#: templates/crm/company_pivotable.html:12
-#: templates/leads/activities_pivotable.html:16
-#: templates/leads/lead_pivotable.html:11
-#: templates/leads/leads_pivotable.html:16
-#: templates/staffing/turnover_pivotable.html:19
+#: templates/billing/internal_pre_billing.html:20
+#: templates/billing/pre_billing.html:44
+#: templates/crm/company_pivotable.html:13
+#: templates/leads/activities_pivotable.html:17
+#: templates/leads/lead_pivotable.html:12
+#: templates/leads/leads_pivotable.html:17
+#: templates/people/consultant_pivotable.html:13
+#: templates/staffing/missions_report.html:31
+#: templates/staffing/turnover_pivotable.html:20
 msgid "To"
 msgstr "Vers"
 
-#: templates/billing/internal_pre_billing.html:31
+#: templates/billing/internal_pre_billing.html:32
 #, python-format
 msgid "From %(from)s to %(to)s"
 msgstr "Depuis %(from)s vers %(to)s"
 
-#: templates/billing/internal_pre_billing.html:42
-#: templates/core/_pydici_menu.html:188
+#: templates/billing/internal_pre_billing.html:43
+#: templates/core/_pydici_menu.html:180
 msgid "Internal billing"
 msgstr "Facture interne"
 
-#: templates/billing/internal_pre_billing.html:45
+#: templates/billing/internal_pre_billing.html:46
 #, python-format
 msgid "Internal billing from %(from)s to %(to)s"
 msgstr "Facturation interne  depuis %(from)s vers %(to)s"
 
-#: templates/billing/internal_pre_billing.html:51
+#: templates/billing/internal_pre_billing.html:52
 msgid "No lead"
 msgstr "Sans affaire"
 
-#: templates/billing/internal_pre_billing.html:58
-#: templates/billing/pre_billing.html:89
+#: templates/billing/internal_pre_billing.html:59
+#: templates/billing/pre_billing.html:90
 msgid "rate"
 msgstr "Taux"
 
-#: templates/billing/internal_pre_billing.html:72
-#: templates/billing/pre_billing.html:110
+#: templates/billing/internal_pre_billing.html:73
+#: templates/billing/pre_billing.html:111
 msgid "Total:"
 msgstr "Total : "
 
-#: templates/billing/internal_pre_billing.html:75
+#: templates/billing/internal_pre_billing.html:76
 msgid "Add an internal bill"
 msgstr "Ajouter une facture interne"
 
-#: templates/billing/internal_pre_billing.html:80
+#: templates/billing/internal_pre_billing.html:81
 msgid "Add internal bill for all missions"
 msgstr "Ajouter une facture interne pour toutes les missions"
 
@@ -4002,7 +4029,7 @@ msgstr "Délai de création au cours du temps"
 #: templates/crm/_clientcompany_rates_margin.html:103
 #: templates/crm/_clientcompany_rates_margin.html:109
 #: templates/crm/_clientcompany_rates_margin.html:115
-#: templates/leads/activities_pivotable.html:58
+#: templates/leads/activities_pivotable.html:59
 #: templates/staffing/rates_report.html:49
 #: templates/staffing/rates_report.html:57
 #: templates/staffing/rates_report.html:65
@@ -4013,23 +4040,23 @@ msgstr "Moyenne"
 msgid "Only my leads"
 msgstr "Uniquement mes affaires"
 
-#: templates/billing/pre_billing.html:54 templates/billing/pre_billing.html:79
+#: templates/billing/pre_billing.html:55 templates/billing/pre_billing.html:80
 msgid "Pre billing for time spent missions"
 msgstr "Pré facturation pour les missions au temps passé"
 
-#: templates/billing/pre_billing.html:64 templates/billing/pre_billing.html:126
+#: templates/billing/pre_billing.html:65 templates/billing/pre_billing.html:127
 msgid "Pre billing for fixed price missions"
 msgstr "Pré facturation pour les missions au forfait"
 
-#: templates/billing/pre_billing.html:101
+#: templates/billing/pre_billing.html:102
 msgid "Add a client bill for this mission"
 msgstr "Ajouter une facture client pour cette mission"
 
-#: templates/billing/pre_billing.html:109
+#: templates/billing/pre_billing.html:110
 msgid "Add a client bill for all missions of this lead"
 msgstr "Ajouter une facture pour toutes les missions de cette affaire"
 
-#: templates/billing/pre_billing.html:118
+#: templates/billing/pre_billing.html:119
 msgid ""
 "Done work (excluding current month) still not billed. Draft bills are not "
 "considered."
@@ -4037,60 +4064,60 @@ msgstr ""
 "Travail réalisé (en excluant le mois courant) qui n'est pas encore facturé. "
 "Les factures à l'état brouillon ne sont pas prises en compte."
 
-#: templates/billing/pre_billing.html:119 templates/staffing/mission.html:63
+#: templates/billing/pre_billing.html:120 templates/staffing/mission.html:63
 msgid "Still to be billed for this lead: "
 msgstr "Reste à facturer pour cette affaire : "
 
-#: templates/billing/pre_billing.html:138
+#: templates/billing/pre_billing.html:139
 #: templates/staffing/mission_timesheet.html:182
-#: templates/staffing/prod_report.html:54
+#: templates/staffing/prod_report.html:77
 msgid "done"
 msgstr "réalisé"
 
-#: templates/billing/pre_billing.html:139
+#: templates/billing/pre_billing.html:140
 msgid "billed"
 msgstr "facturé"
 
-#: templates/billing/pre_billing.html:140
+#: templates/billing/pre_billing.html:141
 msgid "sold"
 msgstr "vendu"
 
-#: templates/billing/pre_billing.html:141
+#: templates/billing/pre_billing.html:142
 msgid "still to be billed"
 msgstr "reste à facturer"
 
-#: templates/billing/pre_billing.html:157
+#: templates/billing/pre_billing.html:158
 msgid "Overbilling"
 msgstr "Sur-facturation"
 
-#: templates/billing/pre_billing.html:164
+#: templates/billing/pre_billing.html:165
 msgid "Bill:"
 msgstr "Facturer: "
 
-#: templates/billing/pre_billing.html:166
+#: templates/billing/pre_billing.html:167
 #, python-format
 msgid "30%%"
 msgstr "30%%"
 
-#: templates/billing/pre_billing.html:167
+#: templates/billing/pre_billing.html:168
 #, python-format
 msgid "70%%"
 msgstr "70%%"
 
-#: templates/billing/pre_billing.html:168
+#: templates/billing/pre_billing.html:169
 msgid "Remaining"
 msgstr "Solde"
 
-#: templates/billing/pre_billing.html:178
+#: templates/billing/pre_billing.html:179
 msgid "Missions without defined billing mode"
 msgstr "Missions sans mode de facturation défini"
 
-#: templates/billing/pre_billing.html:185
+#: templates/billing/pre_billing.html:186
 #, python-format
 msgid "%(done)s k€ done "
 msgstr "%(done)s k€ réalisés "
 
-#: templates/billing/pre_billing.html:185
+#: templates/billing/pre_billing.html:186
 msgid "sold:"
 msgstr "Vendu :"
 
@@ -4099,7 +4126,7 @@ msgid "Supplier bill"
 msgstr "Facture fournisseur"
 
 #: templates/billing/supplier_bills_archive.html:5
-#: templates/core/_pydici_menu.html:182
+#: templates/core/_pydici_menu.html:174
 msgid "All supplier bills"
 msgstr "Toutes les factures fournisseurs"
 
@@ -4221,8 +4248,8 @@ msgstr "Tableau de bord"
 msgid "Business"
 msgstr "Commerce"
 
-#: templates/core/_pydici_menu.html:25 templates/core/_pydici_menu.html:61
-#: templates/core/search.html:72 templates/crm/clientcompany_detail.html:35
+#: templates/core/_pydici_menu.html:25 templates/core/_pydici_menu.html:53
+#: templates/core/search.html:94 templates/crm/clientcompany_detail.html:35
 #: templates/crm/clientcompany_detail.html:289
 #: templates/leads/__state_donut.html:24 templates/leads/leads.html:6
 msgid "Leads"
@@ -4232,329 +4259,300 @@ msgstr "Affaires"
 msgid "Current leads review"
 msgstr "Revue des affaires en cours"
 
-#: templates/core/_pydici_menu.html:27
+#: templates/core/_pydici_menu.html:27 templates/leads/activity_detail.html:56
 msgid "New lead"
 msgstr "Nouvelle affaire"
 
-#: templates/core/_pydici_menu.html:29
+#: templates/core/_pydici_menu.html:32 templates/leads/leads_pivotable.html:10
+#: templates/leads/leads_pivotable.html:13
+msgid "Leads pivot table"
+msgstr "Tableau croisé des affaires"
+
+#: templates/core/_pydici_menu.html:35
 msgid "Commercial activities"
 msgstr "Activités commerciales"
 
-#: templates/core/_pydici_menu.html:30 templates/leads/activities.html:6
+#: templates/core/_pydici_menu.html:36 templates/leads/activities.html:6
 #: templates/leads/activities.html:15
 msgid "All commercial activities"
 msgstr "Toutes les activités commerciales"
 
-#: templates/core/_pydici_menu.html:31
+#: templates/core/_pydici_menu.html:37
 msgid "My team commercial activities"
 msgstr "Activités commerciales de mon équipe"
 
-#: templates/core/_pydici_menu.html:32 templates/leads/activities.html:35
+#: templates/core/_pydici_menu.html:38 templates/leads/activities.html:35
 msgid "New commercial activity"
 msgstr "Nouvelle activité commerciale"
 
-#: templates/core/_pydici_menu.html:35
+#: templates/core/_pydici_menu.html:40
+msgid "Activities pivot table"
+msgstr "Tableau croisé des activités commerciales"
+
+#: templates/core/_pydici_menu.html:44
 msgid "Rates Reporting"
 msgstr "Rapports sur les taux"
 
-#: templates/core/_pydici_menu.html:36
+#: templates/core/_pydici_menu.html:45
 #: templates/staffing/rate_objective_report.html:11
 #: templates/staffing/rate_objective_report.html:15
 msgid "Rate objectives"
 msgstr "Taux objectifs"
 
-#: templates/core/_pydici_menu.html:37
+#: templates/core/_pydici_menu.html:46
 msgid "Production rates and daily rates by month"
 msgstr "Taux de production et taux journalier par mois"
 
-#: templates/core/_pydici_menu.html:38
+#: templates/core/_pydici_menu.html:47
 msgid "Production rates and daily rates by year"
 msgstr "Taux de production et taux journalier par année"
 
-#: templates/core/_pydici_menu.html:39
+#: templates/core/_pydici_menu.html:48
 msgid "Rate ranking"
 msgstr "Classement des taux"
 
-#: templates/core/_pydici_menu.html:42
-msgid "Leads Reporting"
-msgstr "Rapports sur les affaires"
-
-#: templates/core/_pydici_menu.html:47 templates/leads/leads_pivotable.html:10
-#: templates/leads/leads_pivotable.html:13
-msgid "Leads pivot table"
-msgstr "Tableau croisé des affaires"
-
-#: templates/core/_pydici_menu.html:48
-msgid "Week summary mail (html)"
-msgstr "Courriel de bilan hebdomadaire (html)"
-
-#: templates/core/_pydici_menu.html:49
-msgid "Week summary mail (text)"
-msgstr "Courriel de bilan hebdomadaire (texte)"
-
-#: templates/core/_pydici_menu.html:51
-msgid "Commercial activities reporting"
-msgstr "Rapports sur les activités commerciales"
-
-#: templates/core/_pydici_menu.html:52
-msgid "Activities pivot table"
-msgstr "Tableau croisé des activités commerciales"
-
-#: templates/core/_pydici_menu.html:54 templates/core/_pydici_menu.html:117
-msgid "Extractions"
-msgstr "Extractions"
-
-#: templates/core/_pydici_menu.html:55
-msgid "Active leads (csv)"
-msgstr "Affaires en cours (csv)"
-
-#: templates/core/_pydici_menu.html:56
-msgid "All leads (csv)"
-msgstr "Toutes les affaires (csv)"
-
-#: templates/core/_pydici_menu.html:66
+#: templates/core/_pydici_menu.html:58
 msgid "Planning"
 msgstr "Planification"
 
-#: templates/core/_pydici_menu.html:70 templates/staffing/pdc_review.html:15
+#: templates/core/_pydici_menu.html:62 templates/staffing/pdc_review.html:15
 msgid "Workload schedule"
 msgstr "Plan de charge"
 
-#: templates/core/_pydici_menu.html:73
+#: templates/core/_pydici_menu.html:65
 msgid "Optimise workload schedule"
 msgstr "Optimiser le plan de charge"
 
-#: templates/core/_pydici_menu.html:74
+#: templates/core/_pydici_menu.html:66
 msgid "Mass staffing"
 msgstr "Staffing en masse"
 
-#: templates/core/_pydici_menu.html:77
+#: templates/core/_pydici_menu.html:69
 msgid "My workfload schedule"
 msgstr "Mon plan de charge"
 
-#: templates/core/_pydici_menu.html:88 templates/core/_pydici_menu.html:159
-#: templates/core/_pydici_menu.html:197
+#: templates/core/_pydici_menu.html:80 templates/core/_pydici_menu.html:151
+#: templates/core/_pydici_menu.html:189
 #: templates/crm/clientcompany_detail.html:40
-#: templates/leads/lead_detail.html:56 templates/staffing/mission.html:47
+#: templates/leads/lead_detail.html:56 templates/people/consultant.html:43
+#: templates/staffing/mission.html:47
 msgid "Reporting"
 msgstr "Rapports"
 
-#: templates/core/_pydici_menu.html:89 templates/staffing/missions.html:16
+#: templates/core/_pydici_menu.html:81 templates/staffing/missions.html:16
 msgid "Active missions"
 msgstr "Liste des missions actives"
 
-#: templates/core/_pydici_menu.html:97
+#: templates/core/_pydici_menu.html:89
 msgid "Operations control"
 msgstr "Contrôle des opérations"
 
-#: templates/core/_pydici_menu.html:100 templates/staffing/prod_report.html:15
+#: templates/core/_pydici_menu.html:92 templates/staffing/prod_report.html:15
 msgid "Staff production"
 msgstr "Production des équipes"
 
-#: templates/core/_pydici_menu.html:101
+#: templates/core/_pydici_menu.html:93
 msgid "Turnover analysis"
 msgstr "Analyse du CA"
 
-#: templates/core/_pydici_menu.html:102
-#: templates/people/consultants_tasks.html:6
-#: templates/people/consultants_tasks.html:11
+#: templates/core/_pydici_menu.html:94
+#: templates/people/consultants_tasks.html:7
+#: templates/people/consultants_tasks.html:12
 msgid "Consultants tasks"
 msgstr "Tâches des consultants"
 
-#: templates/core/_pydici_menu.html:104
+#: templates/core/_pydici_menu.html:96
 msgid "Time tracking"
 msgstr "Suivi des temps"
 
-#: templates/core/_pydici_menu.html:105
+#: templates/core/_pydici_menu.html:97
 msgid "All people timesheet"
 msgstr "Feuille de temps globale"
 
-#: templates/core/_pydici_menu.html:106
+#: templates/core/_pydici_menu.html:98
 #: templates/staffing/holidays_planning.html:6
 #: templates/staffing/holidays_planning.html:11
 msgid "Holidays planning"
 msgstr "Planning des congés"
 
-#: templates/core/_pydici_menu.html:107
+#: templates/core/_pydici_menu.html:99
 msgid "Holiday balances"
 msgstr "Soldes de congés"
 
-#: templates/core/_pydici_menu.html:108
-#: templates/staffing/missions_report.html:24
+#: templates/core/_pydici_menu.html:100
+#: templates/staffing/missions_report.html:19
 msgid "Holiday pivot table"
 msgstr "Tableau croisé des congés"
 
-#: templates/core/_pydici_menu.html:109
-#: templates/staffing/missions_report.html:16
-#: templates/staffing/missions_report.html:28
+#: templates/core/_pydici_menu.html:101
+#: templates/staffing/missions_report.html:23
 msgid "Non productive missions pivot table"
 msgstr "Tableau croisé des missions non productives"
 
-#: templates/core/_pydici_menu.html:110
-#: templates/staffing/missions_report.html:14
-#: templates/staffing/missions_report.html:26
+#: templates/core/_pydici_menu.html:102
+#: templates/staffing/missions_report.html:21
 msgid "Working days pivot table"
 msgstr "Tableau croisé des jours travaillés"
 
-#: templates/core/_pydici_menu.html:111
+#: templates/core/_pydici_menu.html:103
 #: templates/staffing/lunch_tickets_pivotable.html:10
 #: templates/staffing/lunch_tickets_pivotable.html:13
 msgid "Lunch tickets pivot table"
 msgstr "Tableau croisé des tickets resto"
 
-#: templates/core/_pydici_menu.html:113
+#: templates/core/_pydici_menu.html:105
 msgid "Risk management"
 msgstr "Gestion des risques"
 
-#: templates/core/_pydici_menu.html:114 templates/core/risks.html:10
+#: templates/core/_pydici_menu.html:106 templates/core/risks.html:10
 msgid "Risks synthesis"
 msgstr "Synthèse des risques"
 
-#: templates/core/_pydici_menu.html:115
+#: templates/core/_pydici_menu.html:107
 msgid "Fixed price missions"
 msgstr "Missions au forfait"
 
-#: templates/core/_pydici_menu.html:118
+#: templates/core/_pydici_menu.html:109
+msgid "Extractions"
+msgstr "Extractions"
+
+#: templates/core/_pydici_menu.html:110
 msgid "Holidays timesheet"
 msgstr "Feuille de temps des congés"
 
-#: templates/core/_pydici_menu.html:119
+#: templates/core/_pydici_menu.html:111
 msgid "Financial control"
 msgstr "Contrôle de gestion"
 
-#: templates/core/_pydici_menu.html:127 templates/core/_pydici_menu.html:147
+#: templates/core/_pydici_menu.html:119 templates/core/_pydici_menu.html:139
 msgid "Third parties"
 msgstr "Tiers"
 
-#: templates/core/_pydici_menu.html:130
+#: templates/core/_pydici_menu.html:122
 msgid "Create"
 msgstr "Création"
 
-#: templates/core/_pydici_menu.html:131 templates/crm/client-popup.html:8
+#: templates/core/_pydici_menu.html:123 templates/crm/client-popup.html:8
 #: templates/leads/lead.html:19
 msgid "New client"
 msgstr "Nouveau client"
 
-#: templates/core/_pydici_menu.html:133
+#: templates/core/_pydici_menu.html:125
 #: templates/staffing/mission_contacts.html:48
 msgid "New mission contact"
 msgstr "Nouveau contact mission"
 
-#: templates/core/_pydici_menu.html:134
+#: templates/core/_pydici_menu.html:126
 #: templates/crm/businessbroker-popup.html:8 templates/leads/activity.html:52
 #: templates/leads/lead.html:34
 msgid "New business broker"
 msgstr "Nouvel apporteur d'affaires"
 
-#: templates/core/_pydici_menu.html:135
+#: templates/core/_pydici_menu.html:127
 #: templates/crm/clientcompany_detail.html:453
 msgid "New administrative contact"
 msgstr "Nouveau contact administratif"
 
-#: templates/core/_pydici_menu.html:136
+#: templates/core/_pydici_menu.html:128
 msgid "New supplier"
 msgstr "Nouveau fournisseur"
 
-#: templates/core/_pydici_menu.html:139
+#: templates/core/_pydici_menu.html:131
 msgid "Lists"
 msgstr "Listes"
 
-#: templates/core/_pydici_menu.html:140
+#: templates/core/_pydici_menu.html:132
 msgid "All clients"
 msgstr "Tous les clients"
 
-#: templates/core/_pydici_menu.html:141
+#: templates/core/_pydici_menu.html:133
 msgid "All business brokers"
 msgstr "Tous les apporteurs d'affaires"
 
-#: templates/core/_pydici_menu.html:142
+#: templates/core/_pydici_menu.html:134
 msgid "All suppliers"
 msgstr "Tous les fournisseurs"
 
-#: templates/core/_pydici_menu.html:143
+#: templates/core/_pydici_menu.html:135
 msgid "Contact address directory"
 msgstr "Carnet d'adresses"
 
-#: templates/core/_pydici_menu.html:160
+#: templates/core/_pydici_menu.html:152
 #: templates/expense/chargeable_expenses.html:5
 msgid "Chargeable expenses review"
 msgstr "Revue des notes de frais refacturables"
 
-#: templates/core/_pydici_menu.html:161
+#: templates/core/_pydici_menu.html:153
 #: templates/expense/expense_archive.html:6
 #: templates/expense/expense_payments.html:64
 #: templates/expense/expenses.html:52
 msgid "Expenses history"
 msgstr "Historique des notes de frais"
 
-#: templates/core/_pydici_menu.html:169
+#: templates/core/_pydici_menu.html:161
 #: templates/crm/clientcompany_detail.html:39
 #: templates/leads/lead_detail.html:54 templates/staffing/mission.html:49
 msgid "Billing"
 msgstr "Facturation"
 
-#: templates/core/_pydici_menu.html:173
+#: templates/core/_pydici_menu.html:165
 msgid "Client billing"
 msgstr "Facturation client"
 
-#: templates/core/_pydici_menu.html:174
+#: templates/core/_pydici_menu.html:166
 msgid "Pre billing"
 msgstr "Pré facturation"
 
-#: templates/core/_pydici_menu.html:176
+#: templates/core/_pydici_menu.html:168
 msgid "New client bill"
 msgstr "Nouvelle facture client"
 
-#: templates/core/_pydici_menu.html:181
+#: templates/core/_pydici_menu.html:173
 msgid "Supplier billing"
 msgstr "Facturation fournisseur"
 
-#: templates/core/_pydici_menu.html:183
+#: templates/core/_pydici_menu.html:175
 msgid "New supplier bill"
 msgstr "Nouvelle facture fournisseur"
 
-#: templates/core/_pydici_menu.html:184
+#: templates/core/_pydici_menu.html:176
 msgid "Supplier bill validation"
 msgstr "Validation factures fournisseur"
 
-#: templates/core/_pydici_menu.html:189
+#: templates/core/_pydici_menu.html:181
 msgid "Internal pre billing"
 msgstr "Pré facturation interne"
 
-#: templates/core/_pydici_menu.html:191
+#: templates/core/_pydici_menu.html:183
 msgid "New internal bill"
 msgstr "Nouvelle facture interne"
 
-#: templates/core/_pydici_menu.html:198
+#: templates/core/_pydici_menu.html:190
 msgid "Payment delay review"
 msgstr "Délais de règlement"
 
-#: templates/core/_pydici_menu.html:199 templates/leads/leads_to_bill.html:6
+#: templates/core/_pydici_menu.html:191 templates/leads/leads_to_bill.html:6
 #: templates/leads/leads_to_bill.html:10
 msgid "Leads still to be billed"
 msgstr "Affaires à facturer"
 
-#: templates/core/_pydici_menu.html:208
-msgid "Help"
-msgstr "Aide"
-
-#: templates/core/_pydici_menu.html:212
+#: templates/core/_pydici_menu.html:204
 msgid "Admin console"
 msgstr "Console d'administration"
 
-#: templates/core/_pydici_menu.html:215 templates/core/manage_tags.html:5
+#: templates/core/_pydici_menu.html:207 templates/core/manage_tags.html:5
 msgid "Tag management"
 msgstr "Gestion des étiquettes"
 
-#: templates/core/_pydici_menu.html:220
+#: templates/core/_pydici_menu.html:212
 msgid "Help page"
 msgstr "Page d'aide"
 
-#: templates/core/_pydici_menu.html:230
+#: templates/core/_pydici_menu.html:224
 msgid "search"
 msgstr "chercher"
 
-#: templates/core/_pydici_menu.html:237 templates/core/_pydici_menu.html:248
+#: templates/core/_pydici_menu.html:233 templates/core/_pydici_menu.html:244
 msgid "all subsidiaries"
 msgstr "toutes filiales"
 
@@ -4567,7 +4565,7 @@ msgid "Commercial activity"
 msgstr "Activité commerciale"
 
 #: templates/core/dashboard.html:28 templates/staffing/pdc_review.html:143
-#: templates/staffing/prod_report.html:146
+#: templates/staffing/prod_report.html:169
 msgid "Production rates and daily rates review"
 msgstr "Suivi du taux de production et des TJM"
 
@@ -4627,45 +4625,45 @@ msgstr "Risques par type (graphique)"
 msgid "Work without bill"
 msgstr "Travail réalisé sans facture"
 
-#: templates/core/search.html:12
+#: templates/core/search.html:13
 #, python-format
 msgid "Search results for <em>%(value)s</em>:"
 msgstr "Résultats de la recherche pour <em>%(value)s</em> :"
-
-#: templates/core/search.html:13
-msgid "Only first results are shown."
-msgstr "Seuls les premiers résultats sont affichés."
 
 #: templates/core/search.html:15
 #, python-format
 msgid "No results for <em>%(value)s</em>"
 msgstr "Aucun résultat pour <em>%(value)s</em>"
 
-#: templates/core/search.html:18
+#: templates/core/search.html:17
+msgid "Only first results are shown."
+msgstr "Seuls les premiers résultats sont affichés."
+
+#: templates/core/search.html:19
 msgid "Type at least one word to search for something !"
 msgstr "Saisissez au moins un mot pour rechercher quelque chose !"
 
-#: templates/core/search.html:37 templates/staffing/mission.html:36
+#: templates/core/search.html:42 templates/staffing/mission.html:36
 msgid "Contacts"
 msgstr "Contacts"
 
-#: templates/core/search.html:75
+#: templates/core/search.html:97
 msgid "no deal id"
 msgstr "pas de n° d'affaire"
 
-#: templates/core/search.html:85
+#: templates/core/search.html:107
 msgid "Commmercial activities"
 msgstr "Activités commerciales"
 
-#: templates/core/search.html:98
+#: templates/core/search.html:120
 msgid "Actives missions"
 msgstr "Missions actives"
 
-#: templates/core/search.html:111
+#: templates/core/search.html:133
 msgid "Archived missions"
 msgstr "Missions archivées"
 
-#: templates/core/search.html:125
+#: templates/core/search.html:146
 msgid "Client Bills"
 msgstr "Factures clients"
 
@@ -4766,7 +4764,7 @@ msgid "Daily rate graph per consultant"
 msgstr "Graphique TJM par consultant"
 
 #: templates/crm/_clientcompany_rates_margin.html:75
-#: templates/staffing/missions_report.html:43
+#: templates/staffing/missions_report.html:37
 #: templates/staffing/rate_objective_report.html:18
 #: templates/staffing/rates_report.html:22
 msgid "Table per consultant"
@@ -4969,7 +4967,7 @@ msgid "Consultants that work for this company:"
 msgstr "Les consultants qui ont travaillé pour cette société :"
 
 #: templates/crm/clientcompany_detail.html:388
-#: templates/people/consultant.html:19
+#: templates/people/consultant.html:20
 msgid "subcontractor"
 msgstr "Sous-traitant"
 
@@ -5007,14 +5005,17 @@ msgid "Pivot table for company "
 msgstr "Tableau croisé de la société"
 
 #: templates/crm/company_pivotable.html:7
+#: templates/people/consultant_pivotable.html:8
 msgid "Done by client"
 msgstr "Réalisé par client"
 
 #: templates/crm/company_pivotable.html:8
+#: templates/people/consultant_pivotable.html:7
 msgid "Done by mission"
 msgstr "Réalisé par mission"
 
 #: templates/crm/company_pivotable.html:9
+#: templates/people/consultant_pivotable.html:9
 msgid "Done by marketing product"
 msgstr "Réalisé par produit marketing"
 
@@ -5258,23 +5259,23 @@ msgstr "Étiquette(s) suggérée(s) : "
 msgid "Commercial activities pivot table"
 msgstr "Tableau croisé des activités commerciales"
 
-#: templates/leads/activities_pivotable.html:21
+#: templates/leads/activities_pivotable.html:22
 msgid "Activity per state"
 msgstr "Activités par état"
 
-#: templates/leads/activities_pivotable.html:22
+#: templates/leads/activities_pivotable.html:23
 msgid "Duration"
 msgstr "Durée"
-
-#: templates/leads/activities_pivotable.html:23
-#: templates/leads/leads_pivotable.html:26
-#: templates/staffing/turnover_pivotable.html:34
-msgid "Load user config"
-msgstr "Charger config utilisateur"
 
 #: templates/leads/activities_pivotable.html:24
 #: templates/leads/leads_pivotable.html:27
 #: templates/staffing/turnover_pivotable.html:35
+msgid "Load user config"
+msgstr "Charger config utilisateur"
+
+#: templates/leads/activities_pivotable.html:25
+#: templates/leads/leads_pivotable.html:28
+#: templates/staffing/turnover_pivotable.html:36
 msgid "Save user config"
 msgstr "Enregistrer config utilisateur"
 
@@ -5298,28 +5299,59 @@ msgstr "Détail de l'activité"
 msgid "Products"
 msgstr "Produits"
 
-#: templates/leads/activity_detail.html:50
-msgid "Display history"
-msgstr "Afficher l'historique"
+#: templates/leads/activity_detail.html:52
+msgid "Postpone this activity"
+msgstr "Différer cette activité"
 
 #: templates/leads/activity_detail.html:52
-msgid "New activity for this client organisation / contact"
-msgstr "Nouvelle activité commerciale pour cette organisation client / contact"
+msgid "Postpone"
+msgstr "Différer"
 
-#: templates/leads/activity_detail.html:54
+#: templates/leads/activity_detail.html:53
+msgid "Mark done this activity"
+msgstr "Marquer comme réalisée cette activité"
+
+#: templates/leads/activity_detail.html:53
+msgid "Mark done"
+msgstr "Marquer comme réalisée"
+
+#: templates/leads/activity_detail.html:56
 msgid "Create a lead from this activity"
 msgstr "Créer une affaire à partir de cette activité"
 
-#: templates/leads/activity_detail.html:55
-msgid "Create a new future activity"
-msgstr "Créer une activité dans le futur"
+#: templates/leads/activity_detail.html:57
+msgid "New activity for this client organisation / contact"
+msgstr "Nouvelle activité commerciale pour cette organisation client / contact"
 
-#: templates/leads/activity_detail.html:73
+#: templates/leads/activity_detail.html:57
+msgid "New activity"
+msgstr "Nouvelle activité"
+
+#: templates/leads/activity_detail.html:59
+msgid "Create a new future activity for this client / contact"
+msgstr ""
+"Créer une future activité commerciale pour cette organisation client / "
+"contact"
+
+#: templates/leads/activity_detail.html:59
+msgid "Future activity"
+msgstr "Activité à venir"
+
+#: templates/leads/activity_detail.html:60
+msgid "Display history"
+msgstr "Afficher l'historique"
+
+#: templates/leads/activity_detail.html:60 templates/leads/lead_detail.html:57
+#: templates/staffing/mission.html:50
+msgid "History"
+msgstr "Historique"
+
+#: templates/leads/activity_detail.html:79
 msgid "Other activities for this client organisation and contacts"
 msgstr ""
 "Autres activités commerciales pour cette organisation client et contact"
 
-#: templates/leads/activity_detail.html:78
+#: templates/leads/activity_detail.html:84
 msgid "All activities"
 msgstr "Toutes les activités commerciales"
 
@@ -5409,7 +5441,7 @@ msgstr "Ajouter ou modifier une affaire"
 msgid "Lead detail"
 msgstr "Détail de l'affaire"
 
-#: templates/leads/lead_detail.html:53 templates/people/consultant.html:41
+#: templates/leads/lead_detail.html:53 templates/people/consultant.html:42
 #: templates/staffing/missions.html:7
 msgid "Missions"
 msgstr "Missions"
@@ -5417,10 +5449,6 @@ msgstr "Missions"
 #: templates/leads/lead_detail.html:55 templates/staffing/mission.html:46
 msgid "Documents"
 msgstr "Documents"
-
-#: templates/leads/lead_detail.html:57 templates/staffing/mission.html:50
-msgid "History"
-msgstr "Historique"
 
 #: templates/leads/lead_detail.html:91
 msgctxt "short"
@@ -5567,23 +5595,23 @@ msgstr "Mission par date"
 msgid "Mission by consultant"
 msgstr "Mission par consultant"
 
-#: templates/leads/leads_pivotable.html:21
+#: templates/leads/leads_pivotable.html:22
 msgid "Lead per state"
 msgstr "Affaires par état"
 
-#: templates/leads/leads_pivotable.html:22
+#: templates/leads/leads_pivotable.html:23
 msgid "Lead per price interval"
 msgstr "Affaires par interval de prix"
 
-#: templates/leads/leads_pivotable.html:23
+#: templates/leads/leads_pivotable.html:24
 msgid "Billing per client"
 msgstr "Facturation par client"
 
-#: templates/leads/leads_pivotable.html:24
+#: templates/leads/leads_pivotable.html:25
 msgid "Margin over budget (graph)"
 msgstr "Marge au delà du budget (graphique)"
 
-#: templates/leads/leads_pivotable.html:25
+#: templates/leads/leads_pivotable.html:26
 msgid "Margin over budget (table)"
 msgstr "Marge au delà du budget (tableau)"
 
@@ -5629,7 +5657,7 @@ msgstr ""
 "span> jour(s) disponible(s)"
 
 #: templates/people/__consultant_name.html:8
-#: templates/people/consultant.html:20
+#: templates/people/consultant.html:21
 msgid "on holidays !"
 msgstr "en vacances !"
 
@@ -5653,23 +5681,23 @@ msgstr " %(days)s jours en trop dans le plan charge de ce mois"
 msgid " %(days)s days in excess in next month staffing"
 msgstr " %(days)s jours en trop dans le plan charge du mois prochain"
 
-#: templates/people/consultant.html:11
+#: templates/people/consultant.html:12
 msgid "Consultant "
 msgstr "Consultant : "
 
-#: templates/people/consultant.html:28 templates/people/consultant.html:30
+#: templates/people/consultant.html:29 templates/people/consultant.html:31
 msgid "Home"
 msgstr "Accueil"
 
-#: templates/people/consultant.html:38 templates/staffing/mission.html:42
+#: templates/people/consultant.html:39 templates/staffing/mission.html:42
 msgid "Forecast staffing"
 msgstr "Charge prévisionnelle"
 
-#: templates/people/consultant.html:43
+#: templates/people/consultant.html:45
 msgid "Achievements"
 msgstr "Trophées"
 
-#: templates/people/consultant.html:47
+#: templates/people/consultant.html:49
 msgid "Profile"
 msgstr "Profil"
 
@@ -5807,15 +5835,19 @@ msgstr "au delà de l'obj."
 msgid "prod rate (%%)"
 msgstr "taux de prod. (%%)"
 
-#: templates/people/consultants_tasks.html:20
+#: templates/people/consultant_pivotable.html:4
+msgid "Pivot table for consultant "
+msgstr "Tableau croisé du consultant"
+
+#: templates/people/consultants_tasks.html:25
 msgid "category"
 msgstr "Catégorie"
 
-#: templates/people/consultants_tasks.html:21
+#: templates/people/consultants_tasks.html:26
 msgid "priority"
 msgstr "Priorité"
 
-#: templates/people/consultants_tasks.html:22
+#: templates/people/consultants_tasks.html:27
 msgid "task name"
 msgstr "nom de la tâche"
 
@@ -6173,6 +6205,10 @@ msgstr "Estimation actuelle sans les jours pris ce mois-ci"
 msgid "Uploaded balances information"
 msgstr "Solde chargé"
 
+#: templates/staffing/holiday_balances_report.html:31
+msgid "Planned holidays"
+msgstr "Congés prévus"
+
 #: templates/staffing/lunch_tickets_pivotable.html:17
 msgid "Deserved tickets per consultant"
 msgstr "Tickets mérités par consultant"
@@ -6394,19 +6430,16 @@ msgstr "N'afficher que les missions actives"
 msgid "Also display inactive missions"
 msgstr "Afficher également les missions archivées"
 
-#: templates/staffing/missions_report.html:12
-msgid "Holidays pivot table"
-msgstr "Tableau croisé des congés"
-
-#: templates/staffing/missions_report.html:18
+#: templates/staffing/missions_report.html:11
+#: templates/staffing/missions_report.html:25
 msgid "Missions pivot table"
 msgstr "Tableau croisé des missions"
 
-#: templates/staffing/missions_report.html:42
+#: templates/staffing/missions_report.html:36
 msgid "Graph per consultant"
 msgstr "Graphique par consultant"
 
-#: templates/staffing/missions_report.html:44
+#: templates/staffing/missions_report.html:38
 msgid "Graph per month"
 msgstr "Graphique par mois"
 
@@ -6546,15 +6579,35 @@ msgstr "Totaux"
 msgid "Production report"
 msgstr "Rapport de production"
 
-#: templates/staffing/prod_report.html:100
+#: templates/staffing/prod_report.html:38
+msgid "Objective status display"
+msgstr "Écarts avec l'objectif"
+
+#: templates/staffing/prod_report.html:40
+msgid "Color production as a gradient of the objective"
+msgstr "Gradient de couleur avec l'objectif"
+
+#: templates/staffing/prod_report.html:42
+msgid "Gradient"
+msgstr "Gradient"
+
+#: templates/staffing/prod_report.html:45
+msgid "Color production with the detailed objective status"
+msgstr "Coloration en fonction des sous objectifs de taux"
+
+#: templates/staffing/prod_report.html:47
+msgid "Detailed objective"
+msgstr "Détail des objectifs"
+
+#: templates/staffing/prod_report.html:123
 msgid "Production rates and daily rates delta"
 msgstr "Écarts de taux de production et taux journalier"
 
-#: templates/staffing/prod_report.html:107
+#: templates/staffing/prod_report.html:130
 msgid "Objective delta"
 msgstr "Écarts avec l'objectif"
 
-#: templates/staffing/prod_report.html:127
+#: templates/staffing/prod_report.html:150
 msgid "Objective delta (€)"
 msgstr "Écarts avec l'objectif (€)"
 
@@ -6583,49 +6636,79 @@ msgstr "Tableau croisé du chiffre d'affaire"
 msgid "Based on timesheet activity"
 msgstr "Calculé à partir des feuilles de temps"
 
-#: templates/staffing/turnover_pivotable.html:24
+#: templates/staffing/turnover_pivotable.html:25
 msgid "Turnover per month (graphique)"
 msgstr "CA par mois (graphique)"
 
-#: templates/staffing/turnover_pivotable.html:25
+#: templates/staffing/turnover_pivotable.html:26
 msgid "Turnover per month (tableau)"
 msgstr "CA par mois (tableau)"
 
-#: templates/staffing/turnover_pivotable.html:26
+#: templates/staffing/turnover_pivotable.html:27
 msgid "Turnover per broker"
 msgstr "CA par apporteur"
 
-#: templates/staffing/turnover_pivotable.html:27
+#: templates/staffing/turnover_pivotable.html:28
 msgid "Turnover per client company"
 msgstr "CA par société client"
 
-#: templates/staffing/turnover_pivotable.html:28
+#: templates/staffing/turnover_pivotable.html:29
 msgid "Turnover for top client company"
 msgstr "CA par top société client"
 
-#: templates/staffing/turnover_pivotable.html:29
+#: templates/staffing/turnover_pivotable.html:30
 msgid "Turnover per business sector"
 msgstr "CA par secteur d'activité"
 
-#: templates/staffing/turnover_pivotable.html:30
+#: templates/staffing/turnover_pivotable.html:31
 msgid "Turnover per business sector and product"
 msgstr "CA par produit marketing et secteur d'activité"
 
-#: templates/staffing/turnover_pivotable.html:31
+#: templates/staffing/turnover_pivotable.html:32
 msgid "Turnover per billing mode"
 msgstr "CA par mode de facturation"
 
-#: templates/staffing/turnover_pivotable.html:32
+#: templates/staffing/turnover_pivotable.html:33
 msgid "Turnover per marketing product"
 msgstr "CA par produit marketing"
 
-#: templates/staffing/turnover_pivotable.html:33
+#: templates/staffing/turnover_pivotable.html:34
 msgid "Subcontractor proportion per product"
 msgstr "Proportion de sous traitance par produit"
 
-#: templates/staffing/turnover_pivotable.html:131
+#: templates/staffing/turnover_pivotable.html:132
 msgid "Sum ratio"
 msgstr "Ratio de sommes"
+
+#~ msgid "leads.csv"
+#~ msgstr "affaires.csv"
+
+#~ msgid "Managed by"
+#~ msgstr "Géré par"
+
+#~ msgid "Leads Reporting"
+#~ msgstr "Rapports sur les affaires"
+
+#~ msgid "Week summary mail (html)"
+#~ msgstr "Courriel de bilan hebdomadaire (html)"
+
+#~ msgid "Week summary mail (text)"
+#~ msgstr "Courriel de bilan hebdomadaire (texte)"
+
+#~ msgid "Commercial activities reporting"
+#~ msgstr "Rapports sur les activités commerciales"
+
+#~ msgid "Active leads (csv)"
+#~ msgstr "Affaires en cours (csv)"
+
+#~ msgid "All leads (csv)"
+#~ msgstr "Toutes les affaires (csv)"
+
+#~ msgid "Help"
+#~ msgstr "Aide"
+
+#~ msgid "Holidays pivot table"
+#~ msgstr "Tableau croisé des congés"
 
 #~ msgid "won rate (renewal) MA180"
 #~ msgstr "Taux de transformation (renouvellement) 6 mois"
@@ -6930,9 +7013,6 @@ msgstr "Ratio de sommes"
 
 #~ msgid "User: "
 #~ msgstr "Utilisateur : "
-
-#~ msgid "Mark as done"
-#~ msgstr "Marquer comme terminée"
 
 #~ msgid "Delegate to: "
 #~ msgstr "Déléguer à : "
