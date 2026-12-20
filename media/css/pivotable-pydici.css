@@ -384,3 +384,8 @@ table.pvtTable tbody tr:hover > td.pvtGrandTotal {
     border-color: var(--accent-solid);
     color: #fff;
 }
+
+.pvtColSubtotal,
+.pvtRowSubtotal {
+  background-color: #f1f1f1 !important;
+}
