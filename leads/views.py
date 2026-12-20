@@ -4,14 +4,12 @@ Pydici leads views. Http request are processed here.
 @license: AGPL v3 or newer (http://www.gnu.org/licenses/agpl-3.0.html)
 """
 
-import csv
 from datetime import datetime, timedelta, date
 import json
 import os
-import codecs
 from collections import defaultdict, OrderedDict
 
-from django.shortcuts import render, get_object_or_404
+from django.shortcuts import render, get_object_or_404, redirect
 from django.urls import reverse
 from django.http import HttpResponse, Http404, HttpResponseRedirect
 from django.utils.translation import gettext as _
@@ -308,6 +306,19 @@ def activity_detail(request, activity_id):
          "comment_form": ActivityCommentForm(),
          "related_activities_data_url": reverse('leads:related_activity_table_DT', kwargs={"activity_id": activity_id}),
          })
+
+@pydici_non_public
+@pydici_feature("leads")
+def activity_update(request, activity_id, action):
+    activity = get_object_or_404(Activity, id=activity_id)
+    if action=="postpone" and activity.due_date:
+        activity.due_date = max(activity.due_date, date.today()) + timedelta(days=14)
+    elif action=="done":
+        activity.state = "DONE"
+    else:
+        pass # Fail silently for unknown actions
+    activity.save()
+    return redirect('leads:activity_detail', activity_id=activity_id)
 
 
 @pydici_non_public
