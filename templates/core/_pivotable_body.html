@@ -32,6 +32,19 @@
          true,
          lang
      );
+     // Attribute chips: wrap the label in its own span so long names are
+     // cut with "…" while the filter arrow stays on the same line;
+     // the full name is revealed on hover.
+     $(".pvtAxisContainer li > span.pvtAttr").each(function() {
+         var name = $(this).data("attrName") || "";
+         if (this.getAttribute("title") !== name) {
+             this.title = name;
+             $(this).contents().filter(function() {
+                 return this.nodeType === Node.TEXT_NODE;
+             }).remove();
+             $(this).prepend($("<span>").addClass("pvtAttrLabel").text(name));
+         }
+     });
  }
  function hideTotal(config) {
      // Hide total when it does not have any sense

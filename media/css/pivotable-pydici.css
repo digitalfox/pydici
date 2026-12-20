@@ -58,17 +58,27 @@ table.pvtUi:has(td.pvtVertList) > tr:first-child > td:nth-child(2) {
     display: block;
 }
 .pvtAxisContainer li > span.pvtAttr {
+    align-items: center;
     background-color: var(--surface-card);
     border: 1px solid var(--border-light);
     border-radius: var(--radius-sm);
     box-shadow: var(--shadow-sm);
     color: var(--text-primary);
-    display: inline-block;
+    display: inline-flex;
     font-size: 0.85rem;
     font-weight: 500;
+    gap: 0.2rem;
     line-height: 1.2;
+    max-width: 100%;
+    overflow: hidden;
     padding: 0.3rem 0.65rem;
     transition: border-color 0.15s ease, box-shadow 0.15s ease, color 0.15s ease;
+    white-space: nowrap;
+}
+/* label: truncates with "…"; the filter arrow always stays visible */
+.pvtAxisContainer li > span.pvtAttr > span.pvtAttrLabel {
+    overflow: hidden;
+    text-overflow: ellipsis;
     white-space: nowrap;
 }
 .pvtAxisContainer li:hover > span.pvtAttr {
@@ -102,8 +112,8 @@ li.pvtFilteredAttribute > span.pvtAttr {
 .pvtTriangle {
     color: var(--text-secondary);
     cursor: pointer;
+    flex-shrink: 0;
     font-size: 0.75rem;
-    margin-left: 0.2rem;
     padding: 0 0.15rem;
     transition: color 0.15s ease;
 }
