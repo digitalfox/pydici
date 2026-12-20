@@ -19,7 +19,10 @@
              {% if derivedAttributes %}derivedAttributes: {{ derivedAttributes|safe }}, {% endif %}
              rendererName: rendererName,
              aggregatorName: aggregatorName,
-             onRefresh: hideTotal,
+             onRefresh: function(config) {
+                 hideTotal(config);
+                 fitPivotCharts();
+             },
              vals: vals,
              inclusions: options['inclusions'] || '',
              exclusions: options['exclusions'] || '',
@@ -44,6 +47,73 @@
          $(".pvtGrandTotal").css("display", "None");
      }
  }
+
+ // Make graphical (plotly) renderers fill the visible width of the pivot
+ // card instead of plotly's fixed window-based size (innerWidth / 1.4).
+ // plotly sizes its container with inline px styles, so the natural size
+ // is cached first, then the chart is re-rendered at the card width via
+ // Plotly.react (crisp, accurate tooltips) — or scaled as a fallback.
+ function fitPivotCharts() {
+     $(".pvtRendererArea .js-plotly-plot").each(function() {
+         var $chart = $(this);
+         var area = this.parentElement;
+         if (!area) { return; }
+         var cs = window.getComputedStyle(area);
+         var cardWidth = Math.round(area.clientWidth
+             - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight));
+         if (cardWidth <= 0) { return; }
+         var origWidth = $chart.data("pvtOrigWidth");
+         if (!origWidth) {
+             var w = $chart.css("width");
+             if (w.indexOf("px") === -1) {
+                 // plotly may still be finishing its first render: retry soon
+                 var retries = $chart.data("pvtFitRetries") || 0;
+                 if (retries < 10) {
+                     $chart.data("pvtFitRetries", retries + 1);
+                     setTimeout(fitPivotCharts, 300);
+                 }
+                 return;
+             }
+             origWidth = parseInt(w, 10);
+             if (!origWidth) { return; }
+             $chart.data("pvtOrigWidth", origWidth);
+             $chart.data("pvtOrigHeight",
+                 parseInt($chart.css("height"), 10) || Math.round(origWidth / 2));
+         }
+         var targetW = cardWidth;
+         var targetH = Math.round($chart.data("pvtOrigHeight") * targetW / origWidth);
+         if (window.Plotly && this._fullData) {
+             try {
+                 // re-render at the exact size
+                 Plotly.react(this, this._fullData, { width: targetW, height: targetH });
+                 return;
+             } catch (e) {
+                 // fall through to scaling
+             }
+         }
+         var scale = targetW / origWidth;
+         if (scale < 1) {
+             $chart.css({
+                 width: targetW + "px",
+                 height: targetH + "px",
+                 transform: "scale(" + scale + ")",
+                 transformOrigin: "top left"
+             });
+         } else {
+             $chart.css({
+                 width: targetW + "px",
+                 height: targetH + "px",
+                 transform: "none"
+             });
+         }
+     });
+ }
+
+ var pivotChartsResizeTimer;
+ $(window).on("resize", function() {
+     clearTimeout(pivotChartsResizeTimer);
+     pivotChartsResizeTimer = setTimeout(fitPivotCharts, 200);
+ });
 
 function save_pivot_config() {
    var config = $("#{{ output|default_if_none:'pivotable-output' }}").data("pivotUIOptions");

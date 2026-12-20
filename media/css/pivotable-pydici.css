@@ -1,0 +1,371 @@
+/* ====== Pivot table (pivottable.js) — pydici look & feel ====== */
+
+/* control panel layout: spaced cards.
+   table-layout: fixed is required: with auto layout the nested result
+   table / plotly chart dictates the last column's width (their preferred
+   size leaks out of the cell) and the whole panel overflows the card.
+   Fixed layout pins the control columns, so the renderer column
+   deterministically gets the remaining width. */
+table.pvtUi {
+    border-collapse: separate;
+    border-spacing: 0.5rem;
+    table-layout: fixed;
+    width: 100%;
+}
+table.pvtUi td {
+    vertical-align: top;
+}
+/* fixed grid is sized from first-row cells: pin the control columns to
+   just fit the selects and chips; the renderer column takes the rest */
+table.pvtUi > tr:first-child > td:first-child {
+    width: 260px;
+}
+/* the "vertical unused" variant (auto-enabled when attribute names are
+   long) uses 3 columns: pin the middle column as well */
+table.pvtUi:has(td.pvtVertList) > tr:first-child > td:nth-child(2) {
+    width: 220px;
+}
+@media (max-width: 767.98px) {
+    /* share the space evenly instead of keeping desktop-sized columns */
+    table.pvtUi > tr:first-child > td:first-child,
+    table.pvtUi:has(td.pvtVertList) > tr:first-child > td:nth-child(2) {
+        width: auto;
+    }
+}
+
+/* control panel cells (drop zones) */
+.pvtUiCell {
+    background-color: var(--surface-bg);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    min-height: 2.25rem;
+    padding: 0.5rem;
+}
+.pvtVals {
+    text-align: center;
+}
+
+/* attribute chips (drag & drop) */
+.pvtAxisContainer li {
+    cursor: move;
+    list-style: none;
+    margin: 0.25rem;
+}
+.pvtHorizList li {
+    display: inline-block;
+}
+.pvtVertList li {
+    display: block;
+}
+.pvtAxisContainer li > span.pvtAttr {
+    background-color: var(--surface-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
+    color: var(--text-primary);
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 500;
+    line-height: 1.2;
+    padding: 0.3rem 0.65rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, color 0.15s ease;
+    white-space: nowrap;
+}
+.pvtAxisContainer li:hover > span.pvtAttr {
+    border-color: var(--accent-primary);
+    box-shadow: var(--shadow-md);
+}
+/* attribute currently filtered on */
+li.pvtFilteredAttribute > span.pvtAttr {
+    background-color: var(--accent-light);
+    border-color: var(--accent-glow-strong);
+    font-style: italic;
+}
+/* sortable placeholder & drag helper */
+.pvtAxisContainer li.pvtPlaceholder {
+    background-color: transparent;
+    border: 1.5px dashed var(--accent-primary);
+    border-radius: var(--radius-sm);
+    min-height: 1.5rem;
+    min-width: 2.5rem;
+}
+.pvtAxisContainer li.ui-sortable-helper > span.pvtAttr {
+    border-color: var(--accent-solid);
+    box-shadow: var(--shadow-md);
+}
+
+/* filter trigger (triangle) */
+/* fix pivotable context menu position */
+.pvtUi .pvtTriangle {
+    position: relative;
+}
+.pvtTriangle {
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 0.75rem;
+    margin-left: 0.2rem;
+    padding: 0 0.15rem;
+    transition: color 0.15s ease;
+}
+.pvtTriangle:hover {
+    color: var(--accent-solid);
+}
+
+/* sort order arrows */
+.pvtRowOrder, .pvtColOrder {
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    cursor: pointer;
+    display: inline-block;
+    font-size: 0.95rem;
+    margin-left: 0.35rem;
+    padding: 0.15rem 0.4rem;
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+.pvtRowOrder:hover, .pvtColOrder:hover {
+    background-color: var(--accent-light);
+    color: var(--accent-solid);
+}
+
+/* renderer / aggregator selects */
+select.pvtRenderer, select.pvtAggregator, select.pvtAttrDropdown {
+    appearance: none;
+    background-color: var(--surface-card);
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%2364748b' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+    background-position: right 0.5rem center;
+    background-repeat: no-repeat;
+    background-size: 1rem 1rem;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    font-weight: 500;
+    max-width: 100%;
+    padding: 0.35rem 1.9rem 0.35rem 0.6rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+select.pvtRenderer:focus, select.pvtAggregator:focus, select.pvtAttrDropdown:focus {
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 .25rem var(--accent-glow);
+    outline: 0;
+}
+
+/* rendered area: white card, smooth fade on refresh */
+.pvtRendererArea {
+    background-color: var(--surface-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    overflow-x: auto;
+    transition: opacity 0.15s ease;
+}
+
+/* pivot table: fill the card, scroll only when it truly does not fit */
+table.pvtTable {
+    border-collapse: collapse;
+    font-size: 0.8rem;
+    text-align: left;
+    width: 100%;
+}
+table.pvtTable thead tr th {
+    background-color: var(--surface-bg);
+    border-bottom: 1px solid var(--border-light);
+    color: var(--text-secondary);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.35rem 0.5rem;
+    white-space: nowrap;
+}
+table.pvtTable th.pvtColLabel {
+    color: var(--text-primary);
+    font-weight: 500;
+}
+table.pvtTable th.pvtTotalLabel {
+    background-color: var(--accent-light);
+    color: var(--accent-dark);
+    font-weight: 600;
+    text-align: right;
+}
+table.pvtTable tbody tr th {
+    background-color: var(--surface-card);
+    border-bottom: 1px solid var(--border-subtle);
+    border-right: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    font-weight: 500;
+    padding: 0.3rem 0.5rem;
+    vertical-align: top;
+}
+table.pvtTable tbody tr td {
+    background-color: var(--surface-card);
+    border-bottom: 1px solid var(--border-subtle);
+    border-right: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+    padding: 0.3rem 0.5rem;
+    text-align: right;
+    vertical-align: top;
+}
+/* subtle zebra striping */
+table.pvtTable tbody tr:nth-child(even) td.pvtVal {
+    background-color: var(--surface-bg);
+}
+/* totals */
+table.pvtTable td.pvtTotal {
+    background-color: var(--accent-light);
+    border-bottom: 1px solid var(--border-subtle);
+    border-right: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    text-align: right;
+}
+table.pvtTable td.pvtGrandTotal {
+    background-color: var(--accent-primary);
+    color: #fff;
+    font-weight: 700;
+}
+/* avoid double borders against the card */
+table.pvtTable tbody tr:last-child > th,
+table.pvtTable tbody tr:last-child > td {
+    border-bottom: none;
+}
+table.pvtTable thead tr > th:last-child,
+table.pvtTable tbody tr > th:last-child,
+table.pvtTable tbody tr > td:last-child {
+    border-right: none;
+}
+/* row hover */
+table.pvtTable tbody tr:hover > th,
+table.pvtTable tbody tr:hover > td {
+    background-color: var(--accent-glow-soft);
+}
+table.pvtTable tbody tr:hover > td.pvtVal {
+    background-color: var(--accent-glow-soft);
+}
+table.pvtTable tbody tr:hover > td.pvtTotal {
+    background-color: var(--accent-glow);
+}
+table.pvtTable tbody tr:hover > td.pvtGrandTotal {
+    background-color: var(--accent-primary);
+}
+
+/* filter box (attribute values) */
+.pvtFilterBox {
+    background-color: var(--surface-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    position: absolute;
+    text-align: left;
+    width: 300px;
+    z-index: 1030;
+}
+.pvtFilterBox h4 {
+    border-bottom: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin: 0;
+    padding: 0.75rem 1rem;
+}
+.pvtFilterBox h4 .count {
+    color: var(--text-secondary);
+    font-weight: 400;
+}
+.pvtFilterBox p {
+    margin: 0.5rem 1rem;
+}
+.pvtSearch {
+    background-color: var(--surface-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    font-size: 0.85rem;
+    padding: 0.35rem 0.6rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    width: 100%;
+}
+.pvtSearch:focus {
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 .25rem var(--accent-glow);
+    outline: 0;
+}
+.pvtCheckContainer {
+    border-bottom: 1px solid var(--border-subtle);
+    border-top: 1px solid var(--border-subtle);
+    font-size: 0.85rem;
+    max-height: 250px;
+    overscroll-behavior: contain;
+    overflow-y: auto;
+    padding: 0.375rem 1rem;
+    scrollbar-color: var(--border-light) transparent;
+    scrollbar-width: thin;
+    text-align: left;
+}
+.pvtCheckContainer::-webkit-scrollbar {
+    width: 8px;
+}
+.pvtCheckContainer::-webkit-scrollbar-track {
+    background: transparent;
+}
+.pvtCheckContainer::-webkit-scrollbar-thumb {
+    background-color: var(--border-light);
+    border-radius: 9999px;
+}
+.pvtCheckContainer p {
+    margin: 0;
+}
+.pvtCheckContainer label {
+    align-items: center;
+    color: var(--text-primary);
+    cursor: pointer;
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.2rem 0;
+}
+.pvtCheckContainer input[type='checkbox'] {
+    accent-color: var(--accent-solid);
+    flex-shrink: 0;
+    height: 1rem;
+    margin: 0;
+    width: 1rem;
+}
+.pvtCheckContainer .value {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.pvtCheckContainer .count {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+.pvtFilterBox button {
+    background-color: var(--surface-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 0.35rem 0.85rem;
+    transition: all 0.15s ease;
+}
+.pvtFilterBox button:hover {
+    background-color: var(--accent-light);
+    border-color: var(--accent-primary);
+    color: var(--accent-dark);
+}
+/* primary action (Apply) */
+.pvtFilterBox p:last-child button:first-child {
+    background-color: var(--accent-primary);
+    border-color: var(--accent-primary);
+    color: #fff;
+}
+.pvtFilterBox p:last-child button:first-child:hover {
+    background-color: var(--accent-solid);
+    border-color: var(--accent-solid);
+    color: #fff;
+}

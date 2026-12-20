@@ -891,11 +891,6 @@ body {
     z-index: 1025;
 }
 
-/* fix pivotable context menu position */
-.pvtUi .pvtTriangle {
-    position: relative;
-}
-
 /* simple spinner for heavy XHR page */
 /* HTML: <div class="loader"></div> */
 .loader {
