@@ -20,6 +20,7 @@
              rendererName: rendererName,
              aggregatorName: aggregatorName,
              onRefresh: function(config) {
+                 wrapPivotTableScroll();
                  hideTotal(config);
                  fitPivotCharts();
              },
@@ -43,6 +44,16 @@
                  return this.nodeType === Node.TEXT_NODE;
              }).remove();
              $(this).prepend($("<span>").addClass("pvtAttrLabel").text(name));
+         }
+     });
+ }
+ // Give wide tables a reliable scroll container: overflow-x on the
+ // table cell (td.pvtRendererArea) clips instead of scrolling, so the
+ // rendered table is wrapped in a plain div
+ function wrapPivotTableScroll() {
+     $(".pvtRendererArea > table.pvtTable").each(function() {
+         if (!$(this).parent().hasClass("pvtTableScroll")) {
+             $(this).wrap("<div class='pvtTableScroll'></div>");
          }
      });
  }

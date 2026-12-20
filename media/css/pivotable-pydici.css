@@ -170,6 +170,11 @@ select.pvtRenderer:focus, select.pvtAggregator:focus, select.pvtAttrDropdown:foc
     overflow-x: auto;
     transition: opacity 0.15s ease;
 }
+/* scroll container for wide tables (the table is wrapped in this div by
+   JS, because overflow-x on the cell itself does not scroll reliably) */
+.pvtTableScroll {
+    overflow-x: auto;
+}
 
 /* pivot table: fill the card, scroll only when it truly does not fit */
 table.pvtTable {
