@@ -24,8 +24,10 @@ from crm.utils import get_subsidiary_from_session
 from staffing.models import PublicHoliday, Mission, Timesheet, FinancialCondition
 from core.decorator import pydici_non_public, pydici_subcontractor, pydici_feature
 from core.utils import working_days, previousMonth, nextMonth, COLORS, user_has_feature
+from core.persistent_filters import PersistentFilters
 from people.utils import subcontractor_is_user, can_manage_tags
 from people.forms import ConsultantTagForm
+from people.filters import ConsultantFilter, ConsultantFilterFormHelper
 from crm.models import Subsidiary
 from leads.models import Lead, Activity
 from core.models import Tag, TaggedItem
@@ -186,12 +188,16 @@ def subcontractor_detail(request, consultant_id):
 @pydici_non_public
 def consultants_tasks(request):
     """display all active consultants tasks"""
-    consultants = Consultant.objects.filter(active=True, subcontractor=False)
     subsidiary = get_subsidiary_from_session(request)
+    pf = PersistentFilters(request)
+    consultant_filter = ConsultantFilter(pf.filter_data(ConsultantFilter), request=request)
+    consultants = consultant_filter.qs.filter(active=True, subcontractor=False)
     if subsidiary:
         consultants = consultants.filter(company=subsidiary)
     return render(request, "people/consultants_tasks.html",
-                  {"consultants": consultants})
+                  {"consultants": consultants,
+                   "filter": consultant_filter,
+                   "filter_form_helper": ConsultantFilterFormHelper()})
 
 
 @pydici_non_public
