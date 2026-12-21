@@ -110,12 +110,12 @@
                 {% for consultant, consultant_objective_margin in objective_margin.items %}
                     <tr>
                     <td>{{ consultant }}</td>
-                    <td>{{ consultant_objective_margin }} €</td>
+                    <td>{{ consultant_objective_margin|floatformat:-2 }} €</td>
                     </tr>
                 {% endfor %}
                 <tr>
                     <th>{% trans "Total" %}</th>
-                    <th>{{ objective_margin_total }} €</th>
+                    <th>{{ objective_margin_total|floatformat:-2 }} €</th>
                 </tr>
                 </table>
             </div>
