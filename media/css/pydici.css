@@ -779,6 +779,19 @@ body {
 .pydici-navbar .dropdown-divider {
     border-color: var(--border-light);
 }
+/* Fix subsidiary selector position in mobile mode */
+@media (max-width: 991px) {
+    .pydici-navbar .btn-group {
+        flex-direction: column;
+        width: 100%;
+        margin-right: 0 !important;
+        margin-top: 0.5rem;
+    }
+    .pydici-navbar .btn-group .dropdown-menu {
+        position: static;
+        float: none;
+    }
+}
 
 /* search box */
 .pydici-search {
