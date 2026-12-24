@@ -14,7 +14,7 @@ It is written in Python using the Django framework.
 Pydici is available under the GNU Affero Public License v3 or newer (AGPL 3+).
 http://www.gnu.org/licenses/agpl-3.0.html
 
-# AUTHOR
+# MAIN AUTHOR
 
 Sébastien Renard (Sebastien.Renard@digitalfox.org).
 
@@ -55,7 +55,7 @@ Install prerequisites :
 
 Setup your favorite database (mysql/mariaDB or postgresql, mariadb is recommended) and create a schema/base (with UTF-8 character set please) with a valid user that can create/alter/select/delete/update its objects.
 
-Configure your database in pydici/settings.py. Look at django docs to understand the various database options.
+Configure your database in pydici/settings/local.py. Look at django docs to understand the various database options.
 
 Create tables with :
 
@@ -67,7 +67,7 @@ Collect static files with :
 
     ./manage.py collectstatic
 
-Setup your apache virtual env:
+Setup your reverse proxy virtual env (ex. Apache):
 
 - activate mod_wsgi.
 - activate ssl
@@ -77,7 +77,7 @@ Setup your apache virtual env:
   - By default, pydici is designed to work with an http front end authentication. Look at https://docs.djangoproject.com/en/dev/howto/auth-remote-user/
   - In debug mode, django userswitch is provided, go to /admin/ and select user in droplist
 
-Periodic tasks are ran by Celery. Scheduling setup is in settins/pydici_celery.py
+Periodic tasks are ran by Celery. Scheduling setup is in pydici/pydici_celery.py
 
 ## Creating initial database
 
@@ -104,6 +104,9 @@ Some comments:
 
 
 ## Migrate data from environment
+
+Database export/import or backup/restore is ok, but you can also extract data at application level.
+
 On source:
 
     ./manage.py dumpdata -o dump.json -e contenttypes -e sessions.Session -e auth.Permission -e admin.LogEntry -e auditlog -e django_celery_beat.PeriodicTask --natural-foreign
@@ -115,9 +118,14 @@ On target:
     # or with docker : 
     docker exec pydici_django_1 python manage.py loaddata dump.json 
 
-Note that, loading may fail due to auditlog tracking process done during data loading. In that case, just disable it
-temporary by changing the name of the AUDITLOG_INCLUDE_TRACKING_MODELS config key in
+Note that, loading may fail due to auditlog tracking process done during data loading. In that case, just disable it temporary by changing the name of the AUDITLOG_INCLUDE_TRACKING_MODELS config key in
 in pydici/settings/django.py
 
 # Hosting, support, professional services, custom development
 See https://pydici-web.enioka.com/
+
+# Architecture and technical details
+See ARCHITECTURE.md
+
+# Contribution
+See CONTRIBUTING.md
