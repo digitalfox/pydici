@@ -49,6 +49,7 @@ class AbstractLegalInformation(models.Model):
     legal_description = models.TextField("Legal description", blank=True, null=True)
     legal_id = models.CharField(max_length=30, blank=True, null=True, verbose_name=_("Legal id"))
     vat_id = models.CharField(max_length=30, blank=True, null=True, verbose_name=_("VAT id"))
+    billing_id = models.CharField(max_length=30, blank=True, null=True, verbose_name=_("Billing id"))
 
     class Meta:
         abstract = True
@@ -159,7 +160,7 @@ class ClientOrganisation(AbstractAddress, AbstractLegalInformation):
         return "%s : %s " % (self.company, self.name)
 
     def save(self, *args, **kwargs):
-        heritage_from_company = ("legal_id", "vat_id", "street", "city", "zipcode", "country",
+        heritage_from_company = ("legal_id", "vat_id", "billing_id", "street", "city", "zipcode", "country",
                                  "billing_street", "billing_city", "billing_zipcode", "billing_country", "business_sector")
         for attr in heritage_from_company:
             if not getattr(self, attr):

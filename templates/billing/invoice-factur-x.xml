@@ -123,7 +123,7 @@
                     <ram:CountryID>{{ bill.lead.subsidiary.billing_country }}</ram:CountryID>
                 </ram:PostalTradeAddress>
                 <ram:URIUniversalCommunication>
-                    <ram:URIID schemeID="0225">{{ bill.lead.subsidiary.legal_id }}</ram:URIID>
+                    <ram:URIID schemeID="0225">{{ bill.lead.subsidiary.billing_id }}</ram:URIID>
                 </ram:URIUniversalCommunication>
                 <ram:SpecifiedTaxRegistration>
                     <ram:ID schemeID="VA">{{ bill.lead.subsidiary.vat_id }}</ram:ID>
@@ -144,7 +144,7 @@
                     <ram:CountryID>{% if bill.lead.paying_authority %}{{ bill.lead.paying_authority.company.billing_country }}{% else %}{{ bill.lead.client.organisation.billing_country }}{% endif %}</ram:CountryID>
                 </ram:PostalTradeAddress>
                 <ram:URIUniversalCommunication>
-                    <ram:URIID schemeID="0225">{% if bill.lead.paying_authority %}{{ bill.lead.paying_authority.company.legal_id }}{% else %}{{ bill.lead.client.organisation.legal_id }}{% endif %}</ram:URIID>
+                    <ram:URIID schemeID="0225">{% if bill.lead.paying_authority %}{{ bill.lead.paying_authority.company.billing_id }}{% else %}{{ bill.lead.client.organisation.billing_id }}{% endif %}</ram:URIID>
                 </ram:URIUniversalCommunication>
                 <ram:SpecifiedTaxRegistration>
                     <ram:ID schemeID="VA">{% if bill.lead.paying_authority %}{{ bill.lead.paying_authority.company.vat_id }}{% else %}{{ bill.lead.client.organisation.vat_id }}{% endif %}</ram:ID>
@@ -191,7 +191,7 @@
                     <ram:CategoryCode>K</ram:CategoryCode>
                     <ram:RateApplicablePercent>0.00</ram:RateApplicablePercent>
                     <ram:ExemptionReasonCode>VATEX-EU-IC</ram:ExemptionReasonCode>
-                </ram:ApplicableTradeTax
+                </ram:ApplicableTradeTax>
             {% endif %}
             <ram:SpecifiedTradePaymentTerms>
                 <ram:Description>{{ bill.lead.subsidiary.payment_description }}</ram:Description>

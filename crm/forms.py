@@ -168,6 +168,7 @@ class ClientOrganisationForm(PydiciCrispyModelForm):
                                                "business_sector",
                                                Field("vat_id", placeholder=_("Leave blank to use company vat id")),
                                                Field("legal_id", placeholder=_("Leave blank to use company legal id")),
+                                               Field("billing_id", placeholder=_("Leave blank to use company billing id")),
                                                "billing_lang",
                                                "billing_name",
                                                FieldWithButtons(
@@ -187,7 +188,8 @@ class ClientOrganisationForm(PydiciCrispyModelForm):
                                                                                 css_id="company_input_group")),
                                                         Column("business_sector", "billing_lang"),
                                                         Column(Field("vat_id", placeholder=_("Leave blank to use company vat id")),
-                                                               Field("legal_id", placeholder=_("Leave blank to use company legal id"))),
+                                                               Field("legal_id", placeholder=_("Leave blank to use company legal id")),
+                                                               Field("billing_id", placeholder=_("Leave blank to use company billing id"))),
                                                         ),
                                                     css_id="organisationForm"))
 
@@ -205,13 +207,13 @@ class CompanyForm(PydiciCrispyModelForm):
         css_id = kwargs.pop("css_id", "companyForm")
         super(CompanyForm, self).__init__(*args, **kwargs)
         self.helper.layout = Layout(
-            Div(Column("name", "code", "businessOwner", "business_sector", "vat_id", "legal_id",  "web", "legal_description", css_class="col-md-6"),
+            Div(Column("name", "code", "businessOwner", "business_sector", "vat_id", "legal_id", "billing_id", "web", "legal_description", css_class="col-md-6"),
                 get_address_column(show_banner=False), css_class="row my-2"),
             self.submit)
         self.inline_helper.layout = Layout(Fieldset(_("Company"),
                                                     Row(Column("name", "businessOwner", "business_sector"),
                                                         Column("code", "web"),
-                                                        Column("vat_id", "legal_id")),
+                                                        Column("vat_id", "legal_id", "billing_id")),
                                                     css_id=css_id))
 
     def clean_name(self):
