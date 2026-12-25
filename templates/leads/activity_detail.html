@@ -6,6 +6,13 @@
 
 {% block title %}{% trans "Activity detail" %} {{ contact }}{% endblock %}
 
+{% block extrajs %}
+<script src="{{ MEDIA_URL }}js/easymde.min.js"></script>
+{% endblock %}
+{% block extracss %}
+<link rel="stylesheet" href="{{ MEDIA_URL }}css/easymde.min.css">
+{% endblock %}
+
 {% block content %}
 
 <h1><a href="{% url 'leads:activity' activity.id %}">{{ activity.name }}</a></h1>

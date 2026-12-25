@@ -5,6 +5,13 @@
 
 {% block title %}{% trans "Add or modify a commercial activity" %}{% endblock %}
 
+{% block extrajs %}
+<script src="{{ MEDIA_URL }}js/easymde.min.js"></script>
+{% endblock %}
+{% block extracss %}
+<link rel="stylesheet" href="{{ MEDIA_URL }}css/easymde.min.css">
+{% endblock %}
+
 {% block content %}
 <h2>
     {% if activity %}{% trans "Update this commercial activity" %}
@@ -60,4 +67,9 @@
 </div>
 
 {% include "core/_datepicker.html" %}
+<script>
+  {% include "core/_easymde.html" %}
+  pydici_easy_mde("id_comment");
+</script>
+
 {% endblock %}
