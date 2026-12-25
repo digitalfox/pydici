@@ -91,6 +91,10 @@
 <p><a class="btn btn-primary" href="{% url 'leads:activities' %}">{% trans "All activities" %}</a></p>
 
 <script type="text/JavaScript">
+    {% include "core/_easymde.html" %}
+    document.body.addEventListener('htmx:afterSettle', (e) => {
+      pydici_easy_mde("id_comment", forceSync=true);
+    });
     $(document).ready(function() {
         $(".pydici-tooltip").tooltip();
     });
