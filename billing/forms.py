@@ -7,33 +7,31 @@ Bill form setup
 
 from datetime import date, timedelta
 
-from django.forms import ModelForm
-from django.utils.translation import gettext_lazy as _
-from django.forms.models import BaseInlineFormSet, ModelChoiceField
-from django.forms.fields import DateField, TypedChoiceField
-from django.forms.widgets import DateInput
+from crispy_forms.bootstrap import Tab, TabHolder
+from crispy_forms.helper import FormHelper
+from crispy_forms.layout import Column, Div, Layout, Row
 from django.core.exceptions import ValidationError
+from django.forms import ModelForm
+from django.forms.fields import DateField, TypedChoiceField
+from django.forms.models import BaseInlineFormSet, ModelChoiceField
+from django.forms.widgets import DateInput
+from django.urls import reverse
 from django.utils import formats
 from django.utils.safestring import mark_safe
-from django.urls import reverse
-
-
-from crispy_forms.layout import Layout, Div, Column, Row
-from crispy_forms.bootstrap import TabHolder, Tab
-from crispy_forms.helper import FormHelper
+from django.utils.translation import gettext_lazy as _
 from django_select2.forms import Select2Widget
 
-from billing.models import ClientBill, SupplierBill, InternalBill
-from staffing.models import Mission
-from expense.models import Expense
-from people.models import Consultant
-from leads.forms import LeadChoices
-from expense.forms import ChargeableExpenseMChoices, ExpenseChoices
-from crm.forms import SupplierChoices
-from staffing.forms import LeadMissionChoices, MissionChoices
-from people.forms import ConsultantChoices
+from billing.models import ClientBill, InternalBill, SupplierBill
 from core.forms import PydiciCrispyModelForm
 from core.utils import nextMonth
+from crm.forms import SupplierChoices
+from expense.forms import ChargeableExpenseMChoices, ExpenseChoices
+from expense.models import Expense
+from leads.forms import LeadChoices
+from people.forms import ConsultantChoices
+from people.models import Consultant
+from staffing.forms import LeadMissionChoices, MissionChoices
+from staffing.models import Mission
 
 
 class BillingDateChoicesField(TypedChoiceField):
@@ -90,11 +88,18 @@ class ClientBillForm(PydiciCrispyModelForm):
             raise ValidationError(_("Bill amount must be computed from bill detail or defined manually"))
 
     def clean_add_facturx_data(self):
-        if self.cleaned_data["add_facturx_data"]:
-            if not self.instance.lead.client.organisation.vat_id or not self.instance.lead.client.organisation.legal_id:
-                raise ValidationError(mark_safe(_("You must <a href='%s'>define VAT id and Legal id</a> to generate Facturx data") %
+        if self.cleaned_data["add_facturx_data"] and self.instance.id:
+            if self.data["state"] != "0_DRAFT" and not self.instance.billdetail_set.exists():
+                raise ValidationError(_("A bill with Factur-X data must have at least one bill detail"))
+            if not (
+                self.instance.lead.client.organisation.vat_id
+                and self.instance.lead.client.organisation.legal_id
+                and self.instance.lead.client.organisation.billing_id
+            ):
+                raise ValidationError(mark_safe(_("You must <a href='%s'>define VAT id, Legal id and billing ID</a> to generate Facturx data") %
                                         reverse("crm:client_organisation_change",
                                                 args=[self.instance.lead.client.organisation.id])))
+
         return self.cleaned_data["add_facturx_data"]
 
 
@@ -245,9 +250,11 @@ class InternalBillForm(PydiciCrispyModelForm):
             raise ValidationError(_("Bill amount must be computed from bill detail or defined manually"))
 
     def clean_add_facturx_data(self):
-        if self.cleaned_data["add_facturx_data"]:
-            if not self.instance.seller.vat_id or not self.instance.seller.legal_id:
-                raise ValidationError(_("You must define subsidiary VAT id and Legal id to generate Facturx data"))
+        if self.cleaned_data["add_facturx_data"] and self.instance.id:
+            if self.data["state"] != "0_DRAFT" and not self.instance.internalbilldetail_set.exists():
+                raise ValidationError(_("A bill with Factur-X data must have at least one bill detail"))
+            if not (self.instance.seller.vat_id and self.instance.seller.legal_id and self.instance.seller.billing_id):
+                raise ValidationError(_("You must define subsidiary VAT id, Legal id and billing id to generate Facturx data"))
         return self.cleaned_data["add_facturx_data"]
 
 
