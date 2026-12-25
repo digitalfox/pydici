@@ -110,7 +110,10 @@ class AbstractBill(models.Model):
             return "#"
 
     def vat_amount(self):
-        return self.amount_with_vat - self.amount
+        if self.amount_with_vat is not None and self.amount is not None:
+            return self.amount_with_vat - self.amount
+        else:
+            return 0.0
 
     def bill_data(self):
         """Return bill data in formatted way to be included inline in a html page"""
