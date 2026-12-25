@@ -18,7 +18,6 @@ from django.conf import settings
 
 from django_countries.fields import CountryField
 
-from core.utils import GEdge, GEdges, GNode, GNodes
 from core.models import CLIENT_BILL_LANG
 from crm.utils import get_clients_rate_ranking
 from people.tasks import compute_consultant_tasks

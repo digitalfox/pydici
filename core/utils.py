@@ -318,47 +318,6 @@ def cumulateList(aList):
         result.append(s)
     return result
 
-class GNode(object):
-    """Graph node object wrapper"""
-    def __init__(self, id_, label, color="#FFF"):
-        self.id_ = id_
-        self.label = label
-        self.color = color
-
-    def data(self):
-        data = {"id": self.id_, "value": {"label": self.label, "style": "fill: %s; stroke: #BBB" % self.color}}
-        return data
-
-    def __hash__(self):
-        return hash(self.id_)
-
-
-class GNodes(object):
-    """A set of GNodes that can be dumped in json"""
-    def __init__(self):
-        self._nodes = {}
-
-    def add(self, node):
-        if node.id_ not in self._nodes:
-            self._nodes[node.id_] = node
-
-    def dump(self):
-        return json.dumps([node.data() for node in list(self._nodes.values())])
-
-
-class GEdge(object):
-    """Graph edge object wrapper"""
-    def __init__(self, source, target, color="#BBB"):
-        self.source = source
-        self.target = target
-        self.color = color
-
-
-class GEdges(list):
-    """A list of CEdges that can be dumped in json"""
-    def dump(self):
-        return json.dumps([{"u": edge.source.id_, "v": edge.target.id_, "value": { "style": "stroke: %s;" % edge.color}} for edge in self])
-
 
 def _get_user_features(user):
     """
