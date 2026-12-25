@@ -5,6 +5,13 @@
 
 {% block title %}{% trans "Add or modify a Lead" %}{% endblock %}
 
+{% block extrajs %}
+<script src="{{ MEDIA_URL }}js/easymde.min.js"></script>
+{% endblock %}
+{% block extracss %}
+<link rel="stylesheet" href="{{ MEDIA_URL }}css/easymde.min.css">
+{% endblock %}
+
 {% block content %}
 
 <div class="row py-2">
@@ -42,7 +49,12 @@
 </div>
 
 
-
 {% include "core/_datepicker.html" %}
+
+<script>
+  {% include "core/_easymde.html" %}
+  pydici_easy_mde("id_description");
+  pydici_easy_mde("id_administrative_notes");
+</script>
 
 {% endblock %}

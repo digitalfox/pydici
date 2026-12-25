@@ -1,0 +1,9 @@
+{# function to call easy mde with default options #}
+
+function pydici_easy_mde(element_id) {
+    new EasyMDE({
+        element: document.getElementById(element_id),
+        spellChecker: false,
+        toolbar: ["bold", "italic", "heading", "quote", "code", "unordered-list", "ordered-list", "link", "preview"]
+        });
+}
