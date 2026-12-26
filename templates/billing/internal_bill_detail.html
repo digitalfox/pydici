@@ -9,9 +9,12 @@
 
 {% block content %}
 
-<h2>
+<h2 class="mt-2">
     {% blocktrans with id=bill.bill_id %}Bill n°{{ id }}{% endblocktrans %}
-    {% if pydici_feature.billing_management %}<a href="{% url 'billing:internal_bill' bill.id %}"><img src='{{MEDIA_URL}}img/icon_changelink.gif'/></a>{% endif %}
+    {% if pydici_feature.billing_management %}
+        <a href="{% url 'billing:internal_bill' bill.id %}" class="btn pydici-edit-btn"
+           title="{% trans 'Edit this bill' %}"></a>
+    {% endif %}
 </h2>
 
 <div class="row">

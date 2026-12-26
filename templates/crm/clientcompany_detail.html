@@ -15,7 +15,10 @@
 
 {% block content %}
 
-<h1 class="mt-2"><a href="{% url 'crm:company' company.id %}" class='pydici-tooltip' title="{% trans 'click to edit...' %}">{{ company }}</a> ({{ company.code }})</h1>
+<h2 class="mt-2">{{ company }} ({{ company.code }})
+    <a href="{% url 'crm:company' company.id %}" class="btn pydici-edit-btn"
+       title="{% trans 'Edit this company' %}"></a>
+</h2>
 {% if company.web %}{{ company.web|urlize }}{% endif %}
 {% if data_for_other_subsidiaries %}
     <div class="alert alert-info"><i class="bi bi-exclamation-triangle"></i> {% blocktrans %}Displayed data is filtered for {{ current_subsidiary }} but
@@ -245,9 +248,11 @@
             {% for clientorganisation in company.clientorganisation_set.all %}
                 <div class="my-2 col-lg-3 col-sm-6 col-12">
                     <ul class="list-group">
-                        <li class="list-group-item list-group-item-secondary"><a href="{% url 'crm:client_organisation_change' clientorganisation.id %}" class='pydici-tooltip' title="{% trans 'click to edit...' %}">{{ clientorganisation }}</a> {% include "crm/_client_picto.html" %}</li>
+                        <li class="list-group-item list-group-item-secondary">{{ clientorganisation }} {% include "crm/_client_picto.html" %}
+                            <a href="{% url 'crm:client_organisation_change' clientorganisation.id %}" class="btn pydici-edit-btn" title="{% trans 'Edit this client organisation' %}"></a></li>
                         {% for client in clientorganisation.client_set.all %}
-                            <li class="list-group-item"><a href="{% url 'crm:client_change' client.id %}" class='pydici-tooltip' title="{% trans 'click to edit...' %}">{{ client.contact|default_if_none:_("undefined") }}</a> {% include "crm/_client_picto.html" %}</li>
+                            <li class="list-group-item">{{ client.contact|default_if_none:_("undefined") }} {% include "crm/_client_picto.html" %}
+                                <a href="{% url 'crm:client_change' client.id %}" class="btn pydici-edit-btn" title="{% trans 'Edit this client' %}"></a></li>
                         {% endfor %}
                     </ul>
                 </div>

@@ -561,6 +561,32 @@ body {
     color: #fff;
 }
 
+/* edit button with included icon. Used to add on an object title. Need to use .btn */
+.pydici-edit-btn {
+    padding: .25rem .5rem;
+    border-radius: .25rem;
+    margin-left: .5rem;
+    vertical-align: middle;
+    --bs-btn-color: var(--bs-secondary);
+    --bs-btn-bg: transparent;
+    --bs-btn-border-color: rgba(108, 117, 125, .2);
+    --bs-btn-hover-color: #495057;
+    --bs-btn-hover-bg: rgba(108, 117, 125, .15);
+    --bs-btn-hover-border-color: var(--accent-solid);
+    --bs-btn-active-color: #343a40;
+    --bs-btn-active-bg: rgba(108, 117, 125, .2);
+    --bs-btn-active-border-color: var(--accent-solid);
+    --bs-btn-focus-shadow-rgb: 108, 117, 125;
+}
+
+/* bi-pencil glyph, injected in CSS so the <a> needs no content */
+.pydici-edit-btn::before {
+    content: "\f4cb";
+    font-family: "bootstrap-icons";
+    display: inline-block;
+    line-height: 1;
+}
+
 .page-link {
     border-radius: var(--radius-md) !important;
     padding: 0.5rem 0.75rem;

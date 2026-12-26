@@ -15,7 +15,9 @@
 
 {% block content %}
 
-<h1><a href="{% url 'leads:activity' activity.id %}">{{ activity.name }}</a></h1>
+<h2 class="mt-2">{{ activity.name }}
+    <a href="{% url 'leads:activity' activity.id %}" class="btn pydici-edit-btn" title="{% trans 'Edit this activity' %}"></a>
+</h2>
 
 <p>{{ activity.description }}</p>
 

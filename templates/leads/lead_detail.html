@@ -20,9 +20,8 @@
     {% include "core/_init_tabs.html" %}
 {% endwith %}
 
-    <div class="my-3 d-flex flex-row">
-    <h2 class="mx-3 align-self-center my-0">{% trans "Lead detail" %}</h2>
     {% if active_count %}
+    <div class="my-3 d-flex flex-row">
         <nav class="mx-3">
         <ul class="pagination my-0">
 	    {% if previous_lead %}
@@ -39,12 +38,13 @@
 	    {% endif %}
         </ul>
         </nav>
-    {% endif %}
     </div>
+    {% endif %}
 
-    <h2><a href="{% url 'crm:company_detail' lead.client.organisation.company.id %}" class='pydici-tooltip'  title="{% trans 'click to edit...' %}">{{ lead.client.organisation }}</a>
+    <h2 class="mt-2"><a href="{% url 'crm:company_detail' lead.client.organisation.company.id %}">{{ lead.client.organisation }}</a>
         {% with lead.client as client %}{% include "crm/_client_picto.html" %}{% endwith %}
-        - <a href="{% url 'leads:lead' lead.id|unlocalize %}" class='pydici-tooltip'  title="{% trans 'click to edit...' %}">{{ lead.name }}</a> ({{ lead.get_state_display }})</h2>
+        - {{ lead.name }} ({{ lead.get_state_display }})
+        <a href="{% url 'leads:lead' lead.id %}" class="btn pydici-edit-btn" title="{% trans 'Edit this lead' %}"></a></h2>
 
 <div>
     <!-- Nav tabs -->
